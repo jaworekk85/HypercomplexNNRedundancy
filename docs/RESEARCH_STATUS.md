@@ -1,17 +1,41 @@
 # Experiment report index
 
-Updated: 2026-11-26. Use [CURRENT.md](CURRENT.md) for current state and
-[PLAN_IJCNN2027.md](PLAN_IJCNN2027.md) for next decisions. This index links
-per-study evidence instead of duplicating metrics and old execution notes.
+Updated: 2026-11-28. Use [CURRENT.md](CURRENT.md) for current state and
+[PLAN_IJCNN2027.md](PLAN_IJCNN2027.md) for next decisions. This index replaces
+duplicate manuscript evidence/review checklists; detailed reports stay beside results.
 
-For the current paper claim assessment and missing comparison, see the
-[2026-11-26 contribution audit](literature/PAPER_CONTRIBUTION_AUDIT_2026-11-26.md).
-The [paper evidence map](PAPER_EVIDENCE_MAP.md) records the latest working title,
-which earlier experiments support the paper, and proposed remaining work.
+The [contribution matrix](PAPER_CONTRIBUTION_2026-11-28.md) records manuscript
+claims. The later [critical review](PAPER_CRITICAL_REVIEW_2026-11-28.md) recommends
+continued research before final test. A completed checklist is not a strong
+scientific contribution by itself. Historical report claims retain their own
+scope, seeds, data access, failed checks and limitations.
 
-Reports, protocols, failed checks and interrupted-run records remain in their
-original result directories. Each report states its own seeds, data access,
-verification and limitations; a listed study is not a novelty or gain claim.
+## Recent completed work
+
+| Study | Record |
+|---|---|
+| Fixed-set repair, 18 models / 30 epochs | [Interpretation](../results/grouping_repair_curve/INTERPRETATION.md), [report](../results/grouping_repair_curve/REPORT.md), [audit](../results/grouping_repair_curve/completion_audit.json) |
+| Component versus whole-unit selection, 18 models / 30 epochs | [Interpretation](../results/component_selection_study/INTERPRETATION.md), [report](../results/component_selection_study/REPORT.md), [audit](../results/component_selection_study/completion_audit.json) |
+| Exact compact scratch, 6 models / 200 or 50 epochs | [Interpretation](../results/compact_scratch_study/INTERPRETATION.md), [report](../results/compact_scratch_study/REPORT.md), [audit](../results/compact_scratch_study/completion_audit.json) |
+| Hamilton symmetry, projection and perturbation | [Mathematical note](HAMILTON_GROUPING_MATH.md), [finite checks](../results/hamilton_grouping_math/checks.json) |
+| Repair trajectory/cost analysis | [Report](../results/repair_cost_analysis/REPORT.md), [summary](../results/repair_cost_analysis/summary.json) |
+| Critical contribution review | [Review](PAPER_CRITICAL_REVIEW_2026-11-28.md), [read-only diagnostics](../results/paper_contribution_review_2026_11_28/diagnostics.json) |
+
+## GPT/Claude review follow-up
+
+The user-supplied model reviews are useful criticism, not independent human
+validation. Their acceptance percentages were subjective and are not adopted.
+
+| Requested improvement | State and remaining limit |
+|---|---|
+| Longer repair curves | Complete: common 30-epoch schedule, all saved endpoints. This differs from the historical three-epoch cosine recipe. |
+| Component-level versus whole-unit selection | Complete: same physical architecture, repair and three source seeds; no consistent gain. Bounded search is not convergence. |
+| Uncompressed parent and exact compact scratch baselines | Included: six parent references and six fresh compact models. Fresh versus inherited total compute/recipes differ. |
+| Mathematical analysis | Checked explanatory symmetry/projection/bound and counterexample; no new-theorem claim. |
+| Article and bibliography | Six-page checkpoint, 25 citations, concept/trajectory figures and build checks. Central contribution still needs work. |
+| More seeds, random draws, compression levels | Conditional on the selected scientific claim; not an automatic grid. Three existing seeds share the original splits. |
+| Final test | Deferred until a credible claim and frozen protocol/split-access audit; official test unopened. |
+| Independent human scientific review | Still required before submission. AI disclosure remains accurate. |
 
 ## ResNet and PHM studies
 
