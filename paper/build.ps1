@@ -9,7 +9,7 @@ if (-not $Python) {
     $Python = Join-Path $repoRoot '.venv-cuda/Scripts/python.exe'
     if (-not (Test-Path -LiteralPath $Python)) { $Python = 'python' }
 }
-& $Python (Join-Path $paperRoot 'prepare.py')
+& $Python (Join-Path $paperRoot 'prepare_completed.py')
 if ($LASTEXITCODE -ne 0) { throw 'Manuscript data preparation failed.' }
 & $Python (Join-Path $paperRoot 'plot_overview.py')
 if ($LASTEXITCODE -ne 0) { throw 'Manuscript figure preparation failed.' }
@@ -34,3 +34,7 @@ try {
     finally { Pop-Location }
 }
 finally { $env:TECTONIC_CACHE_DIR = $previousCache }
+& $Python (Join-Path $paperRoot 'verify_references.py')
+if ($LASTEXITCODE -ne 0) { throw 'Canonical reference verification failed.' }
+& $Python (Join-Path $paperRoot 'check.py')
+if ($LASTEXITCODE -ne 0) { throw 'Built PDF or manuscript evidence verification failed.' }

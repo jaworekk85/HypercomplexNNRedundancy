@@ -48,7 +48,6 @@ def main():
     pdf = folder / "grouping_concept.pdf"
     fig.savefig(pdf, metadata={"Creator": "paper/plot_grouping_concept.py", "Author": "",
                               "CreationDate": None, "ModDate": None})
-    fig.savefig(folder / "grouping_concept.png", dpi=180)
     plt.close(fig)
     manifest = {"kind": "illustrative assignment diagram, not experimental data",
                 "same_eight_distinct_components_each_panel": True,

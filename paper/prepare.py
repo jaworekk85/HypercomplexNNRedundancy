@@ -33,7 +33,7 @@ def table(name, caption, label, columns, header, rows):
     (HERE / "tables" / (name + ".tex")).write_text("\n".join(contents), encoding="utf-8")
 
 
-def main():
+def main(include_historical_tables=True):
     (HERE / "tables").mkdir(exist_ok=True)
     source_paths = [
         "results/eurosat_grouping_fp32_replication/cross_dataset_summary.json",
@@ -88,12 +88,14 @@ def main():
             values = [100 * lookup[(seed, case)]["after"]["validation"]["accuracy"] for case in cases]
             assert values[0] > values[1] and values[0] > values[2]
             seed_rows.append(str(seed) + " & " + " & ".join(f"{v:.1f}" for v in values))
-    table("budgets", "Actual whole-model real trainables and repair attempts per model. Successful updates: 1,125 on CIFAR; 459--461 on EuroSAT.",
-          "tab:budgets", "lrrrr", "Setting & Parent & Compact & Saved & Attempts", budget_rows)
+    if include_historical_tables:
+        table("budgets", "Actual whole-model real trainables and repair attempts per model. Successful updates: 1,125 on CIFAR; 459--461 on EuroSAT.",
+              "tab:budgets", "lrrrr", "Setting & Parent & Compact & Saved & Attempts", budget_rows)
     table("accuracy", "Validation accuracy (\\%) and final cross-entropy, descriptive means over three source seeds. Parent rows give source accuracy only. Compact mixed conditions use the first prespecified grouping and three repair epochs.",
           "tab:accuracy", "lrrr", "Grouping & Before & After & Final CE", means)
-    table("seeds", "Final validation accuracy (\\%) for individual source seeds. These are paired conditions, not nine independent parents per setting.",
-          "tab:seeds", "lrrr", "Source seed & Original & Role-preserving & Role-free", seed_rows)
+    if include_historical_tables:
+        table("seeds", "Final validation accuracy (\\%) for individual source seeds. These are paired conditions, not nine independent parents per setting.",
+              "tab:seeds", "lrrr", "Source seed & Original & Role-preserving & Role-free", seed_rows)
     # Registered counts are extracted from the interpretation's measured-results table,
     # rather than recomputing a new statistical endpoint from the completed study.
     interpretation = (ROOT / source_paths[3]).read_text(encoding="utf-8")
@@ -141,8 +143,9 @@ def main():
                             "reassembled_physical_check_mse": regrouped["check_mse"],
                             "reassembled_producer_projection_sse": regrouped["producer_kernel_squared_error"],
                             "all_scalar_selectors_choose_same_quartet": True})
-    table("synthetic", "Constructed synthetic examples: held-out output MSE. Whole is the best original quartet; reassembled columns use full-teacher selected features (ideal) or the smaller producer (physical). All students store 16 real trainables versus 32 in each teacher. These examples allow the retained scalar set to change.",
-          "tab:synthetic", "lrrr", "Producer relation & Whole & Reassembled ideal & Physical", toy_rows)
+    if include_historical_tables:
+        table("synthetic", "Constructed synthetic examples: held-out output MSE. Whole is the best original quartet; reassembled columns use full-teacher selected features (ideal) or the smaller producer (physical). All students store 16 real trainables versus 32 in each teacher. These examples allow the retained scalar set to change.",
+              "tab:synthetic", "lrrr", "Producer relation & Whole & Reassembled ideal & Physical", toy_rows)
     variants = [r for r in cifar["local_results"] if "datafit" in r]
     assert len(variants) == 12
     feature_improvements = sum(r["datafit"]["fit"]["producer_feature_mse"]["check_calibration"] <
@@ -192,7 +195,8 @@ def main():
     }
     manifest["generated_sha256"]["references.bib"] = digest(HERE / "references.bib")
     (HERE / "evidence.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"Prepared 6 tables and {len(citations)} canonical citations; 24 model rows, 126 local rows and 8 synthetic rows checked.")
+    table_count = len(list((HERE / "tables").glob("*.tex")))
+    print(f"Prepared {table_count} tables and {len(citations)} canonical citations; 24 model rows, 126 local rows and 8 synthetic rows checked.")
 
 
 if __name__ == "__main__":
