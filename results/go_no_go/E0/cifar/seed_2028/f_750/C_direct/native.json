@@ -1,0 +1,288 @@
+{
+  "sha256": "48297ca6be0df3ebcbe68795dd4a34e810bb0eb375552fa4e91574f655a68380",
+  "dataset": "cifar",
+  "family": "quaternion",
+  "compact_config": {
+    "seed": 2028,
+    "models": [
+      "quaternion",
+      "real"
+    ],
+    "quaternion_widths": [
+      2,
+      4,
+      8
+    ],
+    "real_widths": [
+      16,
+      32,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "epochs": 50,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "minimum_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "target_accuracy": 0.8,
+    "device": "cuda",
+    "mixed_precision": true,
+    "cpu_threads": 4,
+    "augmentation": "Per-image random crop from 4-pixel zero padding and horizontal flip, on training only.",
+    "split_source": "results/rgb_pilot/split_indices.npz",
+    "archive": ".cache/keras/datasets/cifar-10-batches-py-target_archive",
+    "checkpoint_selection": "Minimum validation cross-entropy; test only after both model trainings finish.",
+    "scope": "One-seed CNN quality gate. 80 percent is a target until measured, not an architecture guarantee."
+  },
+  "masks": [
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      3,
+      5,
+      11,
+      15
+    ],
+    [
+      3,
+      7,
+      11,
+      13
+    ],
+    [
+      0,
+      4,
+      15,
+      17,
+      19,
+      23,
+      26,
+      31
+    ],
+    [
+      5,
+      6,
+      14,
+      18,
+      25,
+      27,
+      28,
+      31
+    ]
+  ],
+  "diagnostics": {
+    "projection_reference": [
+      {
+        "site": [
+          0,
+          0
+        ],
+        "projected_away_squared_energy": 12.699165789207532,
+        "total_correction_squared_energy": 18.09842240627202,
+        "projected_energy_fraction": 0.7016725272588746,
+        "full_merged_squared_energy": 30.40762132992311
+      },
+      {
+        "site": [
+          0,
+          1
+        ],
+        "projected_away_squared_energy": 9.576157061150532,
+        "total_correction_squared_energy": 15.333496465062282,
+        "projected_energy_fraction": 0.6245253379077643,
+        "full_merged_squared_energy": 45.128361538082316
+      },
+      {
+        "site": [
+          1,
+          0
+        ],
+        "projected_away_squared_energy": 19.572924770167717,
+        "total_correction_squared_energy": 31.555064722827897,
+        "projected_energy_fraction": 0.6202783908729576,
+        "full_merged_squared_energy": 63.663817821289484
+      },
+      {
+        "site": [
+          1,
+          1
+        ],
+        "projected_away_squared_energy": 29.321783411894387,
+        "total_correction_squared_energy": 62.78111347349301,
+        "projected_energy_fraction": 0.4670478395429291,
+        "full_merged_squared_energy": 157.247040081535
+      },
+      {
+        "site": [
+          2,
+          0
+        ],
+        "projected_away_squared_energy": 48.11544281560052,
+        "total_correction_squared_energy": 79.82038987921277,
+        "projected_energy_fraction": 0.6027963893487694,
+        "full_merged_squared_energy": 140.86272603762202
+      },
+      {
+        "site": [
+          2,
+          1
+        ],
+        "consumer": "real_readout",
+        "projected_energy_fraction": null
+      }
+    ],
+    "direct_fits": [
+      {
+        "site": [
+          0,
+          0
+        ],
+        "fit_images": 500,
+        "label_free": true,
+        "fixed_original_parent_targets": true,
+        "lambda": 1012.7632188036094,
+        "normal_equation_relative_residual": 3.805049722772638e-16,
+        "fit_prior_sse": 5417234.705477386,
+        "fit_direct_sse": 1932646.8618644755,
+        "fit_direct_regularized_objective": 1936343.5190521344,
+        "coefficient_update_l2": 1.910515778192994
+      },
+      {
+        "site": [
+          0,
+          1
+        ],
+        "fit_images": 500,
+        "label_free": true,
+        "fixed_original_parent_targets": true,
+        "lambda": 105.98822859679694,
+        "normal_equation_relative_residual": 3.6967721364655606e-16,
+        "fit_prior_sse": 2236377.327841783,
+        "fit_direct_sse": 1683099.26867649,
+        "fit_direct_regularized_objective": 1683470.559939911,
+        "coefficient_update_l2": 1.8716668493276216
+      },
+      {
+        "site": [
+          1,
+          0
+        ],
+        "fit_images": 500,
+        "label_free": true,
+        "fixed_original_parent_targets": true,
+        "lambda": 72.03449119744172,
+        "normal_equation_relative_residual": 4.3394966218615947e-16,
+        "fit_prior_sse": 6393434.00625919,
+        "fit_direct_sse": 3743055.2046775017,
+        "fit_direct_regularized_objective": 3744426.167362641,
+        "coefficient_update_l2": 4.362571628818272
+      },
+      {
+        "site": [
+          1,
+          1
+        ],
+        "fit_images": 500,
+        "label_free": true,
+        "fixed_original_parent_targets": true,
+        "lambda": 7.595647795879642,
+        "normal_equation_relative_residual": 3.9586622658967443e-16,
+        "fit_prior_sse": 2855674.311943617,
+        "fit_direct_sse": 2023321.0466582482,
+        "fit_direct_regularized_objective": 2023900.5241366893,
+        "coefficient_update_l2": 8.734456203130934
+      },
+      {
+        "site": [
+          2,
+          0
+        ],
+        "fit_images": 500,
+        "label_free": true,
+        "fixed_original_parent_targets": true,
+        "lambda": 4.54912801848079,
+        "normal_equation_relative_residual": 5.910235073463068e-16,
+        "fit_prior_sse": 2373999.721836713,
+        "fit_direct_sse": 2094201.6852627918,
+        "fit_direct_regularized_objective": 2094437.1503358057,
+        "coefficient_update_l2": 7.1944760128137855
+      },
+      {
+        "site": [
+          2,
+          1
+        ],
+        "fit_images": 500,
+        "label_free": true,
+        "fixed_original_parent_targets": true,
+        "lambda": 0.006509493394481147,
+        "normal_equation_relative_residual": 5.955787123811283e-16,
+        "fit_prior_sse": 89481.92016858525,
+        "fit_direct_sse": 54339.779541108495,
+        "fit_direct_regularized_objective": 54462.13734925125,
+        "coefficient_update_l2": 137.10151346753742
+      }
+    ]
+  },
+  "CHECK": {
+    "per_site": [
+      {
+        "sse": 2080842.8138857915,
+        "elements": 4096000,
+        "mse": 0.5080182651088359
+      },
+      {
+        "sse": 1769281.607806125,
+        "elements": 2048000,
+        "mse": 0.8639070350615845
+      },
+      {
+        "sse": 3910046.936175896,
+        "elements": 2048000,
+        "mse": 1.9092026055546367
+      },
+      {
+        "sse": 2064046.5247956023,
+        "elements": 1024000,
+        "mse": 2.0156704343707053
+      },
+      {
+        "sse": 2114836.610232331,
+        "elements": 1024000,
+        "mse": 2.0652701271800105
+      },
+      {
+        "sse": 59626.44114003265,
+        "elements": 5000,
+        "mse": 11.92528822800653
+      }
+    ],
+    "pooled_mse": 1.1711743225022724
+  },
+  "native_wall_seconds": 0.37082810001447797,
+  "counts": {
+    "real_parameters": 5090,
+    "quaternion_convolutions": 6,
+    "dense_real_convolutions": 0,
+    "output_group_widths": [
+      2,
+      2,
+      4,
+      4,
+      8,
+      8
+    ],
+    "bn_layers": 6
+  }
+}

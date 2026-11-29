@@ -1,0 +1,77 @@
+{
+  "phase": "E0",
+  "dataset": "eurosat",
+  "architecture": "CNN6",
+  "seed": 2028,
+  "fraction": 0.5,
+  "selection": "S1",
+  "method": "C_bn",
+  "repair_recipe": "FT-low",
+  "budget": 1,
+  "label_setting": "CE",
+  "validation_accuracy": 0.636,
+  "validation_ce": 1.045009084701538,
+  "validation_correct": 636,
+  "validation_n": 1000,
+  "CHECK_reconstruction_error": 1.5943036228374083,
+  "CHECK_per_site": [
+    {
+      "sse": 19497606.757198587,
+      "elements": 32768000,
+      "mse": 0.5950197374633358
+    },
+    {
+      "sse": 21826888.40915334,
+      "elements": 16384000,
+      "mse": 1.332207544503988
+    },
+    {
+      "sse": 37963454.69953973,
+      "elements": 16384000,
+      "mse": 2.317105389376204
+    },
+    {
+      "sse": 29601591.439825173,
+      "elements": 8192000,
+      "mse": 3.613475517556784
+    },
+    {
+      "sse": 21577319.752534773,
+      "elements": 8192000,
+      "mse": 2.633950165104342
+    },
+    {
+      "sse": 146463.24270305058,
+      "elements": 5000,
+      "mse": 29.292648540610116
+    }
+  ],
+  "projected_away_energy": null,
+  "real_parameters": 19098,
+  "wall_seconds": 5.4803586000343785,
+  "gpu_hours": 0.0015223218333428829,
+  "native_wall_seconds": 0.34936540003400296,
+  "history": [
+    {
+      "epoch": 1,
+      "train_augmented_loss": 1.8506821503931161,
+      "train_augmented_accuracy": 0.4275510204081633,
+      "learning_rate_end": 1e-06,
+      "epoch_seconds": 5.131021699984558,
+      "validation": {
+        "cross_entropy": 1.045009084701538,
+        "accuracy": 0.636
+      }
+    }
+  ],
+  "optimizer_counts": {
+    "attempted": 154,
+    "successful": 153
+  },
+  "checkpoint_sha256": "b2a31360fbe3baaa16a0a6061f7cd685df58e71fe29d532713b5213a04955370",
+  "logits_sha256": "98d57e3863d2d3681ebf7c0c3ddd32d07c7358862e02e909009e7ec10daf563c",
+  "run_id": "E0/eurosat/seed_2028/f_500/C_bn/budget_001",
+  "final_epoch_primary": true,
+  "reload_exact": true,
+  "test_inference": false
+}

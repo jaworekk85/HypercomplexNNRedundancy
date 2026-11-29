@@ -1,0 +1,191 @@
+{
+  "sha256": "cda134669f15f60f77f0c4fc96c1759238117dc1624e47e39a59218c62fc2817",
+  "dataset": "eurosat",
+  "family": "free",
+  "compact_config": {
+    "seed": 2028,
+    "models": [
+      "quaternion",
+      "real"
+    ],
+    "quaternion_widths": [
+      2,
+      4,
+      8
+    ],
+    "real_widths": [
+      16,
+      32,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "epochs": 50,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "minimum_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "device": "cuda",
+    "mixed_precision": true,
+    "cpu_threads": 4,
+    "augmentation": "Per-image random crop from 4-pixel zero padding and horizontal flip, on training only (unchanged CIFAR trainer).",
+    "checkpoint_selection": "Minimum validation cross-entropy, as in the frozen CIFAR trainer.",
+    "dataset": "EuroSAT four-band (NIR,R,G,B)"
+  },
+  "masks": [
+    [
+      3,
+      6
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      5,
+      13,
+      15
+    ],
+    [
+      8,
+      9,
+      12,
+      14
+    ],
+    [
+      2,
+      5,
+      9,
+      10,
+      16,
+      18,
+      22,
+      23
+    ],
+    [
+      6,
+      8,
+      11,
+      14,
+      18,
+      25,
+      27,
+      30
+    ]
+  ],
+  "diagnostics": [
+    {
+      "site": [
+        0,
+        0
+      ],
+      "projected_away_squared_energy": 8.158133954382953,
+      "total_correction_squared_energy": 12.40930643061787,
+      "projected_energy_fraction": 0.6574206221754774,
+      "full_merged_squared_energy": 17.720763723707666
+    },
+    {
+      "site": [
+        0,
+        1
+      ],
+      "projected_away_squared_energy": 9.080313973343706,
+      "total_correction_squared_energy": 15.140047355865228,
+      "projected_energy_fraction": 0.5997546612577805,
+      "full_merged_squared_energy": 31.360863567184985
+    },
+    {
+      "site": [
+        1,
+        0
+      ],
+      "projected_away_squared_energy": 9.339049721018265,
+      "total_correction_squared_energy": 18.483240064005617,
+      "projected_energy_fraction": 0.5052712451214217,
+      "full_merged_squared_energy": 36.01891830123518
+    },
+    {
+      "site": [
+        1,
+        1
+      ],
+      "projected_away_squared_energy": 31.817562268175386,
+      "total_correction_squared_energy": 63.12109826200452,
+      "projected_energy_fraction": 0.5040717469158459,
+      "full_merged_squared_energy": 121.72157712463392
+    },
+    {
+      "site": [
+        2,
+        0
+      ],
+      "projected_away_squared_energy": 32.68837648490974,
+      "total_correction_squared_energy": 52.8288210896013,
+      "projected_energy_fraction": 0.6187602867281102,
+      "full_merged_squared_energy": 107.04530488417682
+    },
+    {
+      "site": [
+        2,
+        1
+      ],
+      "consumer": "real_readout",
+      "projected_energy_fraction": null
+    }
+  ],
+  "CHECK": {
+    "per_site": [
+      {
+        "sse": 3209162.7987336903,
+        "elements": 16384000,
+        "mse": 0.19587175285239808
+      },
+      {
+        "sse": 8857866.013713567,
+        "elements": 8192000,
+        "mse": 1.0812824723771444
+      },
+      {
+        "sse": 15368204.528256742,
+        "elements": 8192000,
+        "mse": 1.8760015293282155
+      },
+      {
+        "sse": 13155483.104963655,
+        "elements": 4096000,
+        "mse": 3.211787867422767
+      },
+      {
+        "sse": 11820216.152502818,
+        "elements": 4096000,
+        "mse": 2.8857949591071335
+      },
+      {
+        "sse": 208004.25408680498,
+        "elements": 5000,
+        "mse": 41.600850817361
+      }
+    ],
+    "pooled_mse": 1.284485215482907
+  },
+  "native_wall_seconds": 0.657574700016994,
+  "counts": {
+    "real_parameters": 18482,
+    "quaternion_convolutions": 1,
+    "dense_real_convolutions": 5,
+    "output_group_widths": [
+      2,
+      2,
+      4,
+      4,
+      8,
+      8
+    ],
+    "bn_layers": 6
+  }
+}

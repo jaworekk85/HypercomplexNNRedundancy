@@ -1,0 +1,191 @@
+{
+  "sha256": "f25fadeea3498d0e5a9b764c083288a8fa1f2d926e56bf00269617f3bf6d54aa",
+  "dataset": "eurosat",
+  "family": "quaternion",
+  "compact_config": {
+    "seed": 2027,
+    "models": [
+      "quaternion",
+      "real"
+    ],
+    "quaternion_widths": [
+      2,
+      4,
+      8
+    ],
+    "real_widths": [
+      16,
+      32,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "epochs": 50,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "minimum_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "device": "cuda",
+    "mixed_precision": true,
+    "cpu_threads": 4,
+    "augmentation": "Per-image random crop from 4-pixel zero padding and horizontal flip, on training only (unchanged CIFAR trainer).",
+    "checkpoint_selection": "Minimum validation cross-entropy, as in the frozen CIFAR trainer.",
+    "dataset": "EuroSAT four-band (NIR,R,G,B)"
+  },
+  "masks": [
+    [
+      0,
+      2
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      2,
+      3,
+      11,
+      15
+    ],
+    [
+      8,
+      9,
+      10,
+      13
+    ],
+    [
+      0,
+      3,
+      6,
+      9,
+      11,
+      16,
+      17,
+      27
+    ],
+    [
+      0,
+      7,
+      15,
+      16,
+      25,
+      26,
+      28,
+      30
+    ]
+  ],
+  "diagnostics": [
+    {
+      "site": [
+        0,
+        0
+      ],
+      "projected_away_squared_energy": 6.130483941806578,
+      "total_correction_squared_energy": 10.085395753769939,
+      "projected_energy_fraction": 0.6078575488240006,
+      "full_merged_squared_energy": 17.60989037195317
+    },
+    {
+      "site": [
+        0,
+        1
+      ],
+      "projected_away_squared_energy": 11.4146108447753,
+      "total_correction_squared_energy": 15.573348227791957,
+      "projected_energy_fraction": 0.7329580433066386,
+      "full_merged_squared_energy": 27.532578632790944
+    },
+    {
+      "site": [
+        1,
+        0
+      ],
+      "projected_away_squared_energy": 10.23578716744812,
+      "total_correction_squared_energy": 17.773487877721127,
+      "projected_energy_fraction": 0.5759019972820623,
+      "full_merged_squared_energy": 36.421375349811505
+    },
+    {
+      "site": [
+        1,
+        1
+      ],
+      "projected_away_squared_energy": 31.650874770677905,
+      "total_correction_squared_energy": 70.31915417852092,
+      "projected_energy_fraction": 0.4501031780092956,
+      "full_merged_squared_energy": 135.17044247768771
+    },
+    {
+      "site": [
+        2,
+        0
+      ],
+      "projected_away_squared_energy": 35.571929423304326,
+      "total_correction_squared_energy": 63.82335676868051,
+      "projected_energy_fraction": 0.5573497105805666,
+      "full_merged_squared_energy": 108.66438502465118
+    },
+    {
+      "site": [
+        2,
+        1
+      ],
+      "consumer": "real_readout",
+      "projected_energy_fraction": null
+    }
+  ],
+  "CHECK": {
+    "per_site": [
+      {
+        "sse": 9728061.568012618,
+        "elements": 16384000,
+        "mse": 0.5937537578132701
+      },
+      {
+        "sse": 15451126.645488612,
+        "elements": 8192000,
+        "mse": 1.8861238580918716
+      },
+      {
+        "sse": 18923588.544587687,
+        "elements": 8192000,
+        "mse": 2.3100083672592393
+      },
+      {
+        "sse": 14655922.975048821,
+        "elements": 4096000,
+        "mse": 3.5781061950802786
+      },
+      {
+        "sse": 14354177.85809409,
+        "elements": 4096000,
+        "mse": 3.5044379536362524
+      },
+      {
+        "sse": 198842.27844173883,
+        "elements": 5000,
+        "mse": 39.768455688347764
+      }
+    ],
+    "pooled_mse": 1.7896184515970603
+  },
+  "native_wall_seconds": 0.18930990004446357,
+  "counts": {
+    "real_parameters": 5090,
+    "quaternion_convolutions": 6,
+    "dense_real_convolutions": 0,
+    "output_group_widths": [
+      2,
+      2,
+      4,
+      4,
+      8,
+      8
+    ],
+    "bn_layers": 6
+  }
+}

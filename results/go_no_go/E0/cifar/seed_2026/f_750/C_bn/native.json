@@ -1,0 +1,151 @@
+{
+  "sha256": "9da1abfdd7e9b5a8b82d46407a97c35cf4bbfc39ae40b642c80c18654dae9e66",
+  "dataset": "cifar",
+  "family": "quaternion",
+  "compact_config": {
+    "seed": 2026,
+    "models": [
+      "quaternion",
+      "real"
+    ],
+    "quaternion_widths": [
+      2,
+      4,
+      8
+    ],
+    "real_widths": [
+      16,
+      32,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "epochs": 50,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "minimum_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "target_accuracy": 0.8,
+    "device": "cuda",
+    "mixed_precision": true,
+    "cpu_threads": 4,
+    "augmentation": "Per-image random crop from 4-pixel zero padding and horizontal flip, on training only.",
+    "split_source": "results/rgb_pilot/split_indices.npz",
+    "archive": ".cache/keras/datasets/cifar-10-batches-py-target_archive",
+    "checkpoint_selection": "Minimum validation cross-entropy; test only after both model trainings finish.",
+    "scope": "One-seed CNN quality gate. 80 percent is a target until measured, not an architecture guarantee."
+  },
+  "masks": [
+    [
+      5,
+      6
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      6,
+      11
+    ],
+    [
+      4,
+      7,
+      11,
+      14
+    ],
+    [
+      0,
+      2,
+      3,
+      7,
+      21,
+      26,
+      28,
+      30
+    ],
+    [
+      0,
+      3,
+      12,
+      14,
+      17,
+      22,
+      28,
+      30
+    ]
+  ],
+  "diagnostics": {
+    "BN": {
+      "checks": {
+        "parameters_bitwise_unchanged": true,
+        "other_buffers_bitwise_unchanged": true,
+        "all_modules_in_evaluation_mode": true,
+        "no_parameter_gradients": true,
+        "expected_batch_counters": true,
+        "finite_statistics": true
+      },
+      "images": 500,
+      "labels_used": false,
+      "estimator": "Cumulative mean of equal-batch BN means and unbiased within-batch variances; simultaneous train-mode BNs",
+      "full_forward_passes": 1,
+      "bn_layers": 6
+    }
+  },
+  "CHECK": {
+    "per_site": [
+      {
+        "sse": 4262673.5550645245,
+        "elements": 4096000,
+        "mse": 1.040691785904425
+      },
+      {
+        "sse": 4094154.6903299903,
+        "elements": 2048000,
+        "mse": 1.9990989698876906
+      },
+      {
+        "sse": 6245158.001551471,
+        "elements": 2048000,
+        "mse": 3.049393555445054
+      },
+      {
+        "sse": 2983358.084139529,
+        "elements": 1024000,
+        "mse": 2.913435629042509
+      },
+      {
+        "sse": 3164959.7552218502,
+        "elements": 1024000,
+        "mse": 3.090781010958838
+      },
+      {
+        "sse": 96695.5219645942,
+        "elements": 5000,
+        "mse": 19.33910439291884
+      }
+    ],
+    "pooled_mse": 2.034846228235428
+  },
+  "native_wall_seconds": 0.3503172999480739,
+  "counts": {
+    "real_parameters": 5090,
+    "quaternion_convolutions": 6,
+    "dense_real_convolutions": 0,
+    "output_group_widths": [
+      2,
+      2,
+      4,
+      4,
+      8,
+      8
+    ],
+    "bn_layers": 6
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "sha256": "b559541948d9daab78e48a48cc06f34c66c688634dc456451892870c82ea294f",
+  "dataset": "cifar",
+  "family": "quaternion",
+  "compact_config": {
+    "seed": 2026,
+    "models": [
+      "quaternion",
+      "real"
+    ],
+    "quaternion_widths": [
+      4,
+      8,
+      16
+    ],
+    "real_widths": [
+      16,
+      32,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "epochs": 50,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "minimum_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "target_accuracy": 0.8,
+    "device": "cuda",
+    "mixed_precision": true,
+    "cpu_threads": 4,
+    "augmentation": "Per-image random crop from 4-pixel zero padding and horizontal flip, on training only.",
+    "split_source": "results/rgb_pilot/split_indices.npz",
+    "archive": ".cache/keras/datasets/cifar-10-batches-py-target_archive",
+    "checkpoint_selection": "Minimum validation cross-entropy; test only after both model trainings finish.",
+    "scope": "One-seed CNN quality gate. 80 percent is a target until measured, not an architecture guarantee."
+  },
+  "masks": [
+    [
+      3,
+      5,
+      6,
+      7
+    ],
+    [
+      1,
+      2,
+      4,
+      5
+    ],
+    [
+      0,
+      1,
+      2,
+      5,
+      6,
+      10,
+      11,
+      13
+    ],
+    [
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      14
+    ],
+    [
+      0,
+      2,
+      3,
+      4,
+      7,
+      8,
+      12,
+      14,
+      18,
+      19,
+      21,
+      26,
+      28,
+      29,
+      30,
+      31
+    ],
+    [
+      0,
+      3,
+      4,
+      8,
+      10,
+      11,
+      12,
+      14,
+      15,
+      17,
+      22,
+      24,
+      25,
+      27,
+      28,
+      30
+    ]
+  ],
+  "diagnostics": {},
+  "CHECK": {
+    "per_site": [
+      {
+        "sse": 8034703.970297692,
+        "elements": 8192000,
+        "mse": 0.9807988244992301
+      },
+      {
+        "sse": 4461836.513526025,
+        "elements": 4096000,
+        "mse": 1.0893155550600648
+      },
+      {
+        "sse": 8827908.435250562,
+        "elements": 4096000,
+        "mse": 2.155251082824844
+      },
+      {
+        "sse": 4236649.772456962,
+        "elements": 2048000,
+        "mse": 2.068676646707501
+      },
+      {
+        "sse": 4986913.771648751,
+        "elements": 2048000,
+        "mse": 2.4350164900628664
+      },
+      {
+        "sse": 92702.84349365506,
+        "elements": 5000,
+        "mse": 18.54056869873101
+      }
+    ],
+    "pooled_mse": 1.4957635004478227
+  },
+  "native_wall_seconds": 0.668080200033728,
+  "counts": {
+    "real_parameters": 19098,
+    "quaternion_convolutions": 6,
+    "dense_real_convolutions": 0,
+    "output_group_widths": [
+      4,
+      4,
+      8,
+      8,
+      16,
+      16
+    ],
+    "bn_layers": 6
+  }
+}

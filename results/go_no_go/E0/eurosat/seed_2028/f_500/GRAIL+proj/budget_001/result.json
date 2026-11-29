@@ -1,0 +1,77 @@
+{
+  "phase": "E0",
+  "dataset": "eurosat",
+  "architecture": "CNN6",
+  "seed": 2028,
+  "fraction": 0.5,
+  "selection": "S1",
+  "method": "GRAIL+proj",
+  "repair_recipe": "FT-low",
+  "budget": 1,
+  "label_setting": "CE",
+  "validation_accuracy": 0.752,
+  "validation_ce": 0.6826827138662338,
+  "validation_correct": 752,
+  "validation_n": 1000,
+  "CHECK_reconstruction_error": 1.2847800014045925,
+  "CHECK_per_site": [
+    {
+      "sse": 13210300.486745298,
+      "elements": 32768000,
+      "mse": 0.40314637715897517
+    },
+    {
+      "sse": 18853952.833695758,
+      "elements": 16384000,
+      "mse": 1.150753957134751
+    },
+    {
+      "sse": 30905784.173434645,
+      "elements": 16384000,
+      "mse": 1.8863393660543606
+    },
+    {
+      "sse": 23847150.852751985,
+      "elements": 8192000,
+      "mse": 2.911029156830076
+    },
+    {
+      "sse": 18353390.269546866,
+      "elements": 8192000,
+      "mse": 2.2404040856380454
+    },
+    {
+      "sse": 85022.99889668246,
+      "elements": 5000,
+      "mse": 17.00459977933649
+    }
+  ],
+  "projected_away_energy": 0.55872956839152,
+  "real_parameters": 19098,
+  "wall_seconds": 5.562266399967484,
+  "gpu_hours": 0.0015450739999909677,
+  "native_wall_seconds": 0.30740470002638176,
+  "history": [
+    {
+      "epoch": 1,
+      "train_augmented_loss": 2.006613174944508,
+      "train_augmented_accuracy": 0.4928061224489796,
+      "learning_rate_end": 1e-06,
+      "epoch_seconds": 5.173138999962248,
+      "validation": {
+        "cross_entropy": 0.6826827138662338,
+        "accuracy": 0.752
+      }
+    }
+  ],
+  "optimizer_counts": {
+    "attempted": 154,
+    "successful": 152
+  },
+  "checkpoint_sha256": "24047faf731d92bfa2305ac253d40d6ab586e6300d060fa78a1068e742ea7da6",
+  "logits_sha256": "9bfcc9005fbd214bbb3d549e77cb8fe587183149e3fb60f87a190c700a6895d5",
+  "run_id": "E0/eurosat/seed_2028/f_500/GRAIL+proj/budget_001",
+  "final_epoch_primary": true,
+  "reload_exact": true,
+  "test_inference": false
+}

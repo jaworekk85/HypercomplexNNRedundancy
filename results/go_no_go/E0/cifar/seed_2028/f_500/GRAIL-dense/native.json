@@ -1,0 +1,222 @@
+{
+  "sha256": "5ccf6b3d36d7dbc27051dd84aaf09bf73879be0b21423dbd3a29bc7638b273fc",
+  "dataset": "cifar",
+  "family": "free",
+  "compact_config": {
+    "seed": 2028,
+    "models": [
+      "quaternion",
+      "real"
+    ],
+    "quaternion_widths": [
+      4,
+      8,
+      16
+    ],
+    "real_widths": [
+      16,
+      32,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "epochs": 50,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "minimum_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "target_accuracy": 0.8,
+    "device": "cuda",
+    "mixed_precision": true,
+    "cpu_threads": 4,
+    "augmentation": "Per-image random crop from 4-pixel zero padding and horizontal flip, on training only.",
+    "split_source": "results/rgb_pilot/split_indices.npz",
+    "archive": ".cache/keras/datasets/cifar-10-batches-py-target_archive",
+    "checkpoint_selection": "Minimum validation cross-entropy; test only after both model trainings finish.",
+    "scope": "One-seed CNN quality gate. 80 percent is a target until measured, not an architecture guarantee."
+  },
+  "masks": [
+    [
+      0,
+      1,
+      2,
+      4
+    ],
+    [
+      1,
+      2,
+      5,
+      6
+    ],
+    [
+      0,
+      3,
+      4,
+      5,
+      6,
+      9,
+      11,
+      15
+    ],
+    [
+      2,
+      3,
+      5,
+      7,
+      8,
+      11,
+      13,
+      15
+    ],
+    [
+      0,
+      2,
+      4,
+      5,
+      7,
+      15,
+      16,
+      17,
+      19,
+      23,
+      24,
+      26,
+      27,
+      28,
+      30,
+      31
+    ],
+    [
+      5,
+      6,
+      8,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      22,
+      25,
+      27,
+      28,
+      29,
+      31
+    ]
+  ],
+  "diagnostics": [
+    {
+      "site": [
+        0,
+        0
+      ],
+      "projected_away_squared_energy": 20.390650584662865,
+      "total_correction_squared_energy": 34.394042545888496,
+      "projected_energy_fraction": 0.5928541420351411,
+      "full_merged_squared_energy": 76.27500755403537
+    },
+    {
+      "site": [
+        0,
+        1
+      ],
+      "projected_away_squared_energy": 16.99768220476456,
+      "total_correction_squared_energy": 28.16475473354369,
+      "projected_energy_fraction": 0.6035089730258024,
+      "full_merged_squared_energy": 117.52626261298511
+    },
+    {
+      "site": [
+        1,
+        0
+      ],
+      "projected_away_squared_energy": 27.123889444492715,
+      "total_correction_squared_energy": 45.23970845993958,
+      "projected_energy_fraction": 0.5995593333345929,
+      "full_merged_squared_energy": 162.99869901765373
+    },
+    {
+      "site": [
+        1,
+        1
+      ],
+      "projected_away_squared_energy": 36.744144512209886,
+      "total_correction_squared_energy": 81.67678954329955,
+      "projected_energy_fraction": 0.44987253683288575,
+      "full_merged_squared_energy": 363.75469361925786
+    },
+    {
+      "site": [
+        2,
+        0
+      ],
+      "projected_away_squared_energy": 80.93179822535883,
+      "total_correction_squared_energy": 129.53900380279237,
+      "projected_energy_fraction": 0.6247677984969516,
+      "full_merged_squared_energy": 400.9239589588457
+    },
+    {
+      "site": [
+        2,
+        1
+      ],
+      "consumer": "real_readout",
+      "projected_energy_fraction": null
+    }
+  ],
+  "CHECK": {
+    "per_site": [
+      {
+        "sse": 1590345.0185596384,
+        "elements": 8192000,
+        "mse": 0.19413391339839337
+      },
+      {
+        "sse": 2044548.7454957888,
+        "elements": 4096000,
+        "mse": 0.4991574085683078
+      },
+      {
+        "sse": 4651318.0633399505,
+        "elements": 4096000,
+        "mse": 1.1355756990576051
+      },
+      {
+        "sse": 3312490.178384143,
+        "elements": 2048000,
+        "mse": 1.6174268449141322
+      },
+      {
+        "sse": 3571351.18364621,
+        "elements": 2048000,
+        "mse": 1.743823820139751
+      },
+      {
+        "sse": 57844.92211688747,
+        "elements": 5000,
+        "mse": 11.568984423377495
+      }
+    ],
+    "pooled_mse": 0.7433682260943429
+  },
+  "native_wall_seconds": 0.1289723999798298,
+  "counts": {
+    "real_parameters": 72666,
+    "quaternion_convolutions": 1,
+    "dense_real_convolutions": 5,
+    "output_group_widths": [
+      4,
+      4,
+      8,
+      8,
+      16,
+      16
+    ],
+    "bn_layers": 6
+  }
+}

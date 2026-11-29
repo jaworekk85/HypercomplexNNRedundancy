@@ -1,0 +1,188 @@
+{
+  "sha256": "62de647a7871a83442001e3ce4cd1eb99d99d57565386ced46caad464dbed765",
+  "dataset": "eurosat",
+  "family": "quaternion",
+  "compact_config": {
+    "seed": 2026,
+    "models": [
+      "quaternion",
+      "real"
+    ],
+    "quaternion_widths": [
+      6,
+      12,
+      24
+    ],
+    "real_widths": [
+      16,
+      32,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "epochs": 50,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "minimum_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "device": "cuda",
+    "mixed_precision": true,
+    "cpu_threads": 4,
+    "augmentation": "Per-image random crop from 4-pixel zero padding and horizontal flip, on training only (unchanged CIFAR trainer).",
+    "checkpoint_selection": "Minimum validation cross-entropy, as in the frozen CIFAR trainer.",
+    "dataset": "EuroSAT four-band (NIR,R,G,B)"
+  },
+  "masks": [
+    [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    [
+      0,
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      14,
+      15
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      14,
+      15
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      15,
+      16,
+      17,
+      19,
+      21,
+      22,
+      23,
+      24,
+      28,
+      30,
+      31
+    ],
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      19,
+      20,
+      22,
+      25,
+      26,
+      27,
+      28,
+      29,
+      31
+    ]
+  ],
+  "diagnostics": {},
+  "CHECK": {
+    "per_site": [
+      {
+        "sse": 21944235.784369107,
+        "elements": 49152000,
+        "mse": 0.4464566199619366
+      },
+      {
+        "sse": 23058830.664775502,
+        "elements": 24576000,
+        "mse": 0.9382662217112427
+      },
+      {
+        "sse": 23271865.474676654,
+        "elements": 24576000,
+        "mse": 0.9469346303172467
+      },
+      {
+        "sse": 35707179.73074221,
+        "elements": 12288000,
+        "mse": 2.9058577254835782
+      },
+      {
+        "sse": 26310966.80461181,
+        "elements": 12288000,
+        "mse": 2.1411919600107265
+      },
+      {
+        "sse": 139864.21364033685,
+        "elements": 5000,
+        "mse": 27.97284272806737
+      }
+    ],
+    "pooled_mse": 1.0614228154194216
+  },
+  "native_wall_seconds": 0.5043551999842748,
+  "counts": {
+    "real_parameters": 42034,
+    "quaternion_convolutions": 6,
+    "dense_real_convolutions": 0,
+    "output_group_widths": [
+      6,
+      6,
+      12,
+      12,
+      24,
+      24
+    ],
+    "bn_layers": 6
+  }
+}

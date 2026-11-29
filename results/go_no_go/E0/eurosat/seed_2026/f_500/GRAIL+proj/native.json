@@ -1,0 +1,219 @@
+{
+  "sha256": "3dfdc9b544a81dca54c068b3930b3c33331c59918c5fb443cc16f5b7e9ae48c4",
+  "dataset": "eurosat",
+  "family": "quaternion",
+  "compact_config": {
+    "seed": 2026,
+    "models": [
+      "quaternion",
+      "real"
+    ],
+    "quaternion_widths": [
+      4,
+      8,
+      16
+    ],
+    "real_widths": [
+      16,
+      32,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "epochs": 50,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "minimum_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "device": "cuda",
+    "mixed_precision": true,
+    "cpu_threads": 4,
+    "augmentation": "Per-image random crop from 4-pixel zero padding and horizontal flip, on training only (unchanged CIFAR trainer).",
+    "checkpoint_selection": "Minimum validation cross-entropy, as in the frozen CIFAR trainer.",
+    "dataset": "EuroSAT four-band (NIR,R,G,B)"
+  },
+  "masks": [
+    [
+      1,
+      3,
+      4,
+      5
+    ],
+    [
+      0,
+      2,
+      6,
+      7
+    ],
+    [
+      0,
+      1,
+      3,
+      5,
+      7,
+      9,
+      10,
+      11
+    ],
+    [
+      1,
+      3,
+      5,
+      7,
+      8,
+      12,
+      14,
+      15
+    ],
+    [
+      1,
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11,
+      15,
+      16,
+      17,
+      19,
+      21,
+      28,
+      30,
+      31
+    ],
+    [
+      1,
+      2,
+      4,
+      7,
+      9,
+      10,
+      11,
+      14,
+      16,
+      18,
+      19,
+      22,
+      26,
+      27,
+      28,
+      29
+    ]
+  ],
+  "diagnostics": [
+    {
+      "site": [
+        0,
+        0
+      ],
+      "projected_away_squared_energy": 13.882539399531161,
+      "total_correction_squared_energy": 22.889694246533697,
+      "projected_energy_fraction": 0.6064973716996445,
+      "full_merged_squared_energy": 44.14278729104156
+    },
+    {
+      "site": [
+        0,
+        1
+      ],
+      "projected_away_squared_energy": 11.308480499507713,
+      "total_correction_squared_energy": 18.558118861288612,
+      "projected_energy_fraction": 0.6093548911951785,
+      "full_merged_squared_energy": 74.28589266419254
+    },
+    {
+      "site": [
+        1,
+        0
+      ],
+      "projected_away_squared_energy": 12.538639536626198,
+      "total_correction_squared_energy": 22.32417762175633,
+      "projected_energy_fraction": 0.5616618783935179,
+      "full_merged_squared_energy": 82.32346502463355
+    },
+    {
+      "site": [
+        1,
+        1
+      ],
+      "projected_away_squared_energy": 30.976856149033203,
+      "total_correction_squared_energy": 71.68262200672564,
+      "projected_energy_fraction": 0.4321389938293104,
+      "full_merged_squared_energy": 251.54722440362355
+    },
+    {
+      "site": [
+        2,
+        0
+      ],
+      "projected_away_squared_energy": 44.471431738583746,
+      "total_correction_squared_energy": 73.79122282621135,
+      "projected_energy_fraction": 0.6026656021586766,
+      "full_merged_squared_energy": 239.3474604676971
+    },
+    {
+      "site": [
+        2,
+        1
+      ],
+      "consumer": "real_readout",
+      "projected_energy_fraction": null
+    }
+  ],
+  "CHECK": {
+    "per_site": [
+      {
+        "sse": 18342918.53387297,
+        "elements": 32768000,
+        "mse": 0.5597814493979788
+      },
+      {
+        "sse": 26457455.789663192,
+        "elements": 16384000,
+        "mse": 1.61483494809956
+      },
+      {
+        "sse": 28837666.72759171,
+        "elements": 16384000,
+        "mse": 1.7601114946039862
+      },
+      {
+        "sse": 35278940.34056598,
+        "elements": 8192000,
+        "mse": 4.306511272041745
+      },
+      {
+        "sse": 24260489.24248679,
+        "elements": 8192000,
+        "mse": 2.9614855032332508
+      },
+      {
+        "sse": 186878.4240574299,
+        "elements": 5000,
+        "mse": 37.375684811485975
+      }
+    ],
+    "pooled_mse": 1.627883418471017
+  },
+  "native_wall_seconds": 0.3139501999830827,
+  "counts": {
+    "real_parameters": 19098,
+    "quaternion_convolutions": 6,
+    "dense_real_convolutions": 0,
+    "output_group_widths": [
+      4,
+      4,
+      8,
+      8,
+      16,
+      16
+    ],
+    "bn_layers": 6
+  }
+}

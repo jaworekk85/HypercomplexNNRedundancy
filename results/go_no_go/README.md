@@ -17,6 +17,8 @@ local. Reproduction/resume requires the exact parent/data assets listed in
 `protocol.json`; a code-only clone does not contain those assets. Runtime state,
 aggregate CSV/JSON and the running report can change while the worker is active.
 Only an existing completion audit establishes that a phase finished.
+The [closed E0 record](E0_COMPLETED.md) and `E0_COMPLETED.json` retain its complete
+378-row outcome independently of the active root report for later phases.
 
 The unchanged official GRAIL subset is vendored with its MIT license and
 upstream commit/blob provenance in `third_party/grail_vision`. Restore/verify its

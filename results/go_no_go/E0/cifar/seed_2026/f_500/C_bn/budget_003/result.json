@@ -1,0 +1,99 @@
+{
+  "phase": "E0",
+  "dataset": "cifar",
+  "architecture": "CNN6",
+  "seed": 2026,
+  "fraction": 0.5,
+  "selection": "S1",
+  "method": "C_bn",
+  "repair_recipe": "FT-low",
+  "budget": 3,
+  "label_setting": "CE",
+  "validation_accuracy": 0.52,
+  "validation_ce": 1.4430430297851562,
+  "validation_correct": 520,
+  "validation_n": 1000,
+  "CHECK_reconstruction_error": 1.5401121971053202,
+  "CHECK_per_site": [
+    {
+      "sse": 9544862.158854853,
+      "elements": 8192000,
+      "mse": 1.1651443065008367
+    },
+    {
+      "sse": 4055799.138526361,
+      "elements": 4096000,
+      "mse": 0.9901853365542873
+    },
+    {
+      "sse": 9936621.650144253,
+      "elements": 4096000,
+      "mse": 2.425933020054749
+    },
+    {
+      "sse": 3537316.865168661,
+      "elements": 2048000,
+      "mse": 1.7272055005706353
+    },
+    {
+      "sse": 4423480.156426251,
+      "elements": 2048000,
+      "mse": 2.159902420130005
+    },
+    {
+      "sse": 51118.38858210161,
+      "elements": 5000,
+      "mse": 10.223677716420323
+    }
+  ],
+  "projected_away_energy": null,
+  "real_parameters": 19098,
+  "wall_seconds": 23.631218800030183,
+  "gpu_hours": 0.0065642274444528284,
+  "native_wall_seconds": 0.43152420001570135,
+  "history": [
+    {
+      "epoch": 1,
+      "train_augmented_loss": 1.9746648842493693,
+      "train_augmented_accuracy": 0.291625,
+      "learning_rate_end": 7.525000000000007e-05,
+      "epoch_seconds": 7.941917899996042,
+      "validation": {
+        "cross_entropy": 1.512352752685547,
+        "accuracy": 0.489
+      }
+    },
+    {
+      "epoch": 2,
+      "train_augmented_loss": 1.7544304946263631,
+      "train_augmented_accuracy": 0.36535416666666665,
+      "learning_rate_end": 2.5750000000000036e-05,
+      "epoch_seconds": 7.791226000001188,
+      "validation": {
+        "cross_entropy": 1.4497636566162109,
+        "accuracy": 0.523
+      }
+    },
+    {
+      "epoch": 3,
+      "train_augmented_loss": 1.7137110112508138,
+      "train_augmented_accuracy": 0.3795208333333333,
+      "learning_rate_end": 1e-06,
+      "epoch_seconds": 7.36651239998173,
+      "validation": {
+        "cross_entropy": 1.4430430297851562,
+        "accuracy": 0.52
+      }
+    }
+  ],
+  "optimizer_counts": {
+    "attempted": 1125,
+    "successful": 1125
+  },
+  "checkpoint_sha256": "c12ca55866d9fa945e21c94f456da2c52135f777b60f940a0e35e5978dcb676c",
+  "logits_sha256": "1eb8a64af5e2073fb7e5e5a41ca33126ffac504aba431bf68e79a34e08070c2b",
+  "run_id": "E0/cifar/seed_2026/f_500/C_bn/budget_003",
+  "final_epoch_primary": true,
+  "reload_exact": true,
+  "test_inference": false
+}

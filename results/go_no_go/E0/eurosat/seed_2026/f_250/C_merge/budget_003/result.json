@@ -1,0 +1,99 @@
+{
+  "phase": "E0",
+  "dataset": "eurosat",
+  "architecture": "CNN6",
+  "seed": 2026,
+  "fraction": 0.25,
+  "selection": "S1",
+  "method": "C_merge",
+  "repair_recipe": "FT-low",
+  "budget": 3,
+  "label_setting": "CE",
+  "validation_accuracy": 0.923,
+  "validation_ce": 0.23159212946891786,
+  "validation_correct": 923,
+  "validation_n": 1000,
+  "CHECK_reconstruction_error": 0.44733714028174915,
+  "CHECK_per_site": [
+    {
+      "sse": 9148106.804970166,
+      "elements": 49152000,
+      "mse": 0.1861187094110141
+    },
+    {
+      "sse": 10521694.990195308,
+      "elements": 24576000,
+      "mse": 0.4281288651609419
+    },
+    {
+      "sse": 12654933.81172116,
+      "elements": 24576000,
+      "mse": 0.514930575021206
+    },
+    {
+      "sse": 12489623.984840576,
+      "elements": 12288000,
+      "mse": 1.016408201891323
+    },
+    {
+      "sse": 10137600.998978682,
+      "elements": 12288000,
+      "mse": 0.8250000812970932
+    },
+    {
+      "sse": 19063.892816845902,
+      "elements": 5000,
+      "mse": 3.8127785633691804
+    }
+  ],
+  "projected_away_energy": null,
+  "real_parameters": 42034,
+  "wall_seconds": 25.922829399991315,
+  "gpu_hours": 0.007200785944442032,
+  "native_wall_seconds": 0.5277770000393502,
+  "history": [
+    {
+      "epoch": 1,
+      "train_augmented_loss": 0.5553125580962823,
+      "train_augmented_accuracy": 0.8158673469387755,
+      "learning_rate_end": 7.525e-05,
+      "epoch_seconds": 8.42838280001888,
+      "validation": {
+        "cross_entropy": 0.2433644984960556,
+        "accuracy": 0.923
+      }
+    },
+    {
+      "epoch": 2,
+      "train_augmented_loss": 0.4096323273619827,
+      "train_augmented_accuracy": 0.8623469387755102,
+      "learning_rate_end": 2.5749999999999996e-05,
+      "epoch_seconds": 8.392222900001798,
+      "validation": {
+        "cross_entropy": 0.22804665100574492,
+        "accuracy": 0.923
+      }
+    },
+    {
+      "epoch": 3,
+      "train_augmented_loss": 0.38929261971493156,
+      "train_augmented_accuracy": 0.8668367346938776,
+      "learning_rate_end": 1e-06,
+      "epoch_seconds": 8.410759799997322,
+      "validation": {
+        "cross_entropy": 0.23159212946891786,
+        "accuracy": 0.923
+      }
+    }
+  ],
+  "optimizer_counts": {
+    "attempted": 462,
+    "successful": 461
+  },
+  "checkpoint_sha256": "dc892451d2af71ce5117a6925541f495fc19379e7fe80741d45d0e6a039ee9aa",
+  "logits_sha256": "e59a07f27ebc30e444d159253cf2f694ae8d7f84bb2b3e840bbe45aaa3060680",
+  "run_id": "E0/eurosat/seed_2026/f_250/C_merge/budget_003",
+  "final_epoch_primary": true,
+  "reload_exact": true,
+  "test_inference": false
+}

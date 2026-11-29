@@ -1,0 +1,194 @@
+{
+  "sha256": "966a4210d9c68b0362294cf16160e6270756066689fc53b237a3299c824fa508",
+  "dataset": "cifar",
+  "family": "free",
+  "compact_config": {
+    "seed": 2026,
+    "models": [
+      "quaternion",
+      "real"
+    ],
+    "quaternion_widths": [
+      2,
+      4,
+      8
+    ],
+    "real_widths": [
+      16,
+      32,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "epochs": 50,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "minimum_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "target_accuracy": 0.8,
+    "device": "cuda",
+    "mixed_precision": true,
+    "cpu_threads": 4,
+    "augmentation": "Per-image random crop from 4-pixel zero padding and horizontal flip, on training only.",
+    "split_source": "results/rgb_pilot/split_indices.npz",
+    "archive": ".cache/keras/datasets/cifar-10-batches-py-target_archive",
+    "checkpoint_selection": "Minimum validation cross-entropy; test only after both model trainings finish.",
+    "scope": "One-seed CNN quality gate. 80 percent is a target until measured, not an architecture guarantee."
+  },
+  "masks": [
+    [
+      5,
+      6
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      0,
+      2,
+      6,
+      11
+    ],
+    [
+      4,
+      7,
+      11,
+      14
+    ],
+    [
+      0,
+      2,
+      3,
+      7,
+      21,
+      26,
+      28,
+      30
+    ],
+    [
+      0,
+      3,
+      12,
+      14,
+      17,
+      22,
+      28,
+      30
+    ]
+  ],
+  "diagnostics": [
+    {
+      "site": [
+        0,
+        0
+      ],
+      "projected_away_squared_energy": 15.231373036501648,
+      "total_correction_squared_energy": 21.798315281500035,
+      "projected_energy_fraction": 0.6987408356933129,
+      "full_merged_squared_energy": 32.395303830118166
+    },
+    {
+      "site": [
+        0,
+        1
+      ],
+      "projected_away_squared_energy": 8.035516643147979,
+      "total_correction_squared_energy": 13.415960671307221,
+      "projected_energy_fraction": 0.5989520124588302,
+      "full_merged_squared_energy": 48.83027800142037
+    },
+    {
+      "site": [
+        1,
+        0
+      ],
+      "projected_away_squared_energy": 27.88035485736506,
+      "total_correction_squared_energy": 48.97484849985225,
+      "projected_energy_fraction": 0.5692790424343869,
+      "full_merged_squared_energy": 85.87954880738701
+    },
+    {
+      "site": [
+        1,
+        1
+      ],
+      "projected_away_squared_energy": 22.732888551215943,
+      "total_correction_squared_energy": 47.442048402147734,
+      "projected_energy_fraction": 0.4791717330271686,
+      "full_merged_squared_energy": 137.4851484284994
+    },
+    {
+      "site": [
+        2,
+        0
+      ],
+      "projected_away_squared_energy": 36.09855446012716,
+      "total_correction_squared_energy": 61.73954421523632,
+      "projected_energy_fraction": 0.5846909775407545,
+      "full_merged_squared_energy": 118.14985379435257
+    },
+    {
+      "site": [
+        2,
+        1
+      ],
+      "consumer": "real_readout",
+      "projected_energy_fraction": null
+    }
+  ],
+  "CHECK": {
+    "per_site": [
+      {
+        "sse": 2988978.19877481,
+        "elements": 4096000,
+        "mse": 0.7297310055602564
+      },
+      {
+        "sse": 3122936.167826328,
+        "elements": 2048000,
+        "mse": 1.5248711756964493
+      },
+      {
+        "sse": 3864020.833174297,
+        "elements": 2048000,
+        "mse": 1.8867289224483872
+      },
+      {
+        "sse": 2408615.639235573,
+        "elements": 1024000,
+        "mse": 2.352163710190989
+      },
+      {
+        "sse": 2470240.598189667,
+        "elements": 1024000,
+        "mse": 2.4123443341695965
+      },
+      {
+        "sse": 99521.93686836466,
+        "elements": 5000,
+        "mse": 19.904387373672932
+      }
+    ],
+    "pooled_mse": 1.4596694362195255
+  },
+  "native_wall_seconds": 0.33273090003058314,
+  "counts": {
+    "real_parameters": 18482,
+    "quaternion_convolutions": 1,
+    "dense_real_convolutions": 5,
+    "output_group_widths": [
+      2,
+      2,
+      4,
+      4,
+      8,
+      8
+    ],
+    "bn_layers": 6
+  }
+}

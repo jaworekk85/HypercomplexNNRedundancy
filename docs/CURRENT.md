@@ -14,6 +14,13 @@ test predictions; earlier project studies evaluated both datasets' test sets.
 
 ## Active: compensation go/no-go pilot v2
 
+E0 completed all378rows at13:05Europe/Warsaw on2026-11-29; its final audit
+passed756checkpoint/logit hashes,48source hashes and35input hashes. E1 then
+started automatically. [Closed E0 record](../results/go_no_go/E0_COMPLETED.md).
+The zero-repair50% gate is GO (mean direct-minus-projection +37.67pp CIFAR,
++69.17pp EuroSAT,6/6positive parent pairs). This is not the overall pilot verdict:
+selection and survival after repair remain pending in E1/E2/E3.
+
 Recovery preflight verified original E0/follow-up definitions,99 completed
 model/logit pairs and cached native checkpoint hashes. Four operational tests
 pass, including real Windows reader blocking/release, bounded persistent error

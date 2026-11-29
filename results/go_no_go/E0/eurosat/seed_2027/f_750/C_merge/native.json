@@ -1,0 +1,132 @@
+{
+  "sha256": "50253d726f73b157a44893f67301eda1e3ee98017f05a424a2b64ebe5d4dd761",
+  "dataset": "eurosat",
+  "family": "quaternion",
+  "compact_config": {
+    "seed": 2027,
+    "models": [
+      "quaternion",
+      "real"
+    ],
+    "quaternion_widths": [
+      2,
+      4,
+      8
+    ],
+    "real_widths": [
+      16,
+      32,
+      64
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "epochs": 50,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "minimum_learning_rate": 1e-05,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "device": "cuda",
+    "mixed_precision": true,
+    "cpu_threads": 4,
+    "augmentation": "Per-image random crop from 4-pixel zero padding and horizontal flip, on training only (unchanged CIFAR trainer).",
+    "checkpoint_selection": "Minimum validation cross-entropy, as in the frozen CIFAR trainer.",
+    "dataset": "EuroSAT four-band (NIR,R,G,B)"
+  },
+  "masks": [
+    [
+      0,
+      2
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      2,
+      3,
+      11,
+      15
+    ],
+    [
+      8,
+      9,
+      10,
+      13
+    ],
+    [
+      0,
+      3,
+      6,
+      9,
+      11,
+      16,
+      17,
+      27
+    ],
+    [
+      0,
+      7,
+      15,
+      16,
+      25,
+      26,
+      28,
+      30
+    ]
+  ],
+  "diagnostics": {},
+  "CHECK": {
+    "per_site": [
+      {
+        "sse": 8369526.94666733,
+        "elements": 16384000,
+        "mse": 0.510835384928426
+      },
+      {
+        "sse": 13692677.122662315,
+        "elements": 8192000,
+        "mse": 1.6714693753249896
+      },
+      {
+        "sse": 19199020.650783908,
+        "elements": 8192000,
+        "mse": 2.343630450535145
+      },
+      {
+        "sse": 14704996.448476436,
+        "elements": 4096000,
+        "mse": 3.590087023553817
+      },
+      {
+        "sse": 12539494.630294874,
+        "elements": 4096000,
+        "mse": 3.0614000562243344
+      },
+      {
+        "sse": 212226.57385511324,
+        "elements": 5000,
+        "mse": 42.445314771022645
+      }
+    ],
+    "pooled_mse": 1.6774793695286216
+  },
+  "native_wall_seconds": 0.30546900001354516,
+  "counts": {
+    "real_parameters": 5090,
+    "quaternion_convolutions": 6,
+    "dense_real_convolutions": 0,
+    "output_group_widths": [
+      2,
+      2,
+      4,
+      4,
+      8,
+      8
+    ],
+    "bn_layers": 6
+  }
+}
