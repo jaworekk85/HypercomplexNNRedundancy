@@ -1,4 +1,17 @@
-# IJCNN manuscript checkpoint
+# IJCNN drafts
+
+The current compensation draft is **[Fitting within the Hamilton Family:
+Post-Pruning Compensation in Quaternion CNNs](compensation/draft.pdf)**.
+[LaTeX source](compensation/main.tex). It has six Letter pages, two figures,
+four tables and 12 canonical citations, using all378closed E0 rows. E1--E3 are
+explicitly outside its reported evidence. It is a research draft for author review.
+
+Build it with `powershell -NoProfile -ExecutionPolicy Bypass -File paper/compensation/build.ps1`.
+The build generates tables/figures from saved metrics, then verifies the PDF,
+source/data hashes and bibliography. It does not run inference or change the old
+draft. TeX resources are cached; `-FetchMissingResources` permits necessary downloads.
+
+## Preserved grouping checkpoint
 
 **Quaternion Channel Grouping under Structural Compression: Constraints,
 Recovery, and Retraining**. [PDF](draft.pdf), [LaTeX](main.tex).

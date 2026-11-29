@@ -46,7 +46,7 @@ the scratch baseline are standard; no theorem-priority claim is made.
 - [Structural hypotheses and equations](docs/STRUCTURE_HYPOTHESIS.md), a historical
   mathematical record rather than the active experiment queue.
 
-The paper cites 25 existing canonical sources. Its generated bibliography is
+The preserved grouping paper cites 25 existing canonical sources. Its generated bibliography is
 verified by [the current citation check](paper/literature_verification_completed.json).
 The [earlier verification](paper/literature_verification.json) and raw BibTeX
 exports under `docs/literature/exports/` retain retrieval scope, hashes and access
@@ -61,6 +61,10 @@ nine metadata fields verified; [retrieval record](docs/literature/exports/2026-1
 The primary paper's temperature-scaling section was inspected. This adds one
 canonical reference, without claiming method novelty or changing the 25 printed
 paper citations. No systematic calibration literature review was performed.
+
+The new compensation draft under `paper/compensation` prints12existing canonical
+entries. Its generated subset and evidence hashes are verified independently;
+this drafting step adds no new reference, literature search or BibTeX download.
 
 2026-11-29 portfolio review: the lead is reopened beyond regrouping. Existing
 GRAIL2026 and He2017ChannelPruning establish reconstruction/compensation; a new
