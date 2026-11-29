@@ -1,0 +1,10 @@
+S5 = Taylor-FO (Molchanov et al., 2019) with teacher pseudo-labels.
+FIT labels are frozen-parent argmax predictions. At the original eval-mode network,
+all component gates equal one. For each fixed minibatch compute mean CE against
+those pseudo-labels; sum gate gradients across the four components of each unit,
+then average the square of that sum across minibatches. Fixed FIT order, batch100,
+seed fixed. Stop and report if scores are constant/nonfinite, or if more than10%
+of units have numerically zero importance. Numerical zero: score <= max(1e-24,
+1e-12*maximum score); constant: range <=1e-12*max(maximum,1e-30).
+The user explicitly rejected both KL-at-identity and0.9gates and authorized this
+definition before protocol freeze on2026-11-29.

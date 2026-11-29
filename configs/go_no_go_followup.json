@@ -1,0 +1,9 @@
+{
+  "E1": {"selectors": ["S0_draw0", "S0_draw1", "S0_draw2", "S1", "S2", "S3", "S4", "S5", "S6", "S7"], "budgets": [0, 1], "expected_rows": 360},
+  "E2": {"methods": ["C_direct", "GRAIL+proj", "C_none", "C_bn", "scratch"], "budgets": [1, 3, 10, 30], "scratch_full_budget": 50, "expected_rows": 378},
+  "E3": {"methods": ["C_direct", "GRAIL+proj", "C_none"], "fraction": 0.75, "budgets": [10, 30], "recipes": ["FT-low", "LR-rewind"], "expected_rows": 72},
+  "S6": {"order": "shallow_to_deep", "inner_FIT": [0, 250], "outer_FIT": [250, 500], "fresh_ridge_solve_per_candidate": true, "Schur_fast_path": false, "ridge_center": "inner_FIT_GRAIL_plus_projection", "final_common_refit_images": 500},
+  "S4": {"criterion": "existing full-map pair reconstruction times outgoing energy", "above_50_percent": "repeat existing disjoint selector on survivors"},
+  "S7": {"official_method": "ResNet18_WandaPruning._wanda_scores_conv", "beta_row": 0.5, "whole_unit_reduction": "sum four output-component scores"},
+  "training": {"implementation": "validation-only AST adapter of frozen epoch-resumable repair", "scratch_and_rewind": "epoch-wise cosine schedule adapter", "stream_offsets": [80000, 90000], "test_inference": false}
+}

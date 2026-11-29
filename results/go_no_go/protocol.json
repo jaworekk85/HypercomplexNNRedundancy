@@ -1,0 +1,182 @@
+{
+  "config": {
+    "output": "results/go_no_go",
+    "protocol_markdown": "results/go_no_go/PROTOCOL_go_no_go.md",
+    "datasets": [
+      "eurosat",
+      "cifar"
+    ],
+    "seeds": [
+      2026,
+      2027,
+      2028
+    ],
+    "fractions": [
+      0.5,
+      0.25,
+      0.75
+    ],
+    "methods": [
+      "C_none",
+      "C_bn",
+      "C_merge",
+      "GRAIL-dense",
+      "GRAIL+proj",
+      "C_feat",
+      "C_direct"
+    ],
+    "budgets": [
+      0,
+      1,
+      3
+    ],
+    "selection": "S1",
+    "fit_batch_size": 100,
+    "ridge_alpha": 0.001,
+    "cpu_threads": 4,
+    "device": "cuda",
+    "repair": {
+      "batch_size": 128,
+      "learning_rate": 0.0001,
+      "minimum_learning_rate": 1e-06,
+      "weight_decay": 0.0001,
+      "mixed_precision": true,
+      "order_seed_offset": 80000,
+      "augment_seed_offset": 90000
+    },
+    "thresholds": {
+      "E0": {
+        "fraction": 0.5,
+        "budget": 0,
+        "mean_gain_pp_each_dataset": 1.0,
+        "positive_pairs_minimum": 5
+      },
+      "E1": {
+        "fraction": 0.5,
+        "budget": 0,
+        "mean_gain_pp_each_dataset": 1.0,
+        "positive_pairs_minimum": 5
+      },
+      "E2": {
+        "fractions": [
+          0.25,
+          0.5
+        ],
+        "budget": 3,
+        "direct_minus_none_mean_pp_each_dataset": 1.0,
+        "positive_pairs_minimum_per_fraction": 5,
+        "direct_minus_projected_mean_pp_each_dataset": 0.5
+      }
+    },
+    "official_grail_commit": "ba5e48b78c6e682b387b343efb9c0300cf969ccd",
+    "scientific_test_inference": false,
+    "full_pilot_decision_date": "2026-12-14",
+    "S5": {
+      "loss": "cross_entropy_teacher_argmax",
+      "gate": 1.0,
+      "batch_size": 100,
+      "aggregation": "mean_batch_square_of_sum_four_component_gradients",
+      "zero_absolute": 1e-24,
+      "zero_relative": 1e-12,
+      "stop_zero_fraction_above": 0.1
+    }
+  },
+  "source_hashes": {
+    "scripts/run_activation_queue.py": "bfad3f52a81082a319be03837d20d735961f52c81ea9c9cbe097ed359e846566",
+    "src/activations/similarity.py": "b5eec8ce2f0faaa73cbc0d73b7c3571dea55f47db76af40f48edd07175cf7abc",
+    "scripts/go_no_go_e0.py": "1fa664e1fd61edb525fd49365e03543b998bd6b000011248e4b48ceb34f43173",
+    "src/evaluation/routing_hardening.py": "8f86443b3fac8eec6a164fea2587a10f01555881032c5555f5fcd15b814e2ebb",
+    "src/compression/multisource.py": "bf1bdf648437bdaf90192aabbe1874683d8c13ce847b970334f07020b068d09e",
+    "src/compression/grouping_mechanism.py": "1b20921102aa4b7bc4835f94232bcd841625d73b61ed4e3301901339436d86a9",
+    "scripts/paper_a_controls.py": "32d8ec5ce47690594133dca0ade80fa2166f704261770078abe8b6afb9712de5",
+    "src/models/cifar_cnn_torch.py": "28fa4e826a11a6627473590eb30051918dbd6c75119853271df06c901683fa30",
+    "scripts/grouping_mechanism_study.py": "d13771ab9c7c839035b0adf40ee5b150fbdc100110ac73638965508d487b2cb7",
+    "scripts/cifar_cnn.py": "1917bcdf898ff89184901796f8b5a0a81a11b73a4a0fbd1cf9497c4485e509c9",
+    "configs/go_no_go_e0.json": "56e5ee15da1cc962ac8fd671bed4bf0374c750f1ae07b3dcc562e3bd0426084f",
+    "src/models/cifar_resnet.py": "df47236bdfe24efd15e2d340bec5af2bc95cdb20c64ec288c196a005e61421a7",
+    "src/models/phm_conv.py": "dec7917a81632f58b4d2c3cfdce81a231030c954e3b3a3db7e4b75b10e854012",
+    "src/compression/multilayer.py": "623af6fd9417782e661ca01eeb30d2e7459b352afeee831156a098e807ec8c14",
+    "src/compression/resnet_core.py": "2b12da8d6e2ec44216aa137dcc6fd6253033a6304f14361d4f14bc13112ee005",
+    "src/trainable_map_repair.py": "98a2486eb8f362f0777bc3390958a95fe0074708d2311c501d47c630fba49f35",
+    "src/compression/quaternion_merging.py": "4c1d1f118072b6976c5266502401aff413da9e09e1d1820ae39fb5877ae6abf3",
+    "src/compression/structure_catalogue.py": "1014aec9289da0bff0f7f89985cf0b9d7be2a45aff90d65f6eb4707843c72e32",
+    "scripts/cifar_grouping_severity.py": "612767426ba547cce049b350b8b08e94b5e60495436b20031af56c93f46c2ad7",
+    "src/compression/direct_consumer.py": "50a1b42a2996d1ab1a34cd5730533a72aa25e39ca0560ebeadea4dbaea7ea106",
+    "src/grouping_repair_curve.py": "20e4ca711ae931f066172e2db402dcb22f410ac65b1ce0102891ef866745f3d5",
+    "src/go_no_go_decision.py": "0f8921a21b39bccb12d2f55480bb37d727782aa58d78e75c964454a3e52139d1",
+    "src/cnn_training.py": "1c20071cff5beeb2e1c05d4962c96ef421dbfc68b6c1894d2474a8ae9ff9c0a9",
+    "src/activations/diagnostics.py": "f44e26abceb095b404a55ca72e010605215289d365072b258d804c43638d9c51",
+    "src/compression/grouping_severity.py": "adb7a7249fdc7812dd9ebcde34a6ca4fbf1b719b7f8acffe69660b7f01417bb0",
+    "src/go_no_go_data.py": "51938bd1bdd8db913cdd55614e7a0eb917c79b35c72478f4178be55754d2446a",
+    "src/compression/component_reassembly.py": "3184d644b651d801300be19ec2b4de248aeee496ae5895fc627830c6241cf251",
+    "src/compression/quaternion_channels.py": "12fe2b11bc0c9661714bf2414a4c0e11b21e3aa8fed4b0232cf97ee271569936",
+    "src/compression/resnet_reassembly.py": "b54bd6c0e1816b496767de6f53ed6242fb50592798dce72fa5aed451f0fb4695",
+    "src/go_no_go_compensation.py": "d777d110bf4b5f4fc7964cee1fa9f70f9ad77e8e289d5ea8f149f11e3fbdbb71",
+    "scripts/resnet_component_reassembly_pilot.py": "b62205bd18975448b01d0b52259412b315efd2fb0a88a02885fb047a01f8b1b9",
+    "src/evaluation/cnn_report.py": "9a60fca239cefd63b9186e7c075c5e4cf179bb284feee445c79cce90f301aad8",
+    "src/models/eurosat_cnn.py": "9bf8b1a8f4302c4d11d3d5f17e9b14bd2676f8cec2e2e02b22ca9470520a84d3",
+    "src/compression/bn_magnitude.py": "25714ffe39e1e9aa38577dca2f2624e303bcfd28aa2fa0b16b265605f32f4654",
+    "src/compression/structure_cost.py": "907e569f6ed4ff531d3f887de394feeac5c3a91df1f7ebbde2dd4ab4a885574c",
+    "tests_torch/test_go_no_go.py": "1b83ee0d023bff39100f66a7fef0fd1555562e121d8c8359de8e3578f0379413",
+    "src/compression/internal_merging.py": "2574dccd7957d79eb25564e49528643da818d1db69e869f7c90fe2de8bd04a51",
+    "src/models/quaternion_conv_torch.py": "d09becc172a8022af070b3a6b6a82d4de87f77c9b5369b91f2d408f4b6753a1b",
+    "src/finetuning.py": "d8d06b000e357d655d71eb013da82474cd759b73d801edb613b2e0f296b8bc74",
+    "src/data/cifar_cached.py": "577d9062b55f59478bb93b417c305faca88fa6fab55ac63b1cebb979ab919393",
+    ".cache/third_party/grail/grail-vision/compensation/prune_compensation.py": "be83d6da4721d87cdf4785a416431d55437ae1c8a68562427964ebbc36cd4e28",
+    ".cache/third_party/grail/grail-vision/compensation/folding_compensation.py": "8c3363c954b8ba6f8060eefe6e18307a1b50c2b02999c4d630391ac082e70e83",
+    ".cache/third_party/grail/grail-vision/compression/wanda_prune.py": "52929e69620a36d7b501ba2d037b9d044815cdfdd168acfbda1bbf283729b866",
+    ".cache/third_party/grail/grail-vision/LICENSE": "18430a695032bf58c0fe05707d5c0f0a4ac5cccb18cc4af6c27d9df4b2d30f75",
+    ".cache/third_party/grail/grail-vision/README.md": "ed20092d9e4b74efa92bf6e060f1d07416a490b4995148a0994887b0c670af4a",
+    "results/go_no_go/PROTOCOL_go_no_go.md": "572b765342ea737a0d6e8b9b60ef0f78d12a6d7b6edc990e14cf7812bc0d825a",
+    "results/go_no_go/brief_v2.txt": "53e711e21c66aa0455b1ef0afb5f4cc2ac7d9ecae17aa9856e3409576f47d1bc",
+    "results/go_no_go/S5_user_clarification.txt": "59f797e5f902733cb7f4e10285d89161e333fee994614b7696646ab72a4e01c7"
+  },
+  "input_hashes": {
+    "results/eurosat_cnn/seed_2026/summary.json": "68b199174830a5dc7deefdf77f6a17200bbfedf4b66f135d11306218aa70eecb",
+    "results/eurosat_cnn/seed_2026/quaternion/model.pt": "357b8ba4d8634e19bef124ee58628cd77d95739e452a16e23a3f263b2a71692c",
+    "results/eurosat_cnn/seed_2026/quaternion/metrics.json": "ed3fe1aa41f240a76e9e5e66fbbaaef97805f712bf9ab5e726d9267dac7198d3",
+    "results/eurosat_cnn/seed_2026/data.json": "73d06f9e784bd9d371723101899954305789e2dee38b53e388d3dc0d8bd9c254",
+    "results/eurosat_cnn/seed_2026/split_indices.npz": "a440c981bc3985edf913d40b9b9eeac8c7ce026150ae95997b2e04b7adb99c1f",
+    "results/eurosat_cnn/seed_2027/summary.json": "a975f5ab0f4fe7407d545bb4102bb645a2d6e9ac8541cd3ba745c777493a8dd2",
+    "results/eurosat_cnn/seed_2027/quaternion/model.pt": "1324b140bfbf6b4a21f556b148b4c17b20b24629bb447e9dc5ebd3a989e8ed3f",
+    "results/eurosat_cnn/seed_2027/quaternion/metrics.json": "fbdc89de5900a508fcddaab729eca25701f1421305ad3407f7603739ebd124a6",
+    "results/eurosat_cnn/seed_2027/data.json": "73d06f9e784bd9d371723101899954305789e2dee38b53e388d3dc0d8bd9c254",
+    "results/eurosat_cnn/seed_2027/split_indices.npz": "a440c981bc3985edf913d40b9b9eeac8c7ce026150ae95997b2e04b7adb99c1f",
+    "results/eurosat_cnn/seed_2028/summary.json": "1fab0714599201b06b5fc60fa94c8503e5c538571e40250d24853fb939558922",
+    "results/eurosat_cnn/seed_2028/quaternion/model.pt": "f496296ee440cf844c728a9316a3b065643cbf2719e3aeba884edcc1188c7ec0",
+    "results/eurosat_cnn/seed_2028/quaternion/metrics.json": "deab0f9d68fdac6995b0e52a9b7bc511790e73b0150a953553c5ea6b528107b8",
+    "results/eurosat_cnn/seed_2028/data.json": "73d06f9e784bd9d371723101899954305789e2dee38b53e388d3dc0d8bd9c254",
+    "results/eurosat_cnn/seed_2028/split_indices.npz": "a440c981bc3985edf913d40b9b9eeac8c7ce026150ae95997b2e04b7adb99c1f",
+    ".cache/go_no_go/data/eurosat.pt": "2d6395bb88ec3b7deba44ccdb38d32b1349ec1ced65ab6f069788322b969a97d",
+    ".cache/go_no_go/data/eurosat.json": "f012af236bbc339be5d4d4d81988cb4982915814a46b168058cd6029395cfdb9",
+    "results/cifar_cnn/summary.json": "7746423e40c6481a56e28dbebc3ddf5d6705c993d776ee257067b521b51958b5",
+    "results/cifar_cnn/quaternion/model.pt": "30d00aa6cf7b8a627bd8e99aa51e885cdfa555815ff7911d6048f88d70115101",
+    "results/cifar_cnn/quaternion/metrics.json": "3bd8c27ec75da13cb1fedb5a8dca6d572afbfb3d6e323abad98e36512be2cf92",
+    "results/cifar_cnn/data.json": "4c75d6fcf6a75fe8377cf14d642c226a27f6482194180bd4112d719272f661d3",
+    "results/cifar_cnn/split_indices.npz": "003bad520df3089b03059db085b18058b0f43e2dd91944c837335f2240fd0766",
+    "results/cnn_multiseed/seed_2027/summary.json": "fe7eaa871b9b86713103bc651234917a76574f937772e72243a71025c6476485",
+    "results/cnn_multiseed/seed_2027/quaternion/model.pt": "2ef7484bf7e3b223f417296e481368e9fa1e5b7ff14c48ca5e2652f414ad1ba1",
+    "results/cnn_multiseed/seed_2027/quaternion/metrics.json": "a1ad66bc982e57ee1cdcd516f690d9c7657a9068e58443c4e466361bb9af9f3e",
+    "results/cnn_multiseed/seed_2027/data.json": "4c75d6fcf6a75fe8377cf14d642c226a27f6482194180bd4112d719272f661d3",
+    "results/cnn_multiseed/seed_2027/split_indices.npz": "003bad520df3089b03059db085b18058b0f43e2dd91944c837335f2240fd0766",
+    "results/cnn_multiseed/seed_2028/summary.json": "0b47f1135e73ab4536388c8be3c59ca3f093596b32d8d37d968f947c11352f0b",
+    "results/cnn_multiseed/seed_2028/quaternion/model.pt": "f10f19296c0096efb017a502a118b8dea3858177bac16531fae676a7ee5d8f31",
+    "results/cnn_multiseed/seed_2028/quaternion/metrics.json": "a9c9bb9432e62e5a0a1800c62101212a2831f32a9ca28637ab707436151c5eed",
+    "results/cnn_multiseed/seed_2028/data.json": "4c75d6fcf6a75fe8377cf14d642c226a27f6482194180bd4112d719272f661d3",
+    "results/cnn_multiseed/seed_2028/split_indices.npz": "003bad520df3089b03059db085b18058b0f43e2dd91944c837335f2240fd0766",
+    ".cache/go_no_go/data/cifar.pt": "51c32ad10e48bdb7a019ccf4ebd9ee515ae0bba8360d67de49394e2c50804641",
+    ".cache/go_no_go/data/cifar.json": "cbd44d17b7377ad560829a5c3f4cbae0eb530c2fc7468f41b0d362cead832917",
+    "results/cifar_cnn/real/model.pt": "d83140d13ca702d62bbf81b1accd367a90400f3114ca76423fa7bcc51c13b3db"
+  },
+  "environment": {
+    "python": "3.10.11",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.2.6",
+    "cuda": "12.4",
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "official_grail_commit": "ba5e48b78c6e682b387b343efb9c0300cf969ccd",
+  "test_inference": false,
+  "phase": "E0",
+  "future_phases": "E1--E3/Track B retain these GO rules; numerical implementations freeze separately."
+}
