@@ -20,6 +20,23 @@ Only an existing completion audit establishes that a phase finished.
 The [closed E0 record](E0_COMPLETED.md) and `E0_COMPLETED.json` retain its complete
 378-row outcome independently of the active root report for later phases.
 
+For E1 onward, Git stores one completed CSV and one lossless metadata ZIP per
+phase, plus its completion audit. Individual run/mask/native JSONs and live
+state/reports remain local. E1_records.zip contains703original JSON records,
+including360run results,180masks,162native metadata files and the audit. Its
+manifest retains hashes of their exact bytes; model/logit artifacts were checked
+before export. Large model/logit assets still need to be supplied separately.
+
+```powershell
+.venv-cuda/Scripts/python.exe -B -m scripts.archive_go_no_go verify E1
+.venv-cuda/Scripts/python.exe -B -m scripts.archive_go_no_go restore E1
+```
+
+Restore available phase archives before resuming a fresh clone: the frozen
+numerical runners retain their original local paths. Restoration refuses to
+overwrite different records. For later phases, run the analogous create command
+only after their completion audit. Packaging does not delete or modify raw files.
+
 The unchanged official GRAIL subset is vendored with its MIT license and
 upstream commit/blob provenance in `third_party/grail_vision`. Restore/verify its
 registered cache path before using these modules:

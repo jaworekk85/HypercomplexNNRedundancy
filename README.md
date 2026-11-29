@@ -1,48 +1,41 @@
 # HypercomplexNNRedundancy
 
-Research on redundancy, grouping and structural compression of quaternion neural
-networks, with real-valued and PHM controls. The intended venue is IJCNN 2027;
-scientific significance and novelty must be supported by evidence.
+Research toward IJCNN 2027: compressing quaternion neural networks while preserving useful behavior.
+This page is the human starting point. Individual run files are technical evidence, reached through reports.
 
-- [Current state and next action](docs/CURRENT.md)
-- [Research plan](docs/PLAN_IJCNN2027.md)
-- [Cross-line review and candidate directions](docs/RESEARCH_STATUS.md#cross-line-portfolio-review-2026-11-29)
-- [Experiment reports and review follow-up](docs/RESEARCH_STATUS.md)
-- [Scientific scope](PROJECT.md), [literature](LITERATURE.md), [canonical bibliography](references.bib)
-- [Manuscript PDF](paper/draft.pdf), [LaTeX and build instructions](paper/README.md)
-- [Contribution matrix](docs/PAPER_CONTRIBUTION_2026-11-28.md), [critical review](docs/PAPER_CRITICAL_REVIEW_2026-11-28.md)
-- [Publication strategy](docs/PUBLICATION_STRATEGY.md), [agent rules](AGENTS.md)
+## What matters now
 
-## Status: 2026-11-29
+Updated 2026-11-29. **E0/E1 are complete; E2 is running; E3 is queued.**
 
-The 30-epoch repair, matched-size component-versus-unit selection and exact
-compact scratch studies are complete. They do not establish a consistently
-better pruning method or general quaternion superiority. The current six-page
-paper is a research checkpoint; the critical review recommends selecting a
-more discriminating scientific hypothesis before final test evaluation.
-The CIFAR compression-severity pilot also completed all18trajectories at
-14.05%/42.15% whole-model savings: mean accuracy gaps did not grow, while the
-role-free CE gap increased. The registered
-[compensation go/no-go pilot](results/go_no_go/README.md) is running with an
-E0/E1/E2/E3 queue; see [current state](docs/CURRENT.md) before reporting progress.
-Current grouping models have no test results;
-earlier project studies evaluated both test sets. The broader portfolio review
-reopens the paper topic, with whole-unit compensation/selection as the leading
-candidate and fair Q/real/PHM allocation as an alternative.
+Direct Hamilton-constrained fitting preserves much more accuracy immediately after pruning than GRAIL followed by projection. The advantage shrinks after repair and reverses on CIFAR in the three-epoch comparison below. The prespecified short-budget gates now imply PIVOT-WEAK; longer repair, scratch and the final scientific interpretation remain unfinished.
 
-## Working environment
+Three-parent validation means, removing 50% of whole quaternion units at each site:
 
-Use the existing Windows CUDA environment:
+| Dataset | Before repair: GRAIL+proj / direct | After 3 epochs: GRAIL+proj / direct |
+|---|---:|---:|
+| CIFAR-10 | 13.23% / **50.90%** | **51.33%** / 49.00% |
+| EuroSAT | 18.77% / **87.93%** | 81.27% / **82.00%** |
 
-```powershell
-.venv-cuda/Scripts/python.exe --version
-.venv-cuda/Scripts/python.exe -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"
-powershell -NoProfile -ExecutionPolicy Bypass -File paper/build.ps1
-```
+Per-site unit removal is different from whole-model parameter savings. [Completed E0 report](results/go_no_go/E0_COMPLETED.md).
 
-Registered studies record their own versions, seeds, checks and commands.
-Read their protocols before reproduction. Preserve frozen numerical sources,
-configurations, data splits and local checkpoints; add new modules for new work.
-Generated weights/data and local environments are intentionally ignored by Git.
-Full reports retain failed checks and negative results. Historical launch records
-are evidence of past runs, not instructions to restart a completed queue.
+| Study | Question | Status |
+|---|---|---|
+| E0 | Does direct constrained compensation beat reconstruction followed by projection? | Complete; zero-repair gate GO |
+| E1 | Which whole units should we remove? | Complete; selection gate NOT-GO |
+| E2 | How long does the benefit survive repair, compared with scratch training? | Running; 3-epoch gate NOT-GO |
+| E3 | Do conclusions depend on the learning-rate schedule? | Queued |
+
+## Where to go
+
+- **[Next steps and decision rules](docs/PLAN_IJCNN2027.md)** — the research plan.
+- **[New article draft](paper/compensation/draft.pdf)** — six pages on Hamilton-constrained compensation, based on completed E0.
+- [Previous grouping draft](paper/draft.pdf) — preserved checkpoint.
+- [Earlier research and reports](docs/RESEARCH_STATUS.md) — the experiment index.
+- [Literature](LITERATURE.md) and [canonical bibliography](references.bib).
+- [Operational state](docs/CURRENT.md) — live-file pointers and instructions for agents.
+
+Protocols and checks stay with each study. Current grouping models have no test predictions; earlier studies used both test sets. This pilot permits no new test access. No novelty or submission-readiness claim is implied.
+
+Completed E1 results: [one CSV](results/go_no_go/E1_COMPLETED.csv) and a [verified metadata archive](results/go_no_go/E1_records.zip). New per-run technical records stay local until the phase closes.
+
+For implementation use the existing CUDA venv, [agent guidance](AGENTS.md) and [pilot setup](results/go_no_go/README.md). [Paper build instructions](paper/README.md).

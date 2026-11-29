@@ -18,7 +18,27 @@ results/**/last.pt
 *.safetensors
 *.tmp
 *.log
+*.err
 *.jsonl
+paper/**/build/
+
+# Live pilot output stays local. Export audited phases with archive_go_no_go.py;
+# each closed phase is tracked as its COMPLETED.csv, records.zip and audit.
+/results/go_no_go/E1/
+/results/go_no_go/E1_masks/
+/results/go_no_go/E2/
+/results/go_no_go/E3/
+/results/go_no_go/native/
+/results/go_no_go/source_training_cost/
+/results/go_no_go/figures/
+/results/go_no_go/state.json
+/results/go_no_go/night_queue_state.json
+/results/go_no_go/keep_awake_state.json
+/results/go_no_go/summary.json
+/results/go_no_go/*_compute_usage.json
+/results/go_no_go/*_runs.csv
+/results/go_no_go/REPORT_go_no_go.md
+/results/go_no_go/crossover_budgets.json
 
 # Local pause flags must not pause training in a fresh clone.
 results/**/STOP
