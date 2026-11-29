@@ -5,9 +5,9 @@ This page is the human starting point. Individual run files are technical eviden
 
 ## What matters now
 
-Updated 2026-11-29. **E0/E1 are complete; E2 is running; E3 is queued.**
+Updated 2026-11-30. **The E0–E3 queue is complete; no experiment is running.**
 
-Direct Hamilton-constrained fitting preserves much more accuracy immediately after pruning than GRAIL followed by projection. The advantage shrinks after repair and reverses on CIFAR in the three-epoch comparison below. The prespecified short-budget gates now imply PIVOT-WEAK; longer repair, scratch and the final scientific interpretation remain unfinished.
+Direct Hamilton-constrained fitting preserves much more accuracy immediately after pruning than GRAIL followed by projection. After 30 repair epochs it loses to projection in all six dataset/removal means. LR rewinding at 75% removal improves accuracy but does not reverse that ranking. The mechanical verdict is **PIVOT-WEAK**. [Complete results and interpretation](results/go_no_go/REPORT_go_no_go.md).
 
 Three-parent validation means, removing 50% of whole quaternion units at each site:
 
@@ -22,8 +22,8 @@ Per-site unit removal is different from whole-model parameter savings. [Complete
 |---|---|---|
 | E0 | Does direct constrained compensation beat reconstruction followed by projection? | Complete; zero-repair gate GO |
 | E1 | Which whole units should we remove? | Complete; selection gate NOT-GO |
-| E2 | How long does the benefit survive repair, compared with scratch training? | Running; 3-epoch gate NOT-GO |
-| E3 | Do conclusions depend on the learning-rate schedule? | Queued |
+| E2 | How long does the benefit survive repair, compared with scratch training? | Complete; 3-epoch gate NOT-GO |
+| E3 | Do conclusions depend on the learning-rate schedule? | Complete; rewind does not restore direct-fit advantage |
 
 ## Where to go
 
@@ -36,6 +36,6 @@ Per-site unit removal is different from whole-model parameter savings. [Complete
 
 Protocols and checks stay with each study. Current grouping models have no test predictions; earlier studies used both test sets. This pilot permits no new test access. No novelty or submission-readiness claim is implied.
 
-Completed E1 results: [one CSV](results/go_no_go/E1_COMPLETED.csv) and a [verified metadata archive](results/go_no_go/E1_records.zip). New per-run technical records stay local until the phase closes.
+Completed E1–E3 results are retained as one CSV/ZIP pair per phase, with audited metadata. [Files and restoration](results/go_no_go/README.md). The linked manuscript still reports E0 only; its claims need revision using the full results.
 
 For implementation use the existing CUDA venv, [agent guidance](AGENTS.md) and [pilot setup](results/go_no_go/README.md). [Paper build instructions](paper/README.md).

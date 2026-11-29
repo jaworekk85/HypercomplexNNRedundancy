@@ -1,6 +1,6 @@
 # Plan toward IJCNN 2027
 
-Updated 2026-11-29. [Human summary](../README.md), [operational state](CURRENT.md).
+Updated 2026-11-30. [Human summary](../README.md), [operational state](CURRENT.md).
 
 ## Current question
 
@@ -12,8 +12,8 @@ how long does any benefit survive adaptation?
 |---|---|---|
 | E0 | Seven compensation methods; 25/50/75% unit removal/site; 0/1/3 repair epochs | Complete; zero-repair gate passed |
 | E1 | Whole-unit selectors, including approved Taylor-FO and greedy direct refitting | Complete; gate NOT-GO |
-| E2 | Separate 1/3/10/30-epoch repair budgets, compact scratch and full 50-epoch scratch | Running with S1; 3-epoch gate NOT-GO |
-| E3 | At 75% removal, low-LR repair versus replay of the parent's last 10/30 LR epochs | After E2 |
+| E2 | Separate 1/3/10/30-epoch repair budgets, compact scratch and full 50-epoch scratch | Complete; 3-epoch gate NOT-GO |
+| E3 | At 75% removal, low-LR repair versus replay of the parent's last 10/30 LR epochs | Complete; negative direct-fit signs persist |
 
 E1 determines the mask: S6 if its gate passes, otherwise S1. Parent seeds,
 datasets and actual compact architecture sizes remain paired. Reuse only exactly
@@ -39,6 +39,12 @@ Label-axis and PHM relabeling are lower-priority, unqueued work.
 No Hamilton-versus-random-algebra grid.
 
 ## After the experiments
+
+The queue finished on29November at23:50Europe/Warsaw; all audits passed. The
+mechanical verdict is PIVOT-WEAK. Start with the
+[final report](../results/go_no_go/REPORT_go_no_go.md). No new training is queued.
+The current compensation draft reports E0 only; revise it using completed E1–E3
+before making a scientific/submission-readiness judgment.
 
 Interpret paired results and actual costs, retaining negative outcomes. Select
 one central claim before rewriting the six-page article. The

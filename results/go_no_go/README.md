@@ -6,6 +6,12 @@ Start with [the registered scientific protocol](PROTOCOL_go_no_go.md),
 [docs/CURRENT.md](../../docs/CURRENT.md); historical launch files do not schedule
 new work. No new test access is permitted.
 
+The E0--E3 queue completed on29November2026 at23:50Europe/Warsaw. All audits
+passed; no worker remains active. [Final report](REPORT_go_no_go.md) and
+FINAL_SUMMARY.json retain the mechanical PIVOT-WEAK verdict and all final
+long-repair/scratch/LR-rewind comparisons. The current manuscript still reports
+E0 only. Lower-priority work remains outside this completed queue.
+
 The first overnight worker stopped at99E0 rows on a Windows file-sharing error.
 Recovery retains frozen numerical sources and adds a separately registered
 operational retry. The authorized serial order is E0/E1/E2/E3. Label-axis and
