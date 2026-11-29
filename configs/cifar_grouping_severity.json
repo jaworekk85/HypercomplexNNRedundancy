@@ -1,0 +1,30 @@
+{
+  "output": "results/cifar_grouping_severity",
+  "parent_protocol": "results/grouping_mechanism_study/protocol.json",
+  "baseline_config": "configs/resnet20_baselines.json",
+  "seeds": [2026, 2027, 2028],
+  "blocks": [0, 7, 8],
+  "levels": [
+    {"name": "mild", "retained_fraction": 0.75, "expected_parameters": 233434},
+    {"name": "strong", "retained_fraction": 0.25, "expected_parameters": 157114}
+  ],
+  "cases": ["original", "role_100_0", "free_100_0"],
+  "expected_parent_parameters": 271594,
+  "snapshots": [0, 1, 3, 10, 30],
+  "shuffle_seed_offset": 210000,
+  "ridge_alpha": 0.001,
+  "device": "cuda",
+  "cpu_threads": 4,
+  "collection_batch_size": 16,
+  "repair": {"epochs": 30, "batch_size": 128, "learning_rate": 0.0001, "minimum_learning_rate": 0.000001, "weight_decay": 0.0001, "mixed_precision": true, "order_seed_offset": 80000, "augment_seed_offset": 90000},
+  "hypothesis": "Under the same CIFAR parent family, three intervention sites and repair recipe, stronger compact-architecture reduction may increase the residual intact-minus-mixed gap. A flat, reversed or policy-dependent contrast is equally reportable.",
+  "scope": "18 trajectories: 2 compression levels x 3 assignments x 3 existing source seeds. Compress the SAME internal sites0/7/8 at both levels: 14.050384% or42.151152% fewer whole-model real trainables. Stage outputs, residual shortcuts, encoding and dataset remain fixed. The old14.480438% two-site study is historical context, NOT the mild arm of this comparison. No third level, new parent, algebra, selector or scratch grid is automatically queued.",
+  "selection": "For each parent/site rank whole quaternion units by summed four-component second moment on all500FITimages; descending score then ascending unit index. Sort each retained subset into source-unit order. Both levels use this SAMEranking, so strong masks are nested in mild masks. Each level/case retains exactly the SAMEscalar set. Original and one predetermined fully role-preserving/free mixed draw use the frozen regroup routine. No draw or mask is selected using CHECK or validation.",
+  "fitting": "Collect original parent inputs/post-ReLU features/pre-BN consumer targets at each site on disjoint500FIT/500CHECKimages. Compile producers and BN by the frozen Hamilton projection. Refit consumers on all FIT spatial positions using zero-centered ridge, alpha1e-3times the mean diagonal of the ORIGINAL exact-feature Hamilton Gram, fixed across policies within level/seed/site. CHECK records error only. Independently fitted original-parent-input blocks are assembled without sequential refitting. No producer SGD, BN-only recalibration or search. This follows the historical compiler/refit convention but uses a new site/width protocol.",
+  "primary": "At fixed epoch30 report original-minus-role/free accuracy gaps in pp and mixed-minus-original CE per source seed and level. Primary severity interaction is (strong gap minus mild gap), separately for each mixing policy and metric, with descriptive means and all3seed values. No outcome-selected epoch, draw, policy or pooled independence assumption. Do not infer equivalence, significance, monotonicity over untested levels or learned semantics from this pilot alone.",
+  "secondary": "Report all31epoch metrics and snapshots0/1/3/10/30, initial accuracy/CE, gap reduction and actual counts/savings. Save per-image validation/CHECK logits and labels for paired analyses. Fit/check losses and projection errors are supporting diagnostics, not selection criteria. Compression changes attainable capacity and optimization difficulty together; this experiment identifies dependence within this fixed protocol, not a unique mechanism.",
+  "data": "Reuse frozen CIFAR48000TRAIN/1000validation/500FIT/500CHECKpartitions and normalization. TRAINalone drives supervised updates. Validation has been repeatedly explored and remains exploratory. No official test inference, new split selection or test-based tuning. Parent checkpoints were previously selected by validation CE; record this inheritance.",
+  "checks": "Before freeze: unit tests for nested masks/fixed scalar sets/roles/counts, original-producer exactness and FIT-only ridge, synthetic full trajectory and interrupted-resume regression, discarded full-architecture CUDA tracked-variable/all-four-component gradient/update audits and timing. Verify parent checkpoints/data and frozen sources. Scientific collection/refitting starts only after checked protocol freeze. Every native and snapshot model/logit reload must be exact; audit all completed artifacts and registered hashes.",
+  "resume": "Shared compression_curve_runner.lock. Atomic hash-checked activation/native/snapshot caches; completed numerical fits reused after hash checks. Epoch-resumable frozen repair trainer retains optimizer/scaler/RNG. STOP checked between cases, collection batches and repair batches; interrupted partial epoch restarts from last completed checkpoint. Native models and grouping metadata survive interruption. Final epoch30primary; no best-epoch checkpoint. No automatic follow-up beyond18models.",
+  "prior_art": ["He2016ResNet", "He2017ChannelPruning", "GaudetMaida2018DeepQuaternion", "Comminiello2024InductiveBiases", "Vecchi2020", "Lakens2017Equivalence"]
+}
