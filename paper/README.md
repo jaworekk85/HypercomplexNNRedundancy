@@ -8,7 +8,10 @@ tables, two figures and 25 canonical citations. The
 [critical scientific review](../docs/PAPER_CRITICAL_REVIEW_2026-11-28.md)
 recommends continued research before submission: the central explanatory result
 is insufficiently resolved. This is an agent assessment, not independent human
-review. Official test remains unopened; no experiment is launched by a build.
+review. These grouping models have no test results; earlier project studies
+evaluated both test sets, as documented in the
+[portfolio review](../docs/RESEARCH_STATUS.md#cross-line-portfolio-review-2026-11-29).
+No experiment is launched by a build.
 
 The [contribution matrix](../docs/PAPER_CONTRIBUTION_2026-11-28.md) maps claims,
 counterevidence and closest literature. The [experiment index](../docs/RESEARCH_STATUS.md)

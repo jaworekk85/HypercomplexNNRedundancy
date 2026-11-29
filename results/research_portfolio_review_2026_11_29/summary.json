@@ -1,0 +1,571 @@
+{
+  "status": "completed",
+  "review_date": "2026-11-29",
+  "scope": "Cross-line source/report review and saved-JSON arithmetic checks; no weights/logits loaded, new training or forward passes.",
+  "coverage": {
+    "result_markdown_documents": 112,
+    "report_documents": 68,
+    "study_families": 62,
+    "documents_by_branch": {
+      "compression_regimes_and_controls": 14,
+      "representation_and_pairwise_redundancy": 20,
+      "structure_preserving_compensation": 15,
+      "grouping_reassembly_and_recovery": 50,
+      "technical_foundation_and_baselines": 4,
+      "adaptive_parameterization": 7,
+      "low_label_recovery": 2
+    }
+  },
+  "source_hashes": {
+    "results/activation_sensitivity/magnitude_tanh/compression_curve/REPORT.md": "4a42d6be5b46b7a5403ab79c318ce576c6dfb92cfc113c13be48ce24cb5c1689",
+    "results/activation_sensitivity/REPORT.md": "c08019b9a238ace17c3fff54f3aefe246bb3dce2d0c34eae43d9f4fcebefdd00",
+    "results/activation_sensitivity/split_leaky_relu/compression_curve/REPORT.md": "73f466ef8224b00ddf9aaf6ad9cfc8ea859a29f565f2513c0300bb1be99cc97b",
+    "results/block_analysis/PROTOCOL.md": "323b0101f281a6139ad6c9d61cfb8713a85e2c6806d3bb2720e7e4711e1d1f54",
+    "results/block_analysis/REPORT.md": "91f4382671adc59453d07e2ea698b708b897e26a576a15cf5f8b7b54eeee7158",
+    "results/bn_compression/PROTOCOL.md": "759e31ef02dc05913440f5c489b58d155de7cae473121d4dd2c90375361a2d7f",
+    "results/bn_compression/REPORT.md": "12c620797917b76d035f725810c5f83441fcaf7c7998057ac92d5533b8d577ee",
+    "results/centered_maps_pilot/REPORT.md": "346c4aaa95a749df8c8e80ac0a9f1cd2b140cd766b0f0175557ff16ee36fb4bb",
+    "results/cifar_cnn/PROTOCOL.md": "59c47f80e89fd1c6e1166f670bb5b266275b77071132214f2bf633dbc69faac3",
+    "results/cifar_cnn/REPORT.md": "1b0cd157d55ac9727500f0ef40ce497b233be17e611fd9a906f12c12369dc61d",
+    "results/cifar_grouping_severity/REPORT.md": "730177190dc525fffabc61740e4bc5a01e495b83ac689b2664b5d999577d3252",
+    "results/cnn_compression/block_analysis/REPORT.md": "b6931a1369c253439ac393752708e36951cd58c459b6934684dfe3580c906fef",
+    "results/cnn_compression/PROTOCOL.md": "6fc24755d65bfcbaacdf819c4b7d3c258656bae6a32abb2f69f77d15c466093d",
+    "results/cnn_compression/REPORT.md": "7a59b071e7e791e00ac1078ed4b1dcf94b552f6bc09bcf108fee397a7cfa1272",
+    "results/cnn_multiseed/PROTOCOL.md": "79450e3462f5f267a63d6f8b59a199189212408da867551e931fbe1254c927e6",
+    "results/cnn_multiseed/REPORT.md": "91458ddc12ec2a583c766e9e58e5f3d5c98a0d320c7cff558fd04a02733b3e29",
+    "results/cnn_multiseed/seed_2027/REPORT.md": "a959b2d295023786549bffda96679284734309da712be611ca09ae3f5149758d",
+    "results/cnn_multiseed/seed_2028/REPORT.md": "498b0819afaf48157d57421750f449d8427955b95b9a4b2b1cf2b60edb0502c2",
+    "results/compact_scratch_study/DEVELOPMENT.md": "86c50c0c2ff204330daae3f588a415dd6497561430c31be0e87f4c13df9f3860",
+    "results/compact_scratch_study/INTERPRETATION.md": "c809529602a2e2e79c102c1edcfb9811541e45158792742b4959f95cc0e9de38",
+    "results/compact_scratch_study/PROTOCOL.md": "6e5e4e8f6aefaf9c0a1eeb0e6a2b7c3c276ff708e571001119f64255078660f7",
+    "results/compact_scratch_study/REPORT.md": "fdfff7ad8b5f2abab566fec9da9bc344b614b25aebebbd944926fc4f3730f5be",
+    "results/component_reassembly_diagnostic/REPORT.md": "9812924f5de15aac73de0e53e89f27968533c33356a8c043d3a454d68638d01d",
+    "results/component_selection_study/DEVELOPMENT.md": "95c22695c16d569906cc984ebbdc5cb67e76c4556347e8f72257aa25318af6ca",
+    "results/component_selection_study/INTERPRETATION.md": "56bffd8ad7ca4e02b14ed85be65d7a84de74ac93ec1bd9024ebf25fac064c40c",
+    "results/component_selection_study/PROTOCOL.md": "e5def86f5ad150087962cd46ede84ecc959ce622ab230244fdc6d51ac6570f4e",
+    "results/component_selection_study/REPORT.md": "f02429a3aedb1083230783e14c925a6ffc5842cdfc21463cdcc31b20236bbfd2",
+    "results/compression_curve/REPORT.md": "2d4a4de70596d3cf658a2280d76f07f429d7004aaa8bbf0d492a03d8cf5f6508",
+    "results/compression_curve_eurosat/REPORT.md": "9c6db58e05ab33e9ea32e54f71a91545e28084a3dc70631d2e8321b0b4901b1a",
+    "results/compression_curve_eurosat_refinement/REPORT.md": "ce89203d461b8d9f5b569f32aa1a10790d8c1eb42cc982c84ae1020eff2c41af",
+    "results/compression_curve_refinement/REPORT.md": "1af29d45e01b0cc48491376ecfd5dea19064b9bc5850016055e3f3a0bc5cc07b",
+    "results/direct_consumer_pilot/gap_diagnostic/REPORT.md": "054b81fac24d4c6e3045027c13a2baaee4b6713f66c446fc862ced8772286b09",
+    "results/direct_consumer_pilot/REPORT.md": "58646c82952d9d0be23336f145136981c6a5c0b6a11489216ee416c75d26667b",
+    "results/direct_consumer_replication/REPORT.md": "4b55bfac2f47b749efb2cfd3c3938267f32c87ad975d8c5548e78d31088d0e24",
+    "results/eurosat_compression/REPORT.md": "64d920b295a2a044c1198fc1013992c1ba98b92b6b293a1e025b46c5ad9da606",
+    "results/eurosat_grouping_fp32_replication/CROSS_DATASET.md": "63533dc36e0f60012f56b837aff47f6b353f4768ec4e8f8e153e58f534b9b4f0",
+    "results/eurosat_grouping_fp32_replication/DEVELOPMENT.md": "72909348c5bf23e4564b874344311c6f41885897572116efcd585e4393ee083c",
+    "results/eurosat_grouping_fp32_replication/INTERPRETATION.md": "61695d165b8f28d2d0adb4d466bdd910431035f89b2b9d64257a34f87ecaa462",
+    "results/eurosat_grouping_fp32_replication/PROTOCOL.md": "e93d963ab0b1b5b259a06e8dfda2c801bedd7411d15998421f4800b76257bb66",
+    "results/eurosat_grouping_fp32_replication/REPORT.md": "2a6a1d11b7fb978dc4af54335ec6b259b098c1c2422b10b1525b0f853fcac6b7",
+    "results/eurosat_grouping_replication/DEVELOPMENT.md": "dbdc3c0e5bf48c30575201e45c166d79190791d8c29b0ade2ef4b901e5581026",
+    "results/eurosat_grouping_replication/PROTOCOL.md": "bfbbda407f59245c064dd044b56c20fcd2e8b1badc68876cf9ed63f5be827478",
+    "results/eurosat_grouping_replication/REPORT.md": "b756dd8134ec6d00181c56b8f043529d5b44f7d493959f4bfa74cc989031146a",
+    "results/finetune_compression/REPORT.md": "04f5e39021db6e18273866feb4ab98b076ac752b551702929fcebd0c5dac2504",
+    "results/group_scalar/FAILED_CHECKS.md": "57ba2cd442f12cfb00128b2284271c733777de1a349fe3e94457ff566b0ff822",
+    "results/group_scalar/PROTOCOL.md": "834ecaafbb12757227deda7924943b6475653fb71edc938abd636dff7b95a4bb",
+    "results/group_scalar/REPORT.md": "5c0f59cbbeb4840d168df46fb04b7079e942e73e5b8d6fc938e27acb44bd2efe",
+    "results/grouping_bn_accuracy_control/DEVELOPMENT.md": "f32d234c91ff3a43cd3b5299e2e116f5e39305fb296274f42e94fc5bff9eca37",
+    "results/grouping_bn_accuracy_control/INTERPRETATION.md": "c83c61ffb4719a9aa9bb3fc014f8ee5567771c3f6df7b1fec040c48fabdb3f50",
+    "results/grouping_bn_accuracy_control/PROTOCOL.md": "73de4dc9802bb2dee61b819192bf4dd0d4410214287b12b897e25458080d4f4c",
+    "results/grouping_bn_accuracy_control/REPORT.md": "6556a2e7b6415abff90a1c17afed0f384289e18faeaf703de384d38614861444",
+    "results/grouping_exchange_pilot/DEVELOPMENT.md": "45995b703e72fe7203b58f139ffc70e97f8aa93b845c15077e69bb577ae081c0",
+    "results/grouping_exchange_pilot/INTERPRETATION.md": "07585fccf513c881d3844c1ab0181b4b9b9b27cd0f264d773be7c972240bbd24",
+    "results/grouping_exchange_pilot/PROTOCOL.md": "f757d6861a6f3647165d471ed6dc5ce8a8f7ba0090355627205704e28066c071",
+    "results/grouping_exchange_pilot/REPORT.md": "28c24a2444fe84052fe2de5c500d80bd197ac4fc7901756ea6cecd7aef868baf",
+    "results/grouping_initialization_control/INTERPRETATION.md": "a980b932d42813e5bac7a4f112d6e9f56f4ad7de4c0552a9ad278ec61e8bc5f1",
+    "results/grouping_initialization_control/PROTOCOL.md": "17d3ff04100c4d0fae609b13d65eebf44bbfd010e656839fcb78b6b8195e556c",
+    "results/grouping_initialization_control/REPORT.md": "105bb65a789013425169234ff26ffb531399c649840117e9337aa6935c0c4ee6",
+    "results/grouping_mechanism_study/PROTOCOL.md": "8bf0a29a5bff40dd784fb28050857d48d374fa7abfb50c7f501997f412a6f9d4",
+    "results/grouping_mechanism_study/REPORT.md": "bdc00b35bbb59bf54f189979d8c61d3b215c7e45edd82fc8c4995a586502e1e1",
+    "results/grouping_repair_curve/DEVELOPMENT.md": "9e13d3c2f674a3abe81645741e6efead1d77b2573d2c8c6beceaff2a67d33607",
+    "results/grouping_repair_curve/INTERPRETATION.md": "aad18d50a890fbd075c1b0734488ebdeb5b37afe8f17b304e242199ee3ec8a20",
+    "results/grouping_repair_curve/PROTOCOL.md": "5790f6a17518cba86ebf0c2e096df2f5c2d51bbe9edf5b5580550c675107eefb",
+    "results/grouping_repair_curve/REPORT.md": "cc9e55931df6d0ff396d9099296aa258a5061453d109f28a08a34abf57b70234",
+    "results/grouping_statistics_control/DEVELOPMENT.md": "27ca30b3ba39eeaafb27c4413891a9621ff57bada824270ab6760dfc24185ccd",
+    "results/grouping_statistics_control/INTERPRETATION.md": "a07a7e25f65d3ab5cfd65d89e861035a721653baec911da415b8c40e52d31f0d",
+    "results/grouping_statistics_control/PROTOCOL.md": "4afabe2f2ee53d3ed54174a773d4fb1e6f2a669cbe365303132ade4192ac0699",
+    "results/grouping_statistics_control/REPORT.md": "d26df1d524dd403a6920a574543edbe5ff0411655c0786db418a1dbce1f33552",
+    "results/hard_forward_grouping/REPORT.md": "31026d92dabff03d01d71cd9f37702da53a7f64c7f5663e8f27c5460550afa1e",
+    "results/internal_merging/REPORT.md": "50b9efb61a052ece1391913643c0739caef2baa11da5f92b03ebe66ad58c488c",
+    "results/internal_replication/REPORT.md": "1b403bee6a394bf0025dffeedc55058c6affb2d05129437b1f555054a7fd084e",
+    "results/learned_grouping/INTERRUPTED.md": "c4694ca3d04821b7105423e9547dff1ee7a56c4e8b0a807b734f6016a5d8e76c",
+    "results/learned_grouping/PROTOCOL.md": "a5d00630ff47387d9c10d71cbb2a86eabb518827d06a90e0084a8d9366dd9d24",
+    "results/learned_grouping_compression/REPORT.md": "98c5c328433dacab29e9324a03d3aea1a54937277138a891c61c083bb0e3838b",
+    "results/learned_grouping_pilot/PROTOCOL.md": "a5d00630ff47387d9c10d71cbb2a86eabb518827d06a90e0084a8d9366dd9d24",
+    "results/learned_grouping_pilot/REPORT.md": "1b79b96be1048796eb3b6cb87ae98a0084fd96a40436e45b7f257a95543f9ab7",
+    "results/multisource_compensation/REPORT.md": "fde4ae29c2ae62db4ae95bf5b2e59741f2d451dcf0786299fe07224b1c304714",
+    "results/no_bn_pilot/REPORT.md": "31e576bf9ecfdfa547e09bbf3c15c61f93bc1c55a8c61533a09d88bd64297e9f",
+    "results/paper_a_bn/REPORT.md": "408ffac9ae00138fc4c7692c828e0de289cd13a783ec32438edd01c42e3c4066",
+    "results/paper_a_evidence/RECOVERY.md": "d3f32d681863aa246d7cf905b5007f1717f9a4b425d53517ca5dc71cf3b2c268",
+    "results/paper_a_evidence/REPORT.md": "bf3bceb5efa39437c44e7eddb5f803a8c4e33c7ba6b8097f81962933708597f1",
+    "results/paper_a_final/REPORT.md": "64f5d7446200e6ddf45cb75b70dede9039234dda71a3242f575b8fbe429f027f",
+    "results/phase0/FEASIBILITY.md": "08cdb2a31316dd8cc9efb1d24cbffa94e838010f7d760d853336aa31f492e226",
+    "results/phm_basis_compression_pilot/REPORT.md": "2f304c21bff31460e1b780ed90751d4b9382a6dd99d318566107d79bbe780fd7",
+    "results/phm_initialization_pilot/INTERPRETATION.md": "fa248b5ef29f586a2ba8911f712564605b7d6dca326505f62739b7954ddde950",
+    "results/phm_initialization_pilot/REPORT.md": "074fe7fd797e1fc20ef9f616b9227c3da69ff21e3b5f11eab8f5cdef51d74efe",
+    "results/phm_resume_20261125/REPORT.md": "f7b01dc6b8be1ef29b8f66961f43df904b9a6ed5580953e1f093a3884e9284b8",
+    "results/pseudolabel_repair/REPORT.md": "03ac5fdf3c50d7086c2b699955b9e21e63ef4eb142bf9f3ea7a1fec904635b86",
+    "results/qnn_compression_review/REPORT.md": "4b05ddbe809496eb32830755a23e7688470c0020dc1bf934962148eb90dad13e",
+    "results/quaternion_merging/DIAGNOSTIC_REPORT.md": "b0fb6d60e4a78beab2ab489e2c461f7ccf41561a859050b5f584e4fdfc2d325c",
+    "results/quaternion_merging/REPORT.md": "4782288292fb5f20ec4a2b5cc5a15cf1094fedf6091276e78a9317f1a0ff6e10",
+    "results/repair_cost_analysis/REPORT.md": "71a8fbe0a27f6c8ec719c3eebd60e480052ed45148698478783f8bbc59d30eb4",
+    "results/resnet20_baselines/REPORT.md": "98cf203abf08fcca32fbf60dcc90851fa2d7ec136a24ea96b670f55caaac21c9",
+    "results/resnet20_compression/REPORT.md": "8d4926206b17395e7ca5858133a63e5a829f8692e11139a968568d39c81cdf28",
+    "results/resnet20_key_replication/seed_2027/REPORT.md": "e02276afad10542b3eb78af582ceda99aaabaca44f0533cec741de3400e19687",
+    "results/resnet20_key_replication/seed_2028/REPORT.md": "cd528dc09a6a955738bd2e4cbf717bad2c3a06747864ca3c72188e8da3e3f600",
+    "results/resnet20_qstem_phm4_baseline/REPORT.md": "61fde41482c631b09cd9752b09882d859fe25ebd099739548dce5689220222e8",
+    "results/resnet20_replication_baselines/seed_2027/REPORT.md": "c6afae1c0a9f8990a3db482aa2a9a58847bbb4a7a08af228e0ced1bc1f5dae62",
+    "results/resnet20_replication_baselines/seed_2028/REPORT.md": "651f19bc19f4a318586e0872f35a720758cf952a3fda033caafc03223c806143",
+    "results/resnet_component_reassembly_pilot/DEVELOPMENT.md": "6cb1ddb4ca64b16a55f98519f245c93eca7187bceff7b43ba4a846d6ffbe7301",
+    "results/resnet_component_reassembly_pilot/PROTOCOL.md": "1896029a6536844190290072dcdfc6bbfa17c97d5aaff2acf1bf8ad36ce0a087",
+    "results/resnet_component_reassembly_pilot/REPORT.md": "f6b26078fef5b17dfd9097fb5ffbe4002caff1046e76af2b4a4323faa51a0413",
+    "results/resnet_structure_catalogue/REPORT.md": "789fe4d159ca7c9bc46b9e03bfbf1d33e177bbce8a325309dd934ac41878fa39",
+    "results/rgb_pilot/PROTOCOL.md": "cd9ad388c6b1c5e14120b4ee240965a9b95bb933e0d13f0d41a438bcdae30849",
+    "results/rgb_pilot/REPORT.md": "a870de8e23e169a2e44609bab4b98b456fd08eb96b9aabee7805338ac861f366",
+    "results/routing_bn_diagnostic/REPORT.md": "15b46c4041158aa3bdadea861fecc7ebae1166a0a2d4e25f817b869fe4357a82",
+    "results/ssl_compression_pilot/REPORT.md": "b0a6c3f9374148b5d62d3c4c386beb33a7b30cc1a57d132e178e76ddd45ac1d7",
+    "results/structure_catalogue_audit/REPORT.md": "f05a221f0ca59fe0c27fa442babc99d53b80e3846ec019e69e2bbb8fb2879a64",
+    "results/structure_control/REPORT.md": "8985894247d213d230d91d377b20747738c63a5b2cc5df8fc95c6467765c7005",
+    "results/structure_cost_study/REPORT.md": "ef784a104d52558df3271bc27d44bcba6f66106f5d1a9bf7fb8927481d20cb3e",
+    "results/tail_compensation_pilot/REPORT.md": "aa1b639768f9550794eaa7e740f19a360a6bca73795ccc21e676feace502ae2a",
+    "results/trainable_maps_pilot/REPORT.md": "c0db7bdef0a6fb36f6f7575964f4b16f27f9570fdd85f041789f685ff31ef00b",
+    "results/direct_consumer_replication/summary.json": "66f30804b79f19ae9a59eea5b25b94da7fd49b2aeb28558ac73d1bb47d92d4c1",
+    "results/internal_replication/summary.json": "e926fc6ea284ab3b869175c7f976b76d8e736dc1b18fba300c153db4178d8182",
+    "results/multisource_compensation/summary.json": "aa186086b20ffe219ecc458f4283652eef587f32a700f7f497eb5d07e194b0c9",
+    "results/resnet20_compression/summary.json": "0aa6a04daa8fba1323b4bad5c82bb064b3d0e1fe779d66051f7e780ea06bffaf",
+    "results/resnet20_key_replication/seed_2027/summary.json": "51adff4347d02a9abe3b4597544b31e38d66a657b4ba72b44546a6f184b2494d",
+    "results/resnet20_key_replication/seed_2028/summary.json": "55d0daab62e074769c322d8d7a14916ac3256f9b4a7732ec9b436e497ee1d682",
+    "results/phm_initialization_pilot/summary.json": "1beac318647c1da28730ace9e27d21281faeb1c48bcec7e268228d8b8da6f730",
+    "results/phm_basis_compression_pilot/summary.json": "02f15b2884ddccb62eaf2c9b8d2a08238e73a866211d9542041609bf234e543d",
+    "results/paper_a_final/summary.json": "0ab64f9d6c22fe8426d2bed9cd07d1a6dec63ccd92f830c6f20371f8b73e5782",
+    "results/paper_a_final/protocol.json": "0cca8f2429c8d949aec281445d4b8751666f63fb50ad770183060af56ac67741",
+    "results/eurosat_grouping_fp32_replication/protocol.json": "a734f7daba6bc71f377ecdf62a4f57ac8584be87b0d22c3c7d2241e6502fccfd",
+    "PROJECT.md": "35629e8b8f1b8c241d63a97354988099c058957474dfce72754a4ea122563713",
+    "LITERATURE.md": "e4a9e59bfac3bfd8b3452d48f76e0a0af94b22db66c5b6fb60975072f3d359dc",
+    "references.bib": "93c31953bbabba50e6e8398049efb90edcc920975e6f64a8ed9c912f78d0a4bd",
+    "docs/STRUCTURE_HYPOTHESIS.md": "e824dfb730998a1894ac13e8cdd64a1da84b0e2413606619242d05ac5aeb20f4",
+    "docs/archive/LITERATURE_2026-11-07.md": "3a1ceb444f3017042329f175e6c205117f61a5df752a730cf6cd5fe87ada4010",
+    "scripts/review_research_portfolio.py": "14001554c868e3d351d6a1b252374425a7614fda1ec0bfbac3fcf0d2d6cfe58e"
+  },
+  "direct_consumer_effects": [
+    {
+      "dataset": "cifar",
+      "fraction_removed_per_site": 0.25,
+      "real_parameters": 42034,
+      "seed_effects": [
+        {
+          "seed": 2027,
+          "accuracy_gain_pp": 0.9000000000000008,
+          "ce_difference": -0.02390920257568363,
+          "discovery_reused": false
+        },
+        {
+          "seed": 2028,
+          "accuracy_gain_pp": 1.8000000000000016,
+          "ce_difference": -0.017089683532714894,
+          "discovery_reused": false
+        },
+        {
+          "seed": 2026,
+          "accuracy_gain_pp": 1.100000000000001,
+          "ce_difference": -0.02129339599609381,
+          "discovery_reused": false
+        }
+      ],
+      "mean_accuracy_gain_pp": 1.2666666666666677,
+      "comparator": "direct-Q versus map-fold; same victims/size, matched3epoch repair",
+      "not_a_new_least_squares_method": true
+    },
+    {
+      "dataset": "cifar",
+      "fraction_removed_per_site": 0.5,
+      "real_parameters": 19098,
+      "seed_effects": [
+        {
+          "seed": 2027,
+          "accuracy_gain_pp": 4.199999999999992,
+          "ce_difference": -0.08018277740478519,
+          "discovery_reused": false
+        },
+        {
+          "seed": 2028,
+          "accuracy_gain_pp": 3.299999999999992,
+          "ce_difference": -0.09540998840332038,
+          "discovery_reused": false
+        },
+        {
+          "seed": 2026,
+          "accuracy_gain_pp": 2.499999999999991,
+          "ce_difference": -0.09240679931640616,
+          "discovery_reused": true
+        }
+      ],
+      "mean_accuracy_gain_pp": 3.333333333333325,
+      "comparator": "direct-Q versus map-fold; same victims/size, matched3epoch repair",
+      "not_a_new_least_squares_method": true
+    },
+    {
+      "dataset": "eurosat",
+      "fraction_removed_per_site": 0.25,
+      "real_parameters": 42034,
+      "seed_effects": [
+        {
+          "seed": 2027,
+          "accuracy_gain_pp": 0.10000000000000009,
+          "ce_difference": -0.007406886875629404,
+          "discovery_reused": false
+        },
+        {
+          "seed": 2028,
+          "accuracy_gain_pp": 0.30000000000000027,
+          "ce_difference": -0.014353217899799348,
+          "discovery_reused": false
+        },
+        {
+          "seed": 2026,
+          "accuracy_gain_pp": 0.30000000000000027,
+          "ce_difference": -0.0003003752529621151,
+          "discovery_reused": false
+        }
+      ],
+      "mean_accuracy_gain_pp": 0.23333333333333353,
+      "comparator": "direct-Q versus map-fold; same victims/size, matched3epoch repair",
+      "not_a_new_least_squares_method": true
+    },
+    {
+      "dataset": "eurosat",
+      "fraction_removed_per_site": 0.5,
+      "real_parameters": 19098,
+      "seed_effects": [
+        {
+          "seed": 2027,
+          "accuracy_gain_pp": 2.6000000000000023,
+          "ce_difference": -0.07625503015518187,
+          "discovery_reused": false
+        },
+        {
+          "seed": 2028,
+          "accuracy_gain_pp": 1.7000000000000015,
+          "ce_difference": -0.047658213973045316,
+          "discovery_reused": false
+        },
+        {
+          "seed": 2026,
+          "accuracy_gain_pp": -0.20000000000000018,
+          "ce_difference": -0.012396200180053718,
+          "discovery_reused": false
+        }
+      ],
+      "mean_accuracy_gain_pp": 1.3666666666666678,
+      "comparator": "direct-Q versus map-fold; same victims/size, matched3epoch repair",
+      "not_a_new_least_squares_method": true
+    }
+  ],
+  "single_site_compensation_effects": [
+    {
+      "architecture": "cnn6",
+      "removed_units_at_one_site": 4,
+      "multi_source_minus_pairwise_pp": [
+        1.200000000000001,
+        0.5000000000000004,
+        4.0000000000000036
+      ],
+      "mean_multi_source_minus_pairwise_pp": 1.9000000000000017,
+      "constrained_fit_minus_unweighted_projection_pp": [
+        0.7000000000000006,
+        1.8000000000000016,
+        0.8000000000000007
+      ],
+      "mean_constrained_fit_minus_unweighted_projection_pp": 1.100000000000001,
+      "reused_cells_not_independent_replications": true,
+      "warning": "Data-weighted projection equals direct constrained fitting in the strong control."
+    },
+    {
+      "architecture": "cnn6",
+      "removed_units_at_one_site": 8,
+      "multi_source_minus_pairwise_pp": [
+        8.099999999999996,
+        6.2999999999999945,
+        9.499999999999996
+      ],
+      "mean_multi_source_minus_pairwise_pp": 7.966666666666662,
+      "constrained_fit_minus_unweighted_projection_pp": [
+        3.0000000000000027,
+        3.300000000000003,
+        4.600000000000004
+      ],
+      "mean_constrained_fit_minus_unweighted_projection_pp": 3.6333333333333364,
+      "reused_cells_not_independent_replications": true,
+      "warning": "Data-weighted projection equals direct constrained fitting in the strong control."
+    },
+    {
+      "architecture": "cnn8",
+      "removed_units_at_one_site": 4,
+      "multi_source_minus_pairwise_pp": [
+        0.8000000000000007,
+        2.0000000000000018,
+        1.0000000000000009
+      ],
+      "mean_multi_source_minus_pairwise_pp": 1.2666666666666677,
+      "constrained_fit_minus_unweighted_projection_pp": [
+        1.200000000000001,
+        1.8000000000000016,
+        0.20000000000000018
+      ],
+      "mean_constrained_fit_minus_unweighted_projection_pp": 1.0666666666666675,
+      "reused_cells_not_independent_replications": true,
+      "warning": "Data-weighted projection equals direct constrained fitting in the strong control."
+    },
+    {
+      "architecture": "cnn8",
+      "removed_units_at_one_site": 8,
+      "multi_source_minus_pairwise_pp": [
+        3.200000000000003,
+        4.200000000000004,
+        3.7000000000000033
+      ],
+      "mean_multi_source_minus_pairwise_pp": 3.7000000000000033,
+      "constrained_fit_minus_unweighted_projection_pp": [
+        5.899999999999994,
+        1.3000000000000012,
+        4.900000000000004
+      ],
+      "mean_constrained_fit_minus_unweighted_projection_pp": 4.033333333333333,
+      "reused_cells_not_independent_replications": true,
+      "warning": "Data-weighted projection equals direct constrained fitting in the strong control."
+    }
+  ],
+  "residual_backbone_effects": [
+    {
+      "family": "real",
+      "seed_effects": [
+        {
+          "seed": 2026,
+          "direct_minus_mapfold_pp": 2.0000000000000018,
+          "real_parameters": 135754
+        },
+        {
+          "seed": 2027,
+          "direct_minus_mapfold_pp": 0.8000000000000007,
+          "real_parameters": 135754
+        },
+        {
+          "seed": 2028,
+          "direct_minus_mapfold_pp": 0.40000000000000036,
+          "real_parameters": 135754
+        }
+      ],
+      "mean_direct_minus_mapfold_pp": 1.0666666666666675
+    },
+    {
+      "family": "quaternion",
+      "seed_effects": [
+        {
+          "seed": 2026,
+          "direct_minus_mapfold_pp": 1.100000000000001,
+          "real_parameters": 137290
+        },
+        {
+          "seed": 2027,
+          "direct_minus_mapfold_pp": 0.39999999999998925,
+          "real_parameters": 137290
+        },
+        {
+          "seed": 2028,
+          "direct_minus_mapfold_pp": 2.499999999999991,
+          "real_parameters": 137290
+        }
+      ],
+      "mean_direct_minus_mapfold_pp": 1.333333333333327
+    }
+  ],
+  "phm_local_effects": [
+    {
+      "block": 0,
+      "q_check_mse": 0.7567501661248353,
+      "phm_check_mse": 0.7074394347653333,
+      "relative_check_mse_improvement": 0.0651611767883874,
+      "extra_real_parameters": 64,
+      "classification_gain_not_measured_here": true
+    },
+    {
+      "block": 8,
+      "q_check_mse": 0.18603810504608986,
+      "phm_check_mse": 0.18502055534159956,
+      "relative_check_mse_improvement": 0.005469576806526932,
+      "extra_real_parameters": 64,
+      "classification_gain_not_measured_here": true
+    }
+  ],
+  "phm_compression_decision": {
+    "status": "evaluated",
+    "continue_to_replication": false,
+    "checks": {
+      "local_heldout_signal": true,
+      "accuracy_gain": false,
+      "lower_compressed_ce": false,
+      "compression_specific_ce_gain": false
+    },
+    "relative_check_mse_gains": [
+      0.04778274378796458,
+      0.018125275883948307
+    ],
+    "mean_relative_check_mse_gain": 0.03295400983595644,
+    "validation_accuracy_gain": 0.0030000000000000027,
+    "compressed_ce_gain": -0.0007700023651123211,
+    "uncompressed_ce_gain": 3.564071655276502e-05,
+    "compression_specific_ce_gain": -0.0008056430816650861,
+    "statistical_significance_claimed": false,
+    "automatic_followup": false
+  },
+  "test_history": {
+    "previous_test_checkpoint_evaluations": 333,
+    "cifar_official_test_previously_used": true,
+    "eurosat_current_split_previously_used": true,
+    "eurosat_split_sha256": "a440c981bc3985edf913d40b9b9eeac8c7ce026150ae95997b2e04b7adb99c1f",
+    "new_grouping_studies_have_no_test_predictions": true,
+    "scope_warning": "Unopened is false for the entire project. A later test evaluation can be reported with prior access disclosed, not called the first blind holdout.",
+    "selected_older_paired_test_effects": [
+      {
+        "dataset": "cifar",
+        "family": "quaternion",
+        "fraction": 0.25,
+        "stage": "after",
+        "comparison": "greedy_comp - bn_pruned",
+        "paired_seeds": [
+          {
+            "seed": 2026,
+            "accuracy_difference_pp": 2.100000000000002
+          },
+          {
+            "seed": 2027,
+            "accuracy_difference_pp": 2.200000000000002
+          },
+          {
+            "seed": 2028,
+            "accuracy_difference_pp": 0.7000000000000006
+          }
+        ],
+        "mean_difference_pp": 1.6666666666666685
+      },
+      {
+        "dataset": "cifar",
+        "family": "quaternion",
+        "fraction": 0.5,
+        "stage": "after",
+        "comparison": "greedy_comp - bn_pruned",
+        "paired_seeds": [
+          {
+            "seed": 2026,
+            "accuracy_difference_pp": 3.5499999999999976
+          },
+          {
+            "seed": 2027,
+            "accuracy_difference_pp": 5.979999999999997
+          },
+          {
+            "seed": 2028,
+            "accuracy_difference_pp": 7.679999999999993
+          }
+        ],
+        "mean_difference_pp": 5.736666666666662
+      },
+      {
+        "dataset": "cifar",
+        "family": "quaternion",
+        "fraction": 0.75,
+        "stage": "after",
+        "comparison": "greedy_comp - bn_pruned",
+        "paired_seeds": [
+          {
+            "seed": 2026,
+            "accuracy_difference_pp": 0.3899999999999987
+          },
+          {
+            "seed": 2027,
+            "accuracy_difference_pp": -3.0200000000000005
+          },
+          {
+            "seed": 2028,
+            "accuracy_difference_pp": -7.46
+          }
+        ],
+        "mean_difference_pp": -3.3633333333333337
+      },
+      {
+        "dataset": "eurosat",
+        "family": "quaternion",
+        "fraction": 0.25,
+        "stage": "after",
+        "comparison": "greedy_comp - bn_pruned",
+        "paired_seeds": [
+          {
+            "seed": 2026,
+            "accuracy_difference_pp": 1.8148148148148135
+          },
+          {
+            "seed": 2027,
+            "accuracy_difference_pp": 1.6111111111111076
+          },
+          {
+            "seed": 2028,
+            "accuracy_difference_pp": 1.0925925925925895
+          }
+        ],
+        "mean_difference_pp": 1.50617283950617
+      },
+      {
+        "dataset": "eurosat",
+        "family": "quaternion",
+        "fraction": 0.5,
+        "stage": "after",
+        "comparison": "greedy_comp - bn_pruned",
+        "paired_seeds": [
+          {
+            "seed": 2026,
+            "accuracy_difference_pp": 6.018518518518523
+          },
+          {
+            "seed": 2027,
+            "accuracy_difference_pp": 4.685185185185182
+          },
+          {
+            "seed": 2028,
+            "accuracy_difference_pp": 6.981481481481488
+          }
+        ],
+        "mean_difference_pp": 5.8950617283950635
+      },
+      {
+        "dataset": "eurosat",
+        "family": "quaternion",
+        "fraction": 0.75,
+        "stage": "after",
+        "comparison": "greedy_comp - bn_pruned",
+        "paired_seeds": [
+          {
+            "seed": 2026,
+            "accuracy_difference_pp": 8.944444444444443
+          },
+          {
+            "seed": 2027,
+            "accuracy_difference_pp": -0.92592592592593
+          },
+          {
+            "seed": 2028,
+            "accuracy_difference_pp": 12.2037037037037
+          }
+        ],
+        "mean_difference_pp": 6.740740740740738
+      }
+    ]
+  },
+  "limitations": [
+    "Documents and reused checkpoints are not independent studies or training replications.",
+    "This does not independently replay all predictions, rerun training or certify every old experiment.",
+    "Architecture, masks, datasets, budgets and repair schedules differ; no pooled accuracy ranking.",
+    "Positive effects versus weak or different-budget controls do not establish novelty.",
+    "Literature checks are targeted, not an exhaustive priority search."
+  ],
+  "recommendation": "Reassess whole-quaternion selection plus structure-preserving compensation as the lead; develop one precise method/hypothesis beyond standard LS. Keep fair adaptive Q/PHM selection as an alternative and label-limited repair as a secondary direction. Current regrouping is supporting evidence, not mandatory narrative."
+}

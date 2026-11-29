@@ -13,6 +13,12 @@ well-supported scientific conclusion remains necessary.
 
 ## Research questions and hypotheses
 
+- Which retained whole quaternion units jointly support accurate reconstruction
+  under the deployed layer's actual structural and parameter constraints?
+- When does structure-preserving compensation help, and can a validated
+  data/geometry-aware rule improve selection or allocation at a fixed real budget?
+- When is a flexible Q/real/PHM parameterization worth its stored coefficients
+  under fair fitting and a common budget?
 - How does learned activation organization differ from constraints already
   present at initialization or induced by Hamilton weight sharing?
 - When do whole-unit and individual-component selection differ at the same
@@ -24,7 +30,8 @@ These are questions, not findings. Candidate hypotheses must predict a
 measurable difference from plausible alternatives and have a stated failure
 condition. The current evidence does not establish semantic quaternion entities,
 a consistently better pruning method or general quaternion-versus-real superiority.
-See the [critical review](docs/PAPER_CRITICAL_REVIEW_2026-11-28.md).
+See the [cross-line assessment](docs/RESEARCH_STATUS.md#cross-line-portfolio-review-2026-11-29)
+and [grouping-draft review](docs/PAPER_CRITICAL_REVIEW_2026-11-28.md).
 
 ## Scope boundaries
 
@@ -52,7 +59,8 @@ membership within Hamilton networks do not remove quaternion algebra.
 7. Separate local feature reconstruction, whole-network accuracy and adaptation.
    A projection bound on fixed features is not a capacity bound after retraining.
 8. Use held-out data and prespecified endpoints. Validation has been explored;
-   freeze a credible comparison and audit split access before final test.
+   freeze a credible comparison and audit split access before final evaluation.
+   Earlier studies used both test sets; no global unopened-test claim is valid.
 
 ## Evidence and implementation provenance
 

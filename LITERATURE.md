@@ -27,6 +27,7 @@ references for their own sake; see [the plan](docs/PLAN_IJCNN2027.md).
 | Fresh-training baseline and optimization | `Liu2019RethinkingPruning`, `BillCox2024LossSurfaces` |
 | Algebra families and implementation provenance | `Valle2024VNets`, `VieiraValle2022ELM`, `NiemczynowiczKycia2025`, `NiemczynowiczKycia2026` |
 | Statistical interpretation | `Lakens2017Equivalence` |
+| Confidence calibration and temperature scaling | `Guo2017Calibration` |
 
 The [checked mathematics](docs/HAMILTON_GROUPING_MATH.md) distinguishes input-only
 family symmetries, signed/joint transformations, projection error and a
@@ -53,3 +54,24 @@ limits. Bill/Cox publisher metadata and Liu author metadata were checked; no new
 BibTeX download is claimed for this cleanup, and the OpenReview export remained
 inaccessible. `Smith2025FunctionalAlignment` is canonical but not currently cited
 in the paper. No exact-duplicate absence or exhaustive novelty claim is inferred.
+
+2026-11-29: the saved-logit severity analysis uses standard temperature scaling
+from `Guo2017Calibration`. The official PMLR inline BibTeX was downloaded and
+nine metadata fields verified; [retrieval record](docs/literature/exports/2026-11-29/calibration/verification.json).
+The primary paper's temperature-scaling section was inspected. This adds one
+canonical reference, without claiming method novelty or changing the 25 printed
+paper citations. No systematic calibration literature review was performed.
+
+2026-11-29 portfolio review: the lead is reopened beyond regrouping. Existing
+GRAIL2026 and He2017ChannelPruning establish reconstruction/compensation; a new
+whole-unit selection rule must engage Frantar2022OBC and meaningful structured
+baselines. Selective PHM capacity also has prior art in
+IbnAhad2026HypercomplexQuantization. These are ingredients and constraints on
+claims, not proof that a useful Q-specific result is impossible.
+
+`Kliushev2026QuaternionMaxVol` is a verified numerical-selection lead: quaternion
+MaxVol/CUR and stability on matrix data, not an established QNN compression
+result in the inspected abstract/section outline. Its BibTeX was manually
+curated after export access failed; [verification/access limits](docs/literature/exports/2026-11-29/portfolio/verification.json).
+No first-pruning-use or exhaustive novelty claim. See the
+[cross-line evidence and candidate assessment](docs/RESEARCH_STATUS.md#cross-line-portfolio-review-2026-11-29).

@@ -9,7 +9,9 @@ A basic/explanatory contribution is valid without immediate design advice or a
 new pruning algorithm. It must resolve, qualify or falsify a specific hypothesis
 beyond the closest literature. The [critical review](PAPER_CRITICAL_REVIEW_2026-11-28.md)
 finds the present draft insufficiently resolved; research continues under
-[the active plan](PLAN_IJCNN2027.md). Official test remains unopened.
+[the active plan](PLAN_IJCNN2027.md). Current grouping models have no test results;
+earlier project studies used both test sets. New evaluations require a frozen
+comparison and disclosure of this access history, not an unopened-test claim.
 All main regrouping variants still use Hamilton layers; these studies do not
 establish general QNN-versus-real superiority or identify semantic quaternion units.
 

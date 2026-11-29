@@ -7,6 +7,13 @@ peer review, a conference decision or an acceptance probability. Basic/explanato
 research is judged on its scientific contribution; a useful new algorithm or an
 accuracy gain is **not** required.
 
+Scope clarification 2026-11-29: this verdict concerns the grouping manuscript,
+not every research line in the repository. The later
+[portfolio assessment](RESEARCH_STATUS.md#cross-line-portfolio-review-2026-11-29)
+reopens the lead topic. Statements below about an unopened final test refer
+to the current grouping models: older Paper A already evaluated both test sets,
+including the same EuroSAT split. No global never-seen-test claim is valid.
+
 ## Verdict and decision
 
 **I would currently lean weak reject on contribution/significance, despite good
@@ -187,3 +194,40 @@ Other comparisons rely on earlier recorded primary-source scopes, not a new
 systematic full-paper review. No new reference or BibTeX download is claimed.
 Additional search leads with inaccessible OpenReview records were not used to
 establish the verdict or inserted as unverified canonical citations.
+
+## Follow-up: user-supplied Claude Opus review
+
+Received 2026-11-28. This is a response to the supplied review, not independent
+peer review or a new source search. The review's 50--55% acceptance estimate is
+subjective and is not adopted as a calibrated probability.
+
+Accepted editorial points: lead with the measured recovery, report the negative
+component-selection result directly, shorten repeated qualifications and move
+update counts/seed offsets to repository records. Keep assumptions next to
+claims that require them, even if general limitations are consolidated.
+The proposed question-style title is consistent with the exploratory scope.
+
+Important qualification: a penalty at initialization shows that learning is not
+necessary for a grouping penalty. It does not establish that the entire trained
+penalty is architectural or that no learned group-specific organization exists.
+Likewise, the EuroSAT scratch comparison is an attainable-performance control
+under different optimization recipes, not identification of a causal mechanism.
+The review's stronger wording must not replace these distinctions.
+
+CIFAR is a mild whole-model parameter-reduction setting. Its small final gaps
+are descriptive; neither equivalence nor significance follows from comparing
+them with an individual accuracy's binomial standard error. Conditions use the
+same images and source parents, so differences require paired analysis, with
+training-seed uncertainty distinguished from image-sampling uncertainty.
+
+Candidate next pilot: stronger CIFAR compression within the same architecture
+family, holding the grouping/repair comparison fixed and reporting actual
+whole-model real trainables. This could test whether recovery gaps depend on
+compression severity without the CIFAR/EuroSAT setting confound. It is a
+candidate for the existing hypothesis-selection step, not an authorized sweep
+or a promised positive result; check feasibility and freeze its protocol first.
+
+Official-test confirmation is necessary for final reporting but does not by
+itself resolve the contribution gap. Current validation exploration remains
+separate from a frozen confirmatory evaluation. No test access, training,
+manuscript rewrite or new experiment was performed in this review response.
