@@ -1,0 +1,19 @@
+{
+  "output": "results/real_valued_control",
+  "datasets": ["cifar", "eurosat"],
+  "seeds": [2026, 2027, 2028],
+  "Q_equivalent_removal": [0.25, 0.5, 0.75],
+  "target_real_parameters": [42034, 19098, 5090],
+  "width_search_radius": 2,
+  "methods": ["C_none", "official_GRAIL", "sequential_GRAIL", "sequential_dense_direct"],
+  "budgets": [0, 30],
+  "BN_recipes": ["normal_BN", "frozen_BN"],
+  "alpha": 0.001,
+  "fit_batch_size": 100,
+  "validation_batch_size": 128,
+  "cpu_threads": 4,
+  "device": "cuda",
+  "primary_diagnostic_pair": ["sequential_dense_direct", "official_GRAIL"],
+  "validation_only": true,
+  "confirmatory_runs_authorized": false
+}

@@ -1,8 +1,65 @@
 # Plan toward IJCNN 2027
 
-Updated 2026-11-30. [Human summary](../README.md), [operational state](CURRENT.md).
+Updated 2026-12-02. [Human summary](../README.md), [operational state](CURRENT.md).
 
 ## Current question
+
+**Decision December1: analysis paper.** Primary thesis: zero-shot functional
+recovery and repairability are distinct, inversely related in tested settings.
+Characterize scope and failures honestly. In-family versus post-fit projection
+is secondary. No further mechanism diagnostics.
+
+**Now: real-valued CNN6 control**, [preregistered protocol](../results/real_valued_control/PROTOCOL.md).
+Both datasets,3existing real parents each, exact QNN compact budgets at25/50/75%,
+four prespecified methods,0/30epochs,normal/frozen BN,validation only. Report
+ordering reversals and within-setting rank association; avoid mathematical
+coupling from correlating initial accuracy with improvement over itself.
+
+**After completion:** propose ONE primary confirmatory hypothesis/protocol,
+about10new parent seeds per dataset, evaluated once on untouched CIFAR-10.1and
+oneunused dataset, with paired bootstrap CIs. Prior exposure audit and exact
+pairing/endpoints must be specified. Await user review/approval before any run.
+
+**B1--B3 completed December1 at10:10Europe/Warsaw, before the December3 deadline.**
+[Protocol](../results/structure_repair_diagnostics/PROTOCOL.md), [complete inline results](../results/structure_repair_diagnostics/REPORT.md).
+Matched structure-handling pairs at0epochs,25/50/75%; A6 BN/augmentation probes
+and first-epoch loss spikes; frozen-BN repair versus matched normal controls
+for5methods,50/75%,both datasets,3seeds,3/30epochs. One fixed recipe; BN affine
+parameters train, running buffers fixed, dropout active. Missing normal controls
+are computed, exact existing controls reused. No GO gates, test access or tuning.
+Both audits passed, including all240B3endpoints and fixed-BN checks. In-family
+output fitting beats fit/project in5/6native setting means. Frozen BN improves
+full direct30epoch accuracy but does not close its deficit; effects are mixed
+across methods. Next assess a supported paper claim with the user. No new run
+or deployment rule is automatically selected.
+
+**A1--A6 completed November30 at23:51Europe/Warsaw, before the December2 deadline.**
+[Protocol](../results/attribution_ablation/PROTOCOL.md). Full2x2x2 objective x
+structure-handling x fitting-input cube at0epochs,25/50/75%,both datasets,3seeds;
+parent validation baselines; numerical BN/augmentation deltas and complete
+first-epoch loss spikes; sites0--4direct plus plain readout at0/30epochs.
+No GO gates or test access. Preserve all prior evidence and fixed alpha0.001;
+any site/lambda rule needs FIT/CHECK and prior user review. Report interactions
+and regularization/capacity limitations, not pure loss-function causality.
+Both audits passed. The readout ablation improves30epoch accuracy in12/12paired
+cases while lowering native mean accuracy; BN sensitivity and sequential fitting
+also matter in the measured protocol. Next assess a supported central claim with
+the user. No new experiment or FIT/CHECK method rule is automatically queued.
+
+**D1--D4 completed November30 at05:34Europe/Warsaw, before the December3 deadline.** No new GO gates;
+validation reporting only, fitting on FIT and repair on the original training
+split. [Protocol](../results/compensation_diagnostics/PROTOCOL.md).
+D1 reuses existing logits; D2 checks exact projection and localizes projection
+drops; D3 measures conditioning, BN/augmentation sensitivity and replayed early
+losses; D4 reports every ridge alpha at0/3/30epochs. GRAIL remains0.001; direct
+ridge also gets the requested zero-center alpha0.1/1 controls at0/30epochs.
+Report negatives. Any final lambda rule requires FIT/CHECK and prior user review.
+Optional shrinkage D5 is outside the current required queue.
+All228D4endpoints and final audit passed. Stronger ridge improves repair while
+usually reducing native accuracy; none of the prescribed settings exceeds the
+fixed projection baseline's30epoch mean in the four dataset/removal regimes.
+Next synthesize the evidence and assess the manuscript claim with the user.
+No additional experiment is automatically queued.
 
 Does fitting compensation directly inside the Hamilton family preserve more
 useful behavior than unconstrained reconstruction followed by projection, and
@@ -42,7 +99,7 @@ No Hamilton-versus-random-algebra grid.
 
 The queue finished on29November at23:50Europe/Warsaw; all audits passed. The
 mechanical verdict is PIVOT-WEAK. Start with the
-[final report](../results/go_no_go/REPORT_go_no_go.md). No new training is queued.
+[final report](../results/go_no_go/REPORT_go_no_go.md). D1--D4 is a separate extension.
 The current compensation draft reports E0 only; revise it using completed E1–E3
 before making a scientific/submission-readiness judgment.
 
