@@ -6,16 +6,28 @@ relevant primary source before making a detailed claim.
 
 ## Current contribution assessment
 
-The [critical review](docs/PAPER_CRITICAL_REVIEW_2026-11-28.md) finds that the
-current six-page draft still needs a more distinctive explanatory result.
-Architectural grouping penalties, improved recovery and a negative bounded
-search do not by themselves identify learned quaternion semantics. The
-[contribution matrix](docs/PAPER_CONTRIBUTION_2026-11-28.md) separates hypotheses,
-measurements, interpretations and nearest work. It is not a general QNN-versus-real
-comparison or a new-method claim. Next select falsifiable hypotheses, not more
-references for their own sake; see [the plan](docs/PLAN_IJCNN2027.md).
+The current paper studies zero-shot functional recovery versus fixed-budget
+fine-tuning in quaternion CNNs, with a matched real-valued control and B1 as a
+secondary structural result. See the [manuscript](paper/draft.pdf) and
+[research plan](docs/PLAN_IJCNN2027.md). Earlier grouping reviews are indexed in
+[RESEARCH_STATUS](docs/RESEARCH_STATUS.md) and concern the superseded narrative.
+No new-method or first-in-literature claim is made.
 
 ## Reading map
+
+The [current manuscript](paper/draft.pdf) adds verified official exports
+for `Li2020FSKD`, `Luo2020CURL`, `SrinivasBabu2015DataFree`,
+`Saukh2026CutLessFoldMore` and `Shin2024ReconstructionPitfalls`.
+[Combined export/access record](paper/literature.json). CURL uses trained
+limited-data recovery; the LLM paper concerns reconstruction/generalization,
+not our fine-tuning experiment. These sources contextualize the analysis rather
+than establish priority. The bounded literature check does not justify an
+absolute claim that compensation exists only for real networks.
+
+The [confirmatory proposal](docs/CONFIRMATORY_PROTOCOL_PROPOSAL.md) adds dataset
+references `Recht2018CIFAR101` and `Netzer2011SVHN`, verified against official
+release/arXiv and Stanford metadata on 2026-12-02. These support proposed data
+provenance, not a method-novelty claim; no evaluation arrays were accessed.
 
 | Topic | Canonical keys |
 |---|---|
@@ -46,25 +58,19 @@ the scratch baseline are standard; no theorem-priority claim is made.
 - [Structural hypotheses and equations](docs/STRUCTURE_HYPOTHESIS.md), a historical
   mathematical record rather than the active experiment queue.
 
-The preserved grouping paper cites 25 existing canonical sources. Its generated bibliography is
-verified by [the current citation check](paper/literature_verification_completed.json).
-The [earlier verification](paper/literature_verification.json) and raw BibTeX
-exports under `docs/literature/exports/` retain retrieval scope, hashes and access
-limits. Bill/Cox publisher metadata and Liu author metadata were checked; no new
-BibTeX download is claimed for this cleanup, and the OpenReview export remained
-inaccessible. `Smith2025FunctionalAlignment` is canonical but not currently cited
-in the paper. No exact-duplicate absence or exhaustive novelty claim is inferred.
+The active manuscript cites 18 canonical entries; its subset, evidence and PDF
+checks are in [build_report.json](paper/build_report.json) and
+[evidence.json](paper/evidence.json). Superseded paper builds and citation-check
+files were removed from the working tree; their last committed versions are
+available in Git at `dc96482`. Raw prior BibTeX exports and access limits remain
+under `docs/literature/exports/` and in canonical entry notes.
 
 2026-11-29: the saved-logit severity analysis uses standard temperature scaling
 from `Guo2017Calibration`. The official PMLR inline BibTeX was downloaded and
 nine metadata fields verified; [retrieval record](docs/literature/exports/2026-11-29/calibration/verification.json).
 The primary paper's temperature-scaling section was inspected. This adds one
-canonical reference, without claiming method novelty or changing the 25 printed
+canonical reference, without claiming method novelty or changing the then-current
 paper citations. No systematic calibration literature review was performed.
-
-The new compensation draft under `paper/compensation` prints12existing canonical
-entries. Its generated subset and evidence hashes are verified independently;
-this drafting step adds no new reference, literature search or BibTeX download.
 
 2026-11-29 portfolio review: the lead is reopened beyond regrouping. Existing
 GRAIL2026 and He2017ChannelPruning establish reconstruction/compensation; a new

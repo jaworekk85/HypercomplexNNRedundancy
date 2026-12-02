@@ -12,7 +12,7 @@ closed reports are historical; they do not authorize another run.
 | D1-D4: compensation diagnostics | Projection, conditioning, stability and ridge trade-offs; no lambda selected. | [Report](../results/compensation_diagnostics/REPORT.md) |
 | A1-A6: attribution | Objective, structure and sequential fitting; readout ablation helps repair while lowering native accuracy. | [Report](../results/attribution_ablation/REPORT.md) |
 | B1-B3: structure and repair | Matched structure comparisons and frozen BN; no universal recipe wins. | [Inline tables](../results/structure_repair_diagnostics/REPORT.md) |
-| Real-valued control | Exact compact-parameter matching; 0/30-epoch ranking reversals, normal/frozen BN. Running; final only after both audits pass. | [Live report](../results/real_valued_control/REPORT.md) |
+| Real-valued control | Exact compact-parameter matching; 0/30-epoch ranking reversals, normal/frozen BN. Complete December2; both audits passed. | [Final report](../results/real_valued_control/REPORT.md) |
 
 Protocols, tables, failed checks and completion audits stay with each study.
 For completed studies, use INTERPRETATION when listed, then REPORT/CSV for detail.
@@ -23,7 +23,8 @@ Raw run trees are for targeted reproduction, not the normal reading path.
 The [contribution matrix](PAPER_CONTRIBUTION_2026-11-28.md) and
 [critical review](PAPER_CRITICAL_REVIEW_2026-11-28.md) concern the older grouping
 checkpoint. They retain the rationale for changing direction; they do not assess
-the later analysis-paper evidence. Historical reports preserve their original
+the later analysis-paper evidence. The superseded manuscripts and retired
+review helper are available in Git at `dc96482`. Historical reports preserve their original
 seeds, split access and limitations.
 
 ## Cross-line portfolio review: 2026-11-29

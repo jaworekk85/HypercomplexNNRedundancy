@@ -1,72 +1,64 @@
 # Current research state
 
-Updated 2026-12-02. Human entry point: [README](../README.md).
-Scientific scope: [PROJECT](../PROJECT.md). Next decisions: [plan](PLAN_IJCNN2027.md).
+Updated 2026-12-02. [Summary](../README.md), [plan](PLAN_IJCNN2027.md),
+[study index](RESEARCH_STATUS.md).
 
-## Active study: real-valued CNN6 control
+## Real-valued control complete; confirmatory proposal awaits approval
 
-[Protocol](../results/real_valued_control/PROTOCOL.md),
-[report](../results/real_valued_control/REPORT.md).
-Six existing parents; CIFAR-10/EuroSAT, three seeds, four methods, 0/30 repair
-epochs, normal/frozen BN. Compact trainable counts match QNN budgets exactly:
-42,034 / 19,098 / 5,090. Widths and actual removal fractions differ between
-families. The queue has 72 native conditions and 144 repair trajectories.
-Zero-epoch aliases shared between BN recipes are not independent replications.
+Completed December 2 at17:58 Europe/Warsaw. All72native conditions,
+144/144repair trajectories and288/288endpoint rows are complete. Numerical
+and reporting audits passed:576artifact,76source and484input checks;
+366metadata records in one verified ZIP. Worker/watcher exited.
+[Final inline report](../results/real_valued_control/REPORT.md),
+[numerical audit](../results/real_valued_control/completion_audit.json),
+[reporting audit](../results/real_valued_control/reporting_audit.json).
+Do not restart the completed queue.
 
-Read these files for live status; do not infer completion from this document:
+At50/75% QNN-equivalent removal, sequential direct starts above official GRAIL
+and finishes below it in24/24paired parent/budget/BN cases. These reuse six
+parents, not24independent parent replications. At25% with frozen BN, mean
+ordering does not reverse on either dataset. No universal inverse dependence
+or common causal mechanism follows. Exact compact counts match QNN budgets;
+source widths/training differ. Zero-epoch BN aliases are not new replications.
 
-- `results/real_valued_control/state.json`: status, worker PID and current case.
-- `results/real_valued_control/progress.json`: completed and expected counts.
-- `.cache/real_control_resume.json`: current worker/reporter log paths.
-- `completion_audit.json` and `reporting_audit.json` in the output: both must
-  pass before treating the report as final.
+The [confirmatory protocol](CONFIRMATORY_PROTOCOL_PROPOSAL.md) is **DRAFT**:
+no freeze/run or CIFAR-10.1/SVHN download/loading before approval of a frozen
+version after the10January2027idea cutoff. H1 uses the approved four-condition
+IUT at+1pp with one-sided95%paired bootstrap bounds; H2 is the zero-epoch B1
+pair, tested only after H1. The SVHN arm requires8/10parents at>=90%validation
+accuracy; all parents are retained and failure narrows inference to CIFAR-10.1.
+Until cutoff, exploration is CIFAR-10/EuroSAT validation only; log every new idea
+in [IDEAS](../IDEAS.md). No new mechanism diagnostics unless explicitly requested.
 
-Resumed December 2 on battery. `execution_notes.json` preserves power/suspension
-provenance. Raw epoch/session wall times include sleep and changing power states;
-do not interpret them as active GPU time or subtract a guessed interval.
+The [current analysis manuscript](../paper/draft.pdf) has 5 pages including
+references, 18 canonical citations, 2 figures/2 tables, anonymous IEEE formatting and
+AI-use disclosure. [One-page changelog](../paper/changelog.pdf).
+Build/check: paper/build.ps1; table/figure preparation performs no model
+inference or protected dataset access. Confirmatory Section VI is marked TBD.
 
-## Run, pause and resume
+## Evidence and operational provenance
 
-Use the existing `.venv-cuda` environment. Do not start a duplicate worker;
-`compression_curve_runner.lock` is shared with older studies.
+E0-E3,D1-D4,A1-A6,B1-B3 and the real control are complete; the
+[study index](RESEARCH_STATUS.md) links their reports. No further mechanism
+diagnostics, optional D5, algebra grid or automatic reruns are queued.
+QNNs remain primary; real CNNs provide a generality control and B1 is secondary.
+Superseded manuscript files are retained in Git history, not as extra working copies.
 
-```powershell
-.venv-cuda/Scripts/python.exe -B -m scripts.real_valued_control --run
-.venv-cuda/Scripts/python.exe -B -m scripts.report_real_valued_control --watch
-```
+Power/suspension provenance is in
+[execution notes](../results/real_valued_control/execution_notes.json) and the
+final report. Raw wall times include suspension and battery work; they are
+not active GPU compute or an unadjusted cost comparison. No guessed interval
+was subtracted. Historical PIDs/logs: .cache/real_control_resume.json;
+checkpoint/pause record: .cache/real_control_pause.json. These do not authorize
+another launch. Keep checkpoints, logits, failure records and frozen paths.
 
-A local `results/real_valued_control/STOP` requests a pause. Wait for worker exit
-before closing the laptop. For an authorized resume, verify source/checkpoint
-hashes and that no worker is active, remove only this study's STOP, start the
-worker, then the watcher after state becomes running. Completed cases skip;
-partial repair resumes from `last.pt` at the last completed epoch with optimizer,
-scaler, scheduler and RNG restored. Preserve original logs.
+## Stable rules
 
-## Scientific decision and next action
-
-Analysis paper: zero-shot functional recovery and fixed-budget repairability
-are distinct; test inverse ordering rather than assume it. QNNs remain primary,
-real CNNs provide a generality control, and B1 is secondary. **No further
-mechanism diagnostics.** Report all prescribed methods/settings and negative
-results. Use fixed direct-minus-GRAIL pairs and within-setting rankings;
-correlating initial accuracy with its own improvement is not primary evidence.
-
-After this queue, propose ONE confirmatory hypothesis/protocol: about ten NEW
-parent seeds per dataset, CIFAR-10.1 plus one unused dataset, once-only evaluation
-and paired bootstrap CIs. Audit prior exposure by metadata only. **User approval
-is required before any confirmatory training or new evaluation-data access.**
-
-## Evidence and safeguards
-
-[Study index](RESEARCH_STATUS.md) links completed E0-E3, D1-D4, A1-A6, B1-B3 and
-older work. Do not rerun them automatically. Optional D5 remains unrun.
-Registered numerical sources/configurations/protocols and input paths are frozen;
-add new modules for numerical changes. Keep raw checkpoints, logits, failure
-records and audits. Publish consolidated tables and verified metadata archives.
-
-Read [AGENTS](../AGENTS.md), PROJECT and [LITERATURE](../LITERATURE.md) before code;
-use `references.bib`. Verify tracked variables, gradients and updates before
-experiments. Distinguish real parameters, quaternion units, sparsity and physical
-architecture savings. Current diagnostics are validation only; earlier work used
-both official tests, so no globally unopened-test claim is valid. Site/lambda or
-recipe rules need FIT/CHECK and prior user review, not validation selection.
+Read [PROJECT](../PROJECT.md), [LITERATURE](../LITERATURE.md) and
+[AGENTS](../AGENTS.md) before code; use references.bib. Registered numerical
+sources/configurations/protocols and inputs are frozen; add new modules for
+numerical changes. Confirm tracked variables, gradients and updates before
+experiments. Distinguish real parameters, quaternion units, masked sparsity
+and physical savings. Earlier studies used both official tests, so no globally
+unopened-test claim is valid. Site/lambda/recipe rules require FIT/CHECK and
+prior user review, not validation selection. Keep the existing CUDA venv.

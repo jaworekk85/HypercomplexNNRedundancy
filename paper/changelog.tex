@@ -1,0 +1,46 @@
+\RequirePackage[T1]{fontenc}
+\makeatletter\def\input@path{{vendor/}}\makeatother
+\documentclass[conference,letterpaper,10pt,onecolumn]{IEEEtran}
+\usepackage{booktabs,url}
+\urlstyle{rm}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\Large Manuscript change log and evidence map}\\[3pt]
+December 2026 --- anonymous author-review draft
+\end{center}
+\textbf{Narrative.} The E0-only compensation manuscript is replaced by an analysis of zero-shot function recovery versus fixed-budget repair. Quaternion networks remain primary; the real control establishes that Hamilton structure is unnecessary for the observed reversal. The matched fit-in-family comparison is secondary. Older draft files were removed from the working tree; Git retains their history. The active source and PDF now live directly in the paper folder.
+
+\textbf{Title candidates.}
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item Function Recovery and Fine-Tuning in Compressed Quaternion CNNs (used).
+\item Post-Training Compensation in Quaternion CNNs.
+\item Preserving Function versus Recovering Accuracy in Quaternion CNNs.
+\end{enumerate}
+
+\textbf{What moved out, and where it is retained.}\par
+\normalsize
+\begin{tabular}{@{}p{.30\textwidth}p{.66\textwidth}@{}}
+\toprule
+Material & Repository destination \\
+\midrule
+Pilot gates, selectors, full repair/scratch/LR grid & \url{results/go_no_go/REPORT_go_no_go.md}; audited \url{E2_COMPLETED.csv} and phase CSV/ZIP exports. \\
+Full objective/structure/sequential cube; unequal-capacity dense references & \url{results/attribution_ablation/REPORT.md}, \url{A1_A3_factorial.csv}. \\
+Projection identity, conditioning, ridge sweep and training-mode diagnostics & \url{results/compensation_diagnostics/REPORT.md}; D1--D4 tables. \\
+All readout and normal/frozen-BN cells & \url{results/attribution_ablation/A6_readout_ablation.csv}; \url{results/structure_repair_diagnostics/B3_repair.csv}. \\
+All B1 seeds, output errors and rank checks & \url{results/structure_repair_diagnostics/B1_structure.csv}, \url{B1_CHECK_sites.csv}, \url{B1_rank_checks.csv}. \\
+Per-seed real controls and all compression/BN settings & \url{results/real_valued_control/REPORT.md}; endpoint and paired-ranking CSVs. \\
+Versions, hashes, source lineage, update/AMP counts, logs and timing interruptions & Study protocols, completion audits, verified metadata ZIPs; real-control \url{execution_notes.json}. \\
+Earlier grouping work and detailed mathematics & \url{docs/RESEARCH_STATUS.md}, \url{docs/HAMILTON_GROUPING_MATH.md}; preserved grouping manuscript. \\
+Complete confirmatory design and outcome rules & \url{docs/CONFIRMATORY_PROTOCOL_PROPOSAL.md}, status DRAFT; article Section VI remains TBD. \\
+\bottomrule
+\end{tabular}
+\normalsize
+
+\textbf{References and disclosure.} Five official BibTeX exports were retrieved and checked: FSKD, CURL, data-free neuron pruning, \emph{Cut Less, Fold More}, and the EMNLP reconstruction-pitfalls paper. CURL is identified as trained recovery; the LLM result concerns reconstruction/generalization, not this fine-tuning experiment. Canonical entries are in the root \url{references.bib}; retrieval records are combined in \url{paper/literature.json}. No first-in-literature claim is made. AI-use acknowledgment and citations in all assisted article sections, including the abstract, are retained.
+
+\textbf{Status.} Every current empirical number is generated from completed audited tables; no new model inference, training, or CIFAR-10.1/SVHN dataset access is part of this build. The draft's standard IEEE layout is anonymous and bounded to six pages including references. The full protocol stays DRAFT until review and freeze after the January 10, 2027 idea cutoff; any outcome will be reported.
+\end{document}

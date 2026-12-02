@@ -1,7 +1,7 @@
 # Hamilton grouping: precise symmetries and reconstruction error
 
 2026-11-28. Checked explanation, not a claim of a novel theorem. Convention:
-the right-Hamilton matrix H(q) in `paper/main.tex` and the implemented kernel.
+the right-Hamilton matrix H(q) implemented in `src/models/quaternion_conv_torch.py`.
 For proofs, put each unit's four coordinates next to each other; the repository
 uses component-blocked order, related by a fixed permutation. All conclusions
 must be transformed consistently between these layouts.

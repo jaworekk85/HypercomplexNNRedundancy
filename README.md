@@ -10,13 +10,17 @@ compression predict good accuracy after repair? Existing QNN results show rankin
 reversals. Fitting inside the Hamilton family versus projecting afterwards is a
 secondary result. These are exploratory findings, not a new-method claim.
 
-The final exploratory study is the **real-valued CNN6 control**, with exactly
-matched compact parameter counts. It is running; its [report](results/real_valued_control/REPORT.md)
-contains partial results until completion audits pass. No further mechanism
-diagnostics are planned.
+The final exploratory study, the real-valued CNN6 control, is **complete**;
+[results and audits](results/real_valued_control/REPORT.md). At medium/strong
+compression the ranking reverses in real CNNs too; mild compression with frozen
+BN is an exception. This broadens the phenomenon beyond Hamilton layers.
 
-Next comes a confirmatory protocol proposal for new parent seeds and untouched
-evaluation data. It requires user approval before training or evaluation.
+The [current article](paper/draft.pdf) is built: **5 pages including
+references**, anonymous IEEE format. [One-page changelog](paper/changelog.pdf).
+The [confirmatory protocol](docs/CONFIRMATORY_PROTOCOL_PROPOSAL.md) remains
+**DRAFT**. Idea cutoff:10January2027; [IDEAS](IDEAS.md) tracks validation-only
+exploration. No freeze/run or CIFAR-10.1/SVHN download/loading before approval
+of the frozen version. No new mechanism diagnostics are queued.
 
 ## Start here
 
@@ -29,8 +33,7 @@ evaluation data. It requires user approval before training or evaluation.
 | Scientific scope | [Project](PROJECT.md) |
 | Sources | [Literature](LITERATURE.md), [canonical bibliography](references.bib) |
 
-The compensation manuscript still reports E0 only; both PDFs are checkpoints
-awaiting revision. Earlier studies used both official test sets; current
+Superseded manuscript files are retained in Git history, not as extra working copies. Earlier studies used both official test sets; current
 exploratory diagnostics permit no new test access.
 
 Individual run files are evidence. Read the study reports and consolidated

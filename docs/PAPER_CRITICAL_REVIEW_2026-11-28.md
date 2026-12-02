@@ -178,11 +178,12 @@ next central hypothesis. Final test remains unopened while that choice is made.
 
 ## Review provenance
 
-The [read-only diagnostic script](../scripts/review_contribution_diagnostics.py)
+The historical read-only diagnostic (source retained in Git at `dc96482`)
 records hashes of the reviewed draft/PDF, relevant sources, summaries, search
 records and saved initial states. It performs no model forward pass, refit,
 training, new search, or official-test access. Old reports/protocols/results were
-not altered, and the reviewed six-page paper remains unchanged as a checkpoint.
+not altered by that review. The reviewed six-page manuscript is now retained
+in Git history, rather than as another working-tree draft.
 
 Primary-source checks used existing canonical entries:
 Comminiello2024InductiveBiases (author preprint sections on weight sharing,

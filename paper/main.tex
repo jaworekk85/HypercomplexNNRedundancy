@@ -1,175 +1,139 @@
-% Preserve IEEEtran's Times family under pdfLaTeX and Tectonic/XeTeX.
 \RequirePackage[T1]{fontenc}
+\makeatletter\def\input@path{{vendor/}}\makeatother
 \documentclass[conference,letterpaper,10pt]{IEEEtran}
-\usepackage{amsmath,amssymb}
-\usepackage{graphicx,booktabs,cite,url}
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
 \usepackage[hidelinks]{hyperref}
-\graphicspath{{figures/}}
 \newcommand{\HH}{\mathbb{H}}
-\newcommand{\aidraft}{\par\noindent{\footnotesize\textit{AI-assisted drafting}~\cite{OpenAI2026Codex}.}\par}
-\title{Quaternion Channel Grouping under Structural Compression:\\Constraints, Recovery, and Retraining}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\aidraft}{\par\noindent{\footnotesize\textit{Drafting assistance:}~\cite{OpenAI2026Codex}.}\par}
+\input{numbers}
+\title{Function Recovery and Fine-Tuning\\in Compressed Quaternion CNNs}
 \author{\IEEEauthorblockN{Anonymous Authors}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Does sensitivity to channel grouping reveal learned quaternion organization, or constraints of the architecture and its adaptation? We study this question through structural compression, separating retained scalar information, Hamilton-constrained reconstruction, compact realization and supervised recovery. We characterize input-only grouping symmetries and relate producer perturbations to activation statistics under a fixed consumer. Across three source seeds in each of two settings, a common 30-epoch repair schedule reduces intact-minus-mixed accuracy gaps from 8.20--9.90 to 0.33 percentage points on CIFAR-10, and from 21.30--29.33 to 2.13--2.37 on four-band EuroSAT. CIFAR cross-entropy slightly favors the repaired mixed models. A changing-set component search gives no consistent gain over whole-unit selection. The same compact EuroSAT architecture reaches 96.27\% when trained from scratch, versus 94.80\% after intact-group compression and repair, under different optimization budgets. Initialization and statistics controls further limit semantic interpretations of grouping sensitivity. These exploratory findings distinguish architectural constraints from recovery behavior and show why a repaired score need not describe the capacity of the compact architecture.
+In post-training compression of quaternion CNNs, the compensation that best preserves function without training is not the best starting point for fine-tuning. We establish this dissociation in an exploratory validation study of whole-unit removal on CIFAR-10 and four-band EuroSAT. Directly fitting the compact consumer inside the Hamilton family gives substantially higher initial accuracy than feature reconstruction followed by weight projection. At half-width removal, its initial advantages are \CifarZeroGain{} and \EuroZeroGain{} percentage points, respectively. After matched fine-tuning, the ordering reverses: reconstruction followed by projection leads by \CifarLateLoss{} and \EuroLateLoss{} points. A control with real-valued CNNs at exactly matched compact parameter counts exhibits the same dissociation, showing that the Hamilton constraint is not necessary for it. A matched comparison also isolates a secondary structural result: fitting consumer outputs inside the Hamilton family outperforms fitting freely and projecting afterwards in \StructureWins{} of six dataset--compression means. Sequential fitting contributes a substantial share of the initial gains. These results separate preservation of inherited function from recovery under a fixed training budget and motivate evaluating both endpoints when designing compression for quaternion networks. \textit{Drafting assistance:}~\cite{OpenAI2026Codex}.
 \end{abstract}
 
 \section{Introduction}
 \aidraft
-Quaternion networks couple four real components through Hamilton weight sharing~\cite{GaudetMaida2018DeepQuaternion,Comminiello2024InductiveBiases}. This structure motivates asking whether hidden quaternion groups develop a particular organization during training. A natural probe preserves selected scalar channels while changing their grouping. If performance deteriorates, however, the observation admits several explanations: a changed family of admissible maps, imperfect feature realization by smaller layers, altered statistics, or incomplete adaptation. These effects need not imply that training discovered indispensable quaternion entities.
+Quaternion CNNs couple four real components through Hamilton multiplication, sharing coefficients across a structured real kernel~\cite{GaudetMaida2018DeepQuaternion}. This coupling offers an economical representation, but it also constrains how a compressed network can compensate for deleted features. Removing an entire quaternion unit retains the algebraic organization while reducing the physical architecture. The next consumer must then operate on fewer inputs using the same structured kernel family.
 
-We use structural compression to distinguish these interpretations. Figure~\ref{fig:concept} illustrates assignments of the same retained components. First, we reconstruct downstream outputs from exact selected features of a full model. Second, we compile smaller Hamilton layers that must generate their own features. Third, we follow supervised recovery under a common 30-epoch schedule. Separate comparisons allow the retained scalar set to change, or train the exact compact architecture from fresh initialization. All these interventions retain Hamilton multiplication; they do not compare quaternion algebra against unrestricted real networks.
+Existing quaternion compression studies emphasize targeted regularization, filter removal, fine-tuning and knowledge distillation~\cite{Vecchi2020,Singh2026}. A complementary line, developed for real-valued networks, reconstructs the contribution of removed features and folds the correction into the remaining weights~\cite{Kim2020,GRAIL2026,Saukh2026CutLessFoldMore}. This raises a question beyond immediate reconstruction: which compensation is the better initialization for subsequent training? A large reduction in calibration error, or a strong accuracy gain before any updates, need not predict the eventual ranking after fine-tuning.
 
-Our contribution is a controlled explanatory study with three parts:
+We study this question in compact quaternion CNNs with fixed masks and paired repair budgets. One pipeline reconstructs parent activations, folds the reconstruction into the consumer, then projects the resulting real weights into the Hamilton family. Another fits the compact consumer outputs directly inside that family. The latter preserves substantially more useful behavior immediately after compression. The former nevertheless reaches higher accuracy after the same training budget. We use \emph{repairability} operationally for accuracy after this fixed fine-tuning recipe.
+
+The same reversal appears in parameter-matched compact real CNNs. Hamilton structure therefore is not necessary for the dissociation. Its role is separately visible in a matched fit-in-family versus fit-then-project comparison. Keeping these two findings distinct connects a general compression question to the specific deployment constraints of quaternion networks.
+
+Our contributions are:
 \begin{itemize}
-\item A distinction between retained information and realizable Hamilton maps, supported by an input-only symmetry characterization and a fixed-consumer perturbation bound.
-\item Three-seed recovery trajectories in two settings, showing that large initial grouping penalties can shrink substantially and final accuracy and cross-entropy rankings can disagree.
-\item Initialization/statistics, component-selection and exact-architecture scratch controls that constrain interpretations in terms of learned groups, useful regrouping and compact-model capacity.
+\item an exploratory, paired comparison separating zero-shot functional recovery from fine-tuning recovery in compressed quaternion CNNs;
+\item a real-valued control with exactly matched compact parameter counts that establishes the broader scope of the ranking reversal;
+\item a matched structural comparison showing when fitting inside the Hamilton family improves zero-shot accuracy over projection after an unrestricted fit.
 \end{itemize}
-Ridge fitting, projection and local search are standard tools used to distinguish these measurements, rather than proposed new algorithms.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{grouping_concept.pdf}
-\caption{The same eight retained scalar channels assigned to two quaternion groups. Labels identify original components and source units; colors identify source units, while columns specify new roles. Role-preserving mixing changes unit membership; role-free mixing also changes component roles. Each fixed-set assignment is realized by the same smaller Hamilton architecture. A separate selection study permits the retained scalar set to change.}
-\label{fig:concept}
-\end{figure*}
 
 \section{Related Work}
 \aidraft
-Hypercomplex inductive biases~\cite{Comminiello2024InductiveBiases}, cross-channel weight sharing~\cite{ShahadatMaida2024CrossChannel} and quaternion loss-surface analysis~\cite{BillCox2024LossSurfaces} motivate explanatory studies of QNN behavior. Our intervention examines hidden grouping under physical compression, with initialization and recovery controls. The existence of algebraic constraints or a penalty after violating them is not itself evidence of learned semantic organization.
+\textbf{Quaternion networks and compression.}
+Quaternion layers impose a specific coefficient-sharing pattern rather than independent real kernels~\cite{GaudetMaida2018DeepQuaternion}. Targeted regularization compresses deep-quaternion networks~\cite{Vecchi2020}, while quaternion filter-pruning work combines removal with fine-tuning and output distillation~\cite{Singh2026}. Our focus is the transition from post-training compensation to subsequent repair under this structured deployment family.
 
-Quaternion compression includes targeted sparsity regularization~\cite{Vecchi2020}, audio transformations/pruning~\cite{Chaudhary2024} and filter pruning with retraining/distillation~\cite{Singh2026}. P\"oppelbaum and Schwung~\cite{PoppelbaumSchwung2025TimeCompression} compare component-wise and magnitude-based pooling across temporal positions. Our smaller hidden-layer pairs instead vary component membership and roles. A conference abstract~\cite{Kang2026QuaternionCovarianceEEG} also compares input grouping for quaternion covariance features, a different intervention from hidden-layer surgery.
+\textbf{Compensation and recovery.}
+Response reconstruction is established in channel pruning~\cite{He2017ChannelPruning}. Data-free pruning uses redundancy among neurons~\cite{SrinivasBabu2015DataFree}; neuron merging compensates for removal through surviving connections~\cite{Kim2020}. GRAIL estimates linear feature reconstruction from calibration activations and folds it into the consumer~\cite{GRAIL2026}. \emph{Cut Less, Fold More} analyzes calibration-free folding through projection geometry and reports improved immediate preservation over pruning~\cite{Saukh2026CutLessFoldMore}. We examine how compensation rankings change once the compact models are trained.
 
-Channel reconstruction~\cite{He2017ChannelPruning}, hypercomplex least squares~\cite{VieiraValle2022ELM}, redundancy pruning~\cite{Ayinde2019} and neuron merging~\cite{Kim2020} provide reconstruction and compensation precedents. Learned grouping/shuffling~\cite{Wang2019FLGC,Zhang2021StructuredShuffle} and permutation refinement~\cite{Martinez2021PermuteQuantizeFineTune} precede generic group search. We use these operations to measure constrained reconstruction and compact realization separately.
+Few-sample recovery provides another useful distinction. FSKD fits mergeable linear alignment layers using a small unlabeled sample~\cite{Li2020FSKD}. CURL combines residual-connection pruning with limited-data distillation and label refinement~\cite{Luo2020CURL}; it is a trained recovery procedure. These studies motivate careful separation of calibration access, weight fitting and supervised fine-tuning.
 
-Training a pruned architecture from scratch is an established baseline~\cite{Liu2019RethinkingPruning}, included here for the exact compact Hamilton models. Functional stitching~\cite{Bansal2021ModelStitching} and activation rescaling for model interpolation~\cite{Jordan2023REPAIR} caution against equating recoverability with original representational equivalence. Here, \emph{repair} denotes ordinary supervised fine-tuning, distinct from the interpolation algorithm REPAIR.
+\textbf{Reconstruction versus later performance.}
+Liu et al. show the importance of architecture and fresh-training baselines when interpreting inherited pruning performance~\cite{Liu2019RethinkingPruning}. In LLM pruning, Shin et al. show that reducing reconstruction error can overfit calibration data and worsen downstream behavior~\cite{Shin2024ReconstructionPitfalls}. Our comparison follows the subsequent fine-tuning of physically compact quaternion networks and includes a real-valued counterpart. Sequential fitting is a generic reconstruction ingredient, not a quaternion-specific contribution. Normalization can also alter inherited behavior, as highlighted by work on repairing permuted networks~\cite{Jordan2023REPAIR}; we measure its effect using one fixed frozen-BN intervention.
 
-\section{Grouping Constraints and Physical Realization}
+\section{Setup and Compensation}
 \aidraft
-\subsection{Retained information and the map family}
-We call the upstream feature-generating layer the \emph{producer} and the downstream layer the \emph{consumer}. In our component-blocked, right-Hamilton convention, one real kernel block is
-\begin{equation}
-H(w)=\begin{bmatrix}
-w_r&-w_i&-w_j&-w_k\\
-w_i&w_r&w_k&-w_j\\
-w_j&-w_k&w_r&w_i\\
-w_k&w_j&-w_i&w_r
-\end{bmatrix}.
-\label{eq:hamilton}
-\end{equation}
-Let $X$ collect patches of $4K$ retained scalar channels and $Y$ the source consumer's pre-BN outputs. A permutation $P$ reassigns channels to quaternion groups. Role-preserving permutations keep original $r,i,j,k$ roles; role-free permutations may change them. For each assignment we solve
-\begin{equation}
-\widehat\theta_P=\arg\min_\theta\|Y-H(\theta)PX\|_F^2+\lambda\|\theta\|_2^2.
-\label{eq:ridge}
-\end{equation}
-The design uses real arithmetic and float64 moments, with common $\lambda=10^{-3}\operatorname{mean}\operatorname{diag}(D_0^\top D_0)$ from the intact reference design. CHECK MSE excludes the penalty. An unrestricted real consumer absorbs $P$ by inverse-permuting columns, preserving Frobenius ridge; its larger coefficient budget makes it a diagnostic, not a matched compact baseline.
+\subsection{Quaternion layers and physical removal}
+A quaternion coefficient $q=a+bi+cj+dk$ induces a signed real block with four independent coefficients. Across input--output unit pairs and spatial offsets these blocks form a linear kernel family $\mathcal H$. A free real block has sixteen independent entries. We count the actual learned real coefficients, including BN affine parameters and the real-valued classifier; expanded Hamilton kernels are derived tensors.
 
-\textit{Input-only symmetry characterization.} Let $\mathcal H(m,K)$ be the entire real matrix family with arbitrary Hamilton blocks, for fixed output coordinates and $m,K\geq1$. For an unsigned permutation $P$,
-\begin{equation}
-\mathcal H(m,K)P=\mathcal H(m,K)
-\quad\Longleftrightarrow\quad
-P=I_4\otimes\Pi
-\label{eq:symmetry}
-\end{equation}
-in component-blocked order, where $\Pi$ permutes whole units without changing roles. To prove necessity, use unit-major coordinates and choose a family member whose sole nonzero block is $I_4$. Its product with $P$ selects four permutation rows. Every nonzero Hamilton block has equal row norms, forcing all four selected entries into one destination unit. A nonnegative Hamilton permutation block must be $I_4$: each imaginary coefficient otherwise appears with both signs. Repeat for each input unit. Conversely, unit reordering merely reorders arbitrary quaternion coefficient blocks. The argument applies independently at convolution offsets.
+The parents are six-convolution CNNs with three pooling/dropout blocks, component-wise BN/ReLU and a real classifier. CIFAR-10~\cite{Krizhevsky2009} uses RGB embedded as $(0,R,G,B)$; EuroSAT~\cite{Helber2019EuroSAT} uses four spectral bands. We physically remove whole quaternion units from every convolution using the sum of absolute BN scales across their four components. Both compensation pipelines share masks, compact architecture, parent seed and training streams. Three parent seeds are used per dataset.
 
-Signed input permutations additionally admit independent blocks for $\pm1,\pm i,\pm j,\pm k$, but generally fail to commute with split ReLU. Joint input/output relabeling is different: simultaneous cyclic relabeling of $i,j,k$ preserves a one-unit family. Whole-unit permutations pass through scalar BN when its parameters/buffers are reordered, and through split ReLU, with adjacent weights transformed consistently. Equation~\eqref{eq:symmetry} concerns the entire linear family; a particular kernel or rank-deficient feature sample can admit extra equivalences. It does not assert intact grouping minimizes~\eqref{eq:ridge} after channels are omitted.
+Removal fractions $25/50/75\%$ yield $42{,}034/19{,}098/5{,}090$ compact real trainables from $73{,}898$ in each quaternion parent. These are unit-removal fractions, not parameter-saving percentages. Real controls use independently chosen scalar widths giving exactly the same three compact counts. Their parent widths and training trajectories differ from those of the quaternion models.
 
-\subsection{Realization and downstream error}
-Exact selected teacher features are unavailable to a compact deployment. For each proposed quartet, pull its four selected producer rows back through the signed permutations associated with their assigned roles, obtaining coefficient vectors $v_s$. Their Frobenius projection is
-\begin{equation}
-\bar v=\tfrac14\sum_s v_s,\qquad C=\sum_s\|v_s-\bar v\|^2.
-\label{eq:projection}
-\end{equation}
-Intact quartets have $C=0$. We copy selected scalar BN parameters/buffers, then refit the consumer on actual compact producer features. Students contain smaller ordinary Hamilton layers without teacher access or runtime gathers.
+All current results are \textbf{exploratory validation results}. The calibration set contains $500$ images; another $500$ form a held-out calibration set for reconstruction measurement. Validation contains $1{,}000$ images per dataset. Parent mean validation accuracies are \CifarParent\% on CIFAR-10 and \EuroParent\% on EuroSAT. Compensation uses no calibration labels. Fine-tuning uses the original labeled training split. No new test inference was performed for the comparisons reported here.
 
-Kernel error alone does not determine output error. With fixed eval-BN scale $D$, offset $b$, producers $W,\widehat W$, and fixed downstream linear operator $B$, let $h=\operatorname{ReLU}(DWx+b)$, $\widehat h=\operatorname{ReLU}(D\widehat Wx+b)$, $\Delta=\widehat W-W$ and $M=\mathbb E[xx^\top]$. ReLU contraction gives
-\begin{equation}
-\|B(\widehat h-h)\|_{L^2}
-\leq\|B\|_2\sqrt{\operatorname{tr}(D\Delta M\Delta^\top D^\top)}.
-\label{eq:bound}
-\end{equation}
-For convolution, use full finite operators, or sum patchwise traces over output positions; raw stored-kernel SSE omits the spatial factor. This standard bound depends on statistics and downstream sensitivity. It neither orders actual errors nor guarantees improvement after refitting $B$.
-
-For example, on two samples $h=y=(1,0)$, a feature $z_1=(2,0)$ has feature SSE~1 but zero output SSE after fitting a scalar consumer. The closer feature $z_2=(1,0.1)$ has feature SSE~0.01 but optimal output SSE~$1/101$. Thus improved features can worsen refitted reconstruction even without quaternion restrictions. Physical error is not an exact-feature optimum plus a necessarily nonnegative producer cost.
-
-\section{Experimental Protocol}
-\aidraft
-\subsection{Settings, data and actual compact size}
-Three source seeds (2026--2028) are used per setting. CIFAR-10~\cite{Krizhevsky2009} uses an adapted ResNet-20~\cite{He2016ResNet}, input $(0,R,G,B)$, quaternion stage widths $8,16,32$, scalar BN, split ReLU, option-A shortcuts and a real ten-class readout. Parent training uses 200 SGD epochs, momentum 0.9, weight decay $10^{-4}$, five warmup epochs, target learning rate 0.1 and drops at epochs 100/150. Minimum validation CE selects the parent. Splits contain 48,000 TRAIN, 1,000 validation and 1,000 calibration images; official test data are excluded.
-
-EuroSAT~\cite{Helber2019EuroSAT} uses $64\times64$ tiles and input $(\mathrm{NIR},R,G,B)$ from bands B08/B04/B03/B02. A six-convolution network has quaternion widths $8,16,32$, scalar BN, split ReLU, pooling, dropout 0.1/0.2/0.3 and a real readout. Parents use 50 AdamW epochs, learning rate $10^{-3}$ cosine-decayed to $10^{-5}$ and validation-CE checkpoint selection. Splits contain 19,600 TRAIN, 1,000 validation, 1,000 calibration and 5,400 held-out test images. TRAIN statistics normalize both datasets; component roles are encoding choices.
-
-We halve internal hidden widths at CIFAR blocks 0/8 and EuroSAT pairs 0/2, preserving pair outputs and the surrounding graph. Whole-model real trainables change from 271,594 to 232,266 (14.48\% saved) and 73,898 to 44,794 (39.38\% saved), respectively. Halving two hidden widths is not 50\% whole-model compression. Masks are not counted as compact savings; parameter counts do not measure speedup.
-
-\subsection{Fixed-set grouping and repair trajectories}
-Even/odd calibration positions give 500 FIT and 500 separate CHECK images. Fixed-set masks retain half the whole units by summed FIT activation second moments. Consumer fitting uses FIT features without labels. CIFAR local comparisons include intact, ten predetermined fully mixed draws per role policy and one half-mixed draw per policy at two sites and three parents (138 cases). Main classification uses intact and fully mixed draw-zero assignments fixed before outcomes: nine models per setting. Draws/sites are repeated conditions, not independent parent seeds.
-
-All 18 models start from verified pre-repair compact states and follow one new 30-epoch AdamW trajectory: batch 128, initial learning rate $10^{-4}$, cosine minimum $10^{-6}$, decay $10^{-4}$, crop/flip and AMP. Order/augmentation streams are paired within parent. All epoch metrics and model/logit snapshots at 0/1/3/10/30 are saved. Final epoch 30 is primary, without best-epoch selection. Historical three-epoch repairs used a different cosine horizon and are not the first points of this schedule. Across these trajectories 142,787 of 142,830 attempted updates succeed (43 AMP skips); attempts/model are 11,250 CIFAR and 4,620 EuroSAT.
-
-\subsection{Changing-set selection and fresh training}
-A separate 18-model study compares whole-unit energy selection, whole-unit search and component search at the same compact architecture. Retained scalar sets may change; intact groups remain legal. Candidates are complete assignments of distinct scalars to all compact quartets, without a partial-quartet completion reserve. Both searches have three starts and up to three rounds of 12 proposals; whole-unit substitutions are available to both, with scalar replacements/role swaps additionally available to component search. Quotas cover active move types using projection costs and private random choices. Search is bounded, not exhaustive.
-
-Consumers fit on 64 inner FIT images; 64 disjoint outer FIT images score actual block outputs after BN/nonlinearities. Unit-search starts use energy, energy times squared outgoing-column norms, and a random unit subset; component-search starts replace the random subset with packed scalar-energy selection. The common inner ridge scale uses the unit-energy baseline and is multiplied by $500/64$ for final refits. At most four two-site finalist combinations per policy are scored by teacher KL (temperature 2) on outer FIT. Final consumers refit on all 500 FIT images. Neither labels, CHECK nor validation select assignments; outer FIT enters the final refit. All 18 selected networks receive new matched 30-epoch repairs: 142,794 successful of 142,830 attempted updates (36 skips).
-
-Six models train the exact compact architectures from fresh initialization using the source-anchored 200-epoch SGD/50-epoch AdamW recipes. Initialization seed equals reported seed plus 120,000; order/augmentation use the reported seed and registered offsets. Fixed-final checkpoints are primary; minimum validation CE over trained epochs is a prespecified secondary endpoint. There are 248,003 successful of 248,100 attempted updates (97 skips). Architecture matching is not compute matching: inheritance also requires parent training, selection/refitting and 30 repair epochs. Parent cost may be amortized when a pretrained model already exists.
-
-\subsection{Interpretation controls and checks}
-Initialization diagnostics reconstruct initial weights from pinned seeds/constructors and cross feature/consumer states. Statistical controls recalibrate BN on 1,024 unlabelled TRAIN images, then optionally standardize features using FIT moments. Standardized targets are recomputed with the unchanged consumer, changing the diagnostic task. Normalized mixing penalties use CHECK target energy centered at FIT target-channel means. Each policy averages ten draws per seed/site.
-
-We use local PyTorch Hamilton layers; KHNN~\cite{NiemczynowiczKycia2025} is related hypercomplex software. Checks verify tracked parameters, all four components' gradients/updates, physical counts, permutation controls, saved logits and interruption/resume behavior. Study sources/configurations/inputs are hash-frozen. EuroSAT uses verified deterministic FP32 references; training uses AMP. Technical failures and numerical provenance remain documented in the repository.
-
-\section{Measured Results}
-\aidraft
 \begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{grouping_gaps.pdf}
-\caption{Fixed-retained-set accuracy gaps at all saved epoch endpoints of the common 30-epoch repair schedule. Thin curves: three paired source parents; thick curves: descriptive means. Markers identify 0/1/3/10/30 epochs. Negative gaps favor mixed assignments; no clipping or confidence intervals. Settings differ in architecture, encoding, compression and update budgets, so their difference is not an isolated dataset effect.}
-\label{fig:gaps}
+\centering\includegraphics[width=.95\textwidth]{concept.pdf}
+\caption{Two routes to the same physically compact quaternion architecture. Reconstruction followed by folding and projection preserves the deployed family after an unrestricted intermediate fit. Direct output fitting imposes that family during optimization. Sequential variants update the compressed prefix before fitting the next consumer. Both zero-shot and repaired endpoints are evaluated.}
+\label{fig:concept}
 \end{figure*}
-\subsection{Recovery changes the interpretation of grouping penalties}
-Initial intact-minus-role/free accuracy gaps are 8.20/9.90 percentage points (pp) on CIFAR and 21.30/29.33 pp on EuroSAT. By epoch 3 of the common schedule they are 0.90/1.63 pp and 4.27/6.00 pp; at epoch 30 they are 0.33/0.33 pp and 2.37/2.13 pp (Fig.~\ref{fig:gaps}). Intact has higher final accuracy in each paired mixed-versus-intact comparison, but CIFAR mean CE slightly favors mixed conditions (Table~\ref{tab:accuracy}). Accuracy and CE therefore do not support a uniform final ranking.
-\input{tables/accuracy}
 
-Trapezoidal integration of the signed accuracy gap over epochs 0--30, divided by 30, gives 0.687/0.858 pp CIFAR and 3.118/3.951 pp EuroSAT (role/free). Negative segments are retained. This post hoc average summarizes quality over the chosen schedule; it is not epochs saved, a continuous-time observation or a compute-efficiency estimate. Initial damage and finite-horizon residuals are different measurements. Thirty epochs establish neither permanent necessity on EuroSAT nor practical equivalence on CIFAR.
+\subsection{Feature reconstruction and output fitting}
+Write parent inputs as $X$, retained inputs as $Z$, and parent consumer outputs as $Y=XW^\top$. Feature reconstruction solves
+\begin{equation}
+A^*=\arg\min_A\|ZA-X\|_F^2+\lambda\|A\|_F^2.
+\label{eq:reconstruct}
+\end{equation}
+Folding gives $WA^{*\top}$; the deployed quaternion consumer is its Frobenius projection $\Pi_{\mathcal H}(WA^{*\top})$. The sequential version replaces the retained parent inputs with activations of the already compressed prefix, fitting consumers in network order.
 
-\subsection{Exact features, realization and training-associated effects}
-Table~\ref{tab:local} reports CHECK consumer MSE. Intact grouping has lower error on exact retained features than evaluated mixed assignments. Replacing teacher features by a projected compact producer can lower or raise consumer error. Producer-only fitting improves CHECK feature MSE in all 12 variants, but consumer CHECK MSE worsens in 4 after its ridge refit, consistent with Section III-B. Closer features alone do not order refitted output quality.
-\input{tables/local_reconstruction}
+Direct output fitting instead solves
+\begin{equation}
+V^*=\arg\min_{V\in\mathcal H}\|\widetilde ZV^\top-Y\|_F^2
++\lambda\|V-V_0\|_F^2,
+\label{eq:direct}
+\end{equation}
+where $\widetilde Z$ comes from the current compact prefix and $V_0$ is the reconstruction-based initialization. The convolutional equations use unfolded patches. The real classifier remains unconstrained. Ridge scaling is fixed to $10^{-3}$ times the mean Gram diagonal using the registered coordinate convention. Reconstruction and output fitting regularize different variables; their comparison concerns the complete specified procedures.
 
-Mixing penalties exist at initialization in all 12 CIFAR seed/site/policy means. Native penalties grow after training in 12/12 CIFAR and 11/12 EuroSAT comparisons; positive increments remain only 6/12 and 4/12 after the full statistics control (Table~\ref{tab:statistics}). Intact still has lower reconstruction error at initialization and trained states in all 24 dataset/seed/site/policy comparisons under that control. A structural advantage and its amplification by learning are distinct claims.
-\input{tables/statistics}
+\begin{table}[t]
+\centering\footnotesize
+\caption{Compensation conditions. All deployed conditions share the same compact quaternion parameter count.}
+\label{tab:methods}
+\begin{tabular}{p{.29\columnwidth}p{.60\columnwidth}}
+\toprule
+Condition & Consumer construction \\
+\midrule
+\raggedright Removal only ($C_{\rm none}$) & Delete units; no compensation. \\
+\raggedright Recon.--proj. (GRAIL+proj) & Parent-input reconstruction, fold, Hamilton projection. \\
+\raggedright Seq. recon.--proj. & Reconstruction using the compressed prefix, then projection. \\
+\raggedright Output--proj. (B1a) & Sequential dense output fit, then immediate projection. \\
+\raggedright In-family ($C_{\rm direct}$) & Sequential output fit directly in $\mathcal H$. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-A separate CIFAR BN-only intervention widens 9/12 accuracy gaps and closes 3/12; parent controls also decline by 1.0 pp on average. Failure of that recipe does not exclude all normalization explanations. Constructed complementary-feature examples can favor reassembly when retained sets change; they demonstrate possibility rather than representative classification gains.
+The structural pair compares Eq.~\eqref{eq:direct} with the same sequential output objective fitted freely and projected immediately before proceeding to the next consumer. The pair shares the ridge center and expanded-weight penalty. This isolates the structure-handling step. The output--projection condition is evaluated at zero epochs. Dense unconstrained deployment references are kept in the repository because their larger parameter counts answer a different comparison.
 
-\subsection{Changing retained sets provides no consistent regrouping gain}
-Component-minus-whole-unit-search final accuracy is $+0.37$ pp CIFAR and $-0.20$ pp EuroSAT; relative to unit-energy selection it is $+0.17/+0.03$ pp. All six selected CIFAR sites retain intact, original-role quartets, despite changed scalar sets at late sites. Mixed quartets occur at three of six EuroSAT sites, in two of three models. Thus the CIFAR difference does not demonstrate benefit from breaking groups; EuroSAT does not establish an average advantage over whole-unit search. An earlier fixed-set exchange control also selected intact assignments for all three CIFAR parents; identical repaired models were reused, not counted as new replications. Bounded coverage proves neither global optimality nor impossibility of successful component pruning.
-
-\subsection{Repaired performance need not be an architecture ceiling}
-Fresh compact models reach mean final accuracy 90.70\% CIFAR and 96.27\% EuroSAT (Table~\ref{tab:accuracy}). EuroSAT exceeds intact repaired accuracy 94.80\% and whole-unit search 95.03\%; the same architecture therefore admits better validation performance than these repaired outcomes. Different initialization, schedules and horizons prevent assigning this difference uniquely to inherited groups or a particular optimization mechanism.
-
-CIFAR scratch-minus-whole-unit-search final accuracy differs by $+0.7/-1.7/+0.2$ pp across seeds. Secondary CE-selected scratch accuracy/CE is 91.20\%/0.2822 versus primary 90.70\%/0.3872; EuroSAT secondary values are 96.60\%/0.1130 versus primary 96.27\%/0.1171. Selection occurs at CIFAR epochs 101/102/103 and EuroSAT 47/45/48. Endpoint dependence is retained rather than replacing fixed-final results after outcomes. Neither universal inheritance advantage nor universal scratch superiority follows.
-
-\section{Interpretation and Limitations}
+\section{Zero-Shot Functional Recovery}
 \aidraft
-The experiments qualify three inferences. First, grouping damage is insufficient evidence of learned quaternion entities: a map-family restriction exists before training, and native training-associated amplification is sensitive to statistical controls. Second, short-repair damage does not establish permanent dependence on original groups: much recovers, and CIFAR final metrics disagree. Third, a repaired score is not a capacity bound: EuroSAT scratch provides a counterexample. These conclusions concern measurement interpretation, without identifying every contributing mechanism.
+\input{results}
+Table~\ref{tab:zero} shows substantial recovery from compensating for removal. At half-width removal, in-family output fitting attains \CifarDirectZero\% on CIFAR-10 and \EuroDirectZero\% on EuroSAT, compared with \CifarGrailZero\% and \EuroGrailZero\% for reconstruction followed by projection. These are gains of \CifarZeroGain{} and \EuroZeroGain{} percentage points at identical deployed sizes.
 
-Random mixing is a perturbation probe, while changing-set search supplies a data-chosen comparator without consistent gain. Neither is evidence of a superior compressor. All variants retain Hamilton layers, including scratch; this does not isolate quaternion algebra versus real-valued networks. Symmetry and perturbation arguments are explanatory standard mathematics, not claimed new algebraic theory. The empirical addition is the linked comparison of retained information, realization and recovery, qualified by initialization and fresh-training controls.
+Updating the prefix accounts for a large portion of this gap. Sequential reconstruction raises the corresponding accuracies to \CifarSeq\% and \EuroSeq\%. Fitting outputs freely and projecting reaches \CifarOutProj\% and \EuroOutProj\%. The remaining matched comparison, imposing Hamilton structure during the output fit, reaches \CifarDirectZero\% and \EuroDirectZero\%. Thus sequential fitting, the reconstruction procedure and structure handling make separable contributions to the observed pipeline differences; the final pair specifically matches objective and regularization.
 
-There are three source parents per setting and one prespecified full-network mixed draw per policy. Sites, draws and epochs are not independent parents. Small differences do not establish equivalence~\cite{Lakens2017Equivalence}; no equivalence margin or inferential test was prespecified. The settings differ in architecture, data, encoding, compression and recipe. Initialization is reconstructed rather than independently certified by archived epoch-zero weights. Standardization changes targets and does not match covariance or higher moments; repair changes weights and BN statistics. Scratch and inherited repair have different optimization budgets.
+The structure result has a clear empirical scope. In-family output fitting beats output fitting followed by projection in \StructureWins{} of six dataset--compression means. The exception is the most compressed CIFAR-10 model, where Table~\ref{tab:zero} shows an advantage for projection after the dense fit. Projection minimizes weight-space distance; fitting in the family minimizes regularized consumer-output error in the calibration geometry. Their classification rankings must therefore be measured rather than inferred from the projection alone.
 
-Validation/calibration were explored throughout development. CHECK separation from a fit does not make the overall research blind. No official test inference is reported. A final evaluation/reporting freeze and prior-split-access audit must precede test assessment. Primary endpoints and unfavorable controls remain reported; no benchmark superiority follows from these exploratory data.
-
-\section{Conclusion}
+\section{Fine-Tuning Reverses the Ranking}
 \aidraft
-Quaternion hidden grouping changes admissible reconstruction and compact realization even when retained scalar information is fixed. Sensitivity partly recovers with training and cannot alone establish learned quaternion semantics. Component selection gives no consistent gain in the tested searches, and exact compact scratch training shows that an inherited model's repaired score need not describe the architecture's attainable performance. These findings support separating algebraic constraints, physical features and the adaptation path when interpreting grouping experiments.
+All compact weights are repaired with the same low-rate AdamW recipe: initial learning rate $10^{-4}$, cosine decay to $10^{-6}$ over $30$ epochs, batch size $128$ and weight decay $10^{-4}$. The primary endpoint is the fixed final epoch. Data order and augmentation streams are paired within each parent. Normal BN updates running statistics; frozen-BN results use one additional prespecified recipe with running buffers fixed and affine parameters trainable.
+
+At half-width removal, quaternion direct output fitting finishes at \CifarDirectThirty\% on CIFAR-10, below reconstruction--projection at \CifarGrailThirty\%. EuroSAT likewise reverses from \EuroDirectZero\% versus \EuroGrailZero\% before repair to \EuroDirectThirty\% versus \EuroGrailThirty\% after repair. The initial advantage therefore is not a reliable ranking of these initializations under the fixed training budget. The repaired reconstruction--projection mean exceeds the direct-fit mean at every tested quaternion removal level on both datasets.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{ranking.pdf}
+\caption{Exploratory validation ranking reversal at the $19{,}098$-parameter compact budget: quaternion CNNs (left) and exactly parameter-matched real CNNs (right). Points show three-parent means with sample SD; normal BN and fixed final $30$-epoch repair. Lines connect endpoints, not observed within-run trajectories. The real-valued reconstruction condition is official nonsequential GRAIL without Hamilton projection.}
+\label{fig:repair}
+\end{figure*}
+
+\textbf{Real-valued control.}
+At the same compact count, sequential dense output fitting on real CIFAR-10 CNNs starts at \RealCifarDirectZero\%, above official GRAIL at \RealCifarGrailZero\%, and finishes at \RealCifarDirectThirty\%, below GRAIL at \RealCifarGrailThirty\%. EuroSAT changes from \RealEuroDirectZero\% versus \RealEuroGrailZero\% to \RealEuroDirectThirty\% versus \RealEuroGrailThirty\%. At medium and strong compression this direction occurs in every tested parent for both BN recipes. Mild compression with frozen BN retains a positive mean direct-fit advantage on both datasets. Hamilton constraints therefore are not necessary for the reversal observed in Fig.~\ref{fig:repair}.
+
+\textbf{Readout and normalization interventions.}
+Omitting direct compensation of the real readout improves its repaired quaternion accuracy by \HeadMin{}--\HeadMax{} points across the medium/strong dataset means, while lowering their initial mean accuracies. Freezing BN improves full direct fitting by \BNMin{}--\BNMax{} points but does not close its deficit against reconstruction--projection. These interventions have partial effects: they change recovery without establishing a complete mechanism for the reversal. Full paired tables and negative outcomes remain in the repository.
+
+\section{Confirmatory Replication: TBD}
+\aidraft
+\textbf{Planned design; no confirmatory results.} A draft protocol specifies ten new quaternion parent seeds per training domain, half-width removal and once-only protected evaluation. CIFAR-10.1 v6~\cite{Recht2018CIFAR101} is a replication under mild distribution shift from CIFAR-10; SVHN~\cite{Netzer2011SVHN} is a separate task. H1 requires a direct-fit advantage above one percentage point before repair and the opposite advantage after repair on both domains: all four paired one-sided bootstrap lower bounds must pass an intersection--union rule. H2 tests the zero-epoch fit-in-family versus fit-then-project contrast only after H1 passes. A prespecified validation gate can invalidate the entire SVHN arm, retaining every parent's reported accuracy and narrowing H1/H2 to CIFAR-10.1 without retuning. The idea cutoff is January 10, 2027; the protocol remains DRAFT until subsequent freeze approval. This section is deliberately TBD and contributes no measurements to the current paper.
+
+\section{Discussion and Limitations}
+\aidraft
+The findings support evaluating both inherited function and fixed-budget recovery when compressing quaternion networks, with Hamilton-constrained fitting as a separately measurable structural choice. All reported measurements are exploratory validation results from three parents per dataset and small CNNs; earlier project studies used official test sets, and the planned replication has not run. The real control matches compact parameter counts, while parent widths, masks and trajectories differ; it demonstrates that Hamilton structure is unnecessary for the phenomenon, without isolating an algebra-only effect or a shared causal mechanism. Finite-budget outcomes do not establish optimization limits, and the paired procedure comparison does not isolate a universal effect of the loss function. Norm-based whole-unit selection, calibration size and the chosen training recipe bound the scope. The descriptive SD bars are not confirmatory intervals. These limits motivate the frozen replication rather than a claim of a universally superior compressor.
 
 \section*{Acknowledgment}
-OpenAI Codex~\cite{OpenAI2026Codex} assisted with drafting and revising the abstract and Sections I--VII, LaTeX preparation, and table/figure-generation code using recorded results. Section-opening tool citations identify drafting assistance.
-% Balance the final reference columns using IEEEtran's supported trigger.
-\IEEEtriggeratref{14}
-\bibliographystyle{IEEEtran}
+OpenAI Codex~\cite{OpenAI2026Codex} assisted with the abstract, Sections I--VII, LaTeX, and table/figure preparation and checking code. Citations in the affected sections identify this assistance. Human authors retain responsibility for source verification, scientific interpretation and the final submission.
+\bibliographystyle{vendor/IEEEtran}
 \bibliography{references}
 \end{document}
