@@ -1,13 +1,13 @@
 # Confirmatory QNN protocol
 
-**Status: DRAFT, version 2, December 2026. Not frozen. Do not run.**
+**Status: DRAFT, version 3, December 2026. Not frozen. Do not run.**
 No CIFAR-10.1 or SVHN download, image/label loading, parent training or final
 inference is permitted before approval of the frozen version. The idea cutoff
 is **10 January 2027 (Europe/Warsaw)**. After the cutoff, review all registered
 ideas/secondary hypotheses, approve and freeze the complete protocol, then run
 one evaluation campaign. Nothing here schedules or automatically authorizes it.
 
-## Approved hypotheses and testing order
+## Approved H1/H2 and proposed H3/testing extension
 
 At each retained evaluation domain d, average accuracy equally over ten new
 parent seeds and over evaluation images, with empirical class frequencies.
@@ -16,9 +16,11 @@ Define percentage-point contrasts:
 - B0(d) = accuracy(C_direct, 0) - accuracy(GRAIL+proj, 0).
 - B30(d) = accuracy(GRAIL+proj, 30) - accuracy(C_direct, 30).
 - S0(d) = accuracy(C_direct, 0) - accuracy(B1a, 0).
+- R0(d) = accuracy(A6, 0) - accuracy(C_none, 0).
+- R30(d) = accuracy(A6, 30) - accuracy(C_none, 30).
 
 **H1: B0(d) > 1 pp AND B30(d) > 1 pp on BOTH CIFAR-10.1 and SVHN.**
-Use an intersection-union test (IUT): every one of the four paired one-sided95%
+Use an intersection-union test (IUT): every one of the four paired one-sided 95%
 bootstrap lower bounds must exceed +1 pp. No Bonferroni correction is applied
 for this conjunction. These are marginal one-sided bounds, not simultaneous95%
 intervals. A large interaction without both directional advantages does not pass.
@@ -27,15 +29,49 @@ intervals. A large interaction without both directional advantages does not pass
 This is the B1 output-fit structure pair: same objective, sequential fitting,
 parameter budget, ridge center and expanded-weight penalty; in-family versus
 unrestricted fit followed immediately by Hamilton projection. Require every
-one-sided95% lower bound to exceed0 pp, using the same paired bootstrap and IUT.
+one-sided 95% lower bound to exceed0 pp, using the same paired bootstrap and IUT.
 
-Use fixed-sequence testing: test H2 formally only if H1 passes. If H1 fails,
-still report H2 estimates and bounds, explicitly DESCRIPTIVE, not confirmatory.
-This replaces the previous proposal's four Bonferroni-adjusted intervals.
+The approved H1/H2 sequence is unchanged: H2 is tested formally only if H1
+passes; otherwise its estimate/bound is reported as DESCRIPTIVE. The current
+IUT rule replaces version1's Bonferroni-adjusted intervals.
+
+### H3 extension: PROPOSED exact rule, awaiting review before freeze
+
+H3 asks whether convolutional direct compensation without readout compensation
+retains a zero-shot benefit while being non-inferior to plain removal after
+repair. C_none is physical removal only at the identical mask/parameter budget.
+For EACH retained domain require BOTH:
+
+1. Zero epochs: R0(d) > 0 pp (superiority, no positive practical margin).
+2. Thirty epochs: R30(d) > -1 pp (non-inferiority margin 1 pp; no upper bound).
+
+Use the SAME crossed paired parent/image bootstrap as H1/H2. Let L0(d) and
+L30(d) be the one-sided 95% lower bounds (5th percentiles). H3 passes only if
+ALL FOUR conditions hold: L0(CIFAR-10.1)>0, L30(CIFAR-10.1)>-1,
+L0(SVHN)>0, and L30(SVHN)>-1 pp. Equality at a boundary does not pass.
+The non-inferiority component tests H0:R30<=-1 against R30>-1; a point estimate
+within 1 pp alone is not confirmation. Apply IUT without a Bonferroni correction
+for the conjunction, using marginal rather than simultaneous bounds.
+
+Proposed fixed sequence: H1 -> H2 -> H3. Test H3 formally ONLY if both H1 and
+H2 pass; otherwise show all its estimates/bounds as DESCRIPTIVE. Do not select
+a domain, epoch, BN recipe or head intervention after protected outcomes.
+This gatekeeping extension is a proposal, not an already frozen decision.
+Gatekeeping controls formal inference, not outcome-dependent training choices:
+all registered methods/endpoints are prepared and predicted before any protected
+scores are exposed. H3 is not launched adaptively after inspecting H1/H2.
+
+The predefined invalid-SVHN fallback applies to H3 too: only the two CIFAR-10.1
+conditions remain, and the arm failure/narrower scope is explicit. No replacement
+SVHN parents, retraining or substitute dataset. This extension is informed by
+exploratory A6 validation means and is not claimed to have been preregistered
+before observing them. Any H3 outcome, including failed non-inferiority or a
+blocked confirmatory test, must be reported. Do not freeze or run this extension
+before the user's review and the existing post-cutoff freeze approval.
 
 SVHN's arm-level quality gate below is the ONLY predefined scope exception:
-if it fails, H1 and H2 are evaluated on CIFAR-10.1 alone (two H1 conditions,
-one H2 condition). State that narrowing prominently. Do not claim a successful
+if it fails, H1/H2 (and the proposed H3) are evaluated on CIFAR-10.1 alone
+(two H1 conditions, one H2 condition and two H3 conditions). State that narrowing prominently. Do not claim a successful
 independent-task replication from an invalid SVHN arm.
 
 ## Domains and data access
@@ -105,7 +141,7 @@ or additional seeds. Report every parent's accuracy in the supplement.
 If fewer than8qualify, declare the entire SVHN arm INVALID and report all ten
 validation accuracies and the gate outcome. No retuning/retraining within this
 paper. Do not open its test set or silently substitute another dataset. Apply
-H1/H2 to CIFAR-10.1 alone under the stated fallback, label SVHN untested/invalid,
+H1/H2/H3 to CIFAR-10.1 alone under the stated fallback, label SVHN untested/invalid,
 and narrow the paper's conclusions. If valid, retain ALL ten SVHN parents for
 all paired methods, including those individually below90%.
 
@@ -121,12 +157,21 @@ activation reconstruction; direct uses sequential constrained output fitting,
 centered at the existing projected GRAIL initialization. B1a uses the same
 sequential output objective/center/expanded penalty as C_direct but fits densely
 and immediately projects before the next consumer. No dense deployment model.
+A6 retains the direct-fit convolutional consumers but performs no readout
+compensation: clone the completed C_direct native model, then replace the entire
+real readout state (weights AND bias) with the same-mask C_none readout. Verify
+all other parameters and BN buffers are identical to the native C_direct state.
+This reproduces the completed A6 definition without choosing locations based on
+new validation scores. The readout remains trainable during repair; the omission
+applies only to zero-epoch compensation, not to subsequent fine-tuning. C_none introduces no fitted correction. Both conditions
+have the same actual compact parameter count as the other methods.
+
 Keep ridge alpha0.001, current mean-Gram-diagonal scaling/conventions,
 calibration batch100, all500calibration images in fixed order. The classifier
 is real and unconstrained. Held-out calibration reports output error only;
 no method/lambda/architecture/checkpoint choice uses it or validation scores.
 
-C_direct and GRAIL+proj: save epoch0, then one30epoch FT-low trajectory per
+C_direct, GRAIL+proj, A6 and C_none: save epoch0, then one30epoch FT-low trajectory per
 method/parent; final epoch30 is primary. Normal BN, affine parameters trainable,
 running statistics updating, dropout active. Existing AdamW lr0.0001,
 minimum0.000001, decay0.0001, batch128, AMP, cosine schedule over attempted
@@ -134,9 +179,11 @@ batches, order/augmentation seeds parent+80000/+90000. Log successful updates
 and AMP skips; do not add compensatory steps. Same no-flip SVHN augmentation.
 B1a is evaluated ONLY at epoch0; no B1a repair or frozen-BN sweep is planned.
 
-Maximum valid-arm workload:1,000parent epochs,1,200repair epochs;40compact
-repair trajectories,20additional B1a fits;100compact and20parent-context
-protected prediction arrays. An invalid SVHN arm saves its subsequent fits,
+Proposed maximum valid-arm workload after H3:1,000parent epochs and2,400repair
+epochs;80compact repair trajectories,20additional zero-epoch B1a fits;180compact
+and20parent-context protected prediction arrays. H3 adds40repair trajectories
+(1,200epochs) to the approved H1/H2 plan; it does not add parent seeds. These
+additional runs remain PROPOSED and require the same future freeze approval. An invalid SVHN arm saves its subsequent fits,
 repairs and test access; every trained parent's validation outcome is retained.
 
 ## Paired bootstrap and once-only campaign
@@ -145,11 +192,11 @@ Use20,000crossed paired bootstrap replicates, NumPy PCG64 seed424243.
 Independently within each domain resample ten parent indices with replacement
 and evaluation-image indices within each class, preserving observed class
 counts. Use EXACTLY the same parent/image draws across all methods and both
-budgets, including H2. Apply equal parent weights and empirical class weights.
+budgets, including H2 and the proposed H3. Apply equal parent weights and empirical class weights.
 The lower bound is the5th percentile (NumPy linear interpolation); use that
-one-sided95% bound for each IUT component. Also show point estimates, CE,
+one-sided 95% bound for each IUT component. Also show point estimates, CE,
 per-parent differences and all descriptive bounds; secondary metrics cannot
-replace H1. Do not pool parent-image pairs as independent observations or
+replace any hypothesis or bypass fixed-sequence gating. Do not pool parent-image pairs as independent observations or
 correlate initial accuracy with improvement over itself. Bootstrap coverage
 with ten parent clusters is approximate; sample size is fixed, without optional
 stopping or a power guarantee.

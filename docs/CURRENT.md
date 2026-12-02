@@ -3,6 +3,25 @@
 Updated 2026-12-02. [Summary](../README.md), [plan](PLAN_IJCNN2027.md),
 [study index](RESEARCH_STATUS.md).
 
+## GPU extension resumed by user
+
+December 2: user explicitly released the GPU and authorized the previously
+requested Q-ResNet-20 and real-CNN6 A6 extensions. One sequential worker uses
+[this exploratory protocol](../results/repair_replication/PROTOCOL.md), separate
+from the DRAFT confirmatory design. Check results/repair_replication/state.json
+and .cache/repair_replication_launch.json for current stage and actual process.
+STOP in that result folder requests a safe pause; never restart completed grids.
+Q-ResNet uses existing CIFAR parents and internal-block removal; the optional
+real A6 points reuse completed CIFAR/EuroSAT control baselines. Live run trees
+are ignored; consolidated tables/report are tracked.
+
+CPU-only literature review on December 2 found prior before/after fine-tuning
+ranking reversal in POEM and sequential compensation in published GRAIL. The
+candidate contribution is controlled QNN evidence, not discovery of either
+generic ingredient. [Assessment and sources](../LITERATURE.md#novelty-check-2026-12-02).
+The article now credits these precedents and the newer CORP/LLM studies.
+No confirmatory-protocol change was made by this review.
+
 ## Real-valued control complete; confirmatory proposal awaits approval
 
 Completed December 2 at17:58 Europe/Warsaw. All72native conditions,
@@ -27,11 +46,16 @@ version after the10January2027idea cutoff. H1 uses the approved four-condition
 IUT at+1pp with one-sided95%paired bootstrap bounds; H2 is the zero-epoch B1
 pair, tested only after H1. The SVHN arm requires8/10parents at>=90%validation
 accuracy; all parents are retained and failure narrows inference to CIFAR-10.1.
+H3 is a proposed extension pending review: A6-minus-removal has a one-sided95%
+lower bound >0pp at0epochs and >-1pp at30epochs on every valid arm, formally
+only after H1 and H2 pass. It adds40repair trajectories to the future plan;
+no confirmatory experiment has started. The manuscript now leads with the below-removal
+result and includes a two-endpoint plot; A6 is available only in the QNN panels.
 Until cutoff, exploration is CIFAR-10/EuroSAT validation only; log every new idea
 in [IDEAS](../IDEAS.md). No new mechanism diagnostics unless explicitly requested.
 
 The [current analysis manuscript](../paper/draft.pdf) has 5 pages including
-references, 18 canonical citations, 2 figures/2 tables, anonymous IEEE formatting and
+references, 21 canonical citations, 3 figures/2 tables, anonymous IEEE formatting and
 AI-use disclosure. [One-page changelog](../paper/changelog.pdf).
 Build/check: paper/build.ps1; table/figure preparation performs no model
 inference or protected dataset access. Confirmatory Section VI is marked TBD.

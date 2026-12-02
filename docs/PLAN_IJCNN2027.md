@@ -13,6 +13,15 @@ Real CNNs are a generality control; QNNs remain the main object of the paper.
 
 ## Next steps, in order
 
+Priority extension authorized December 2 (GPU resumed):
+[Q-ResNet-20 and real A6 protocol](../results/repair_replication/PROTOCOL.md).
+Three existing CIFAR Q-ResNet parents, half internal-unit removal, removal-only /
+GRAIL+proj / direct / A6, budgets 0 and 30, normal-BN FT-low. Then six real-CNN6
+A6 trajectories at the existing 19,098-parameter budget, CIFAR and EuroSAT.
+Target January 8, 2027; idea cutoff January 10. Only propose a confirmatory
+architecture extension if the exploratory evidence warrants it; never freeze
+or open protected data automatically. Log all outcomes in IDEAS.md.
+
 1. **Complete:** [real-valued control](../results/real_valued_control/REPORT.md),
    including all endpoints and both audits. Medium/strong compression reverses
    the primary ranking in both BN recipes; mild/frozen BN is an exception.
@@ -20,6 +29,9 @@ Real CNNs are a generality control; QNNs remain the main object of the paper.
    approved H1IUT, fixed H1->H2sequence, SVHN recipe/arm-quality gate and
    CIFAR-10.1v6as replication under mild shift. No freeze or protected-data
    download/loading before approval of the frozen version after10January2027.
+   Proposed H3 adds A6/removal-only superiority at0epochs and non-inferiority
+   after30epochs (1ppmargin), gated by H1->H2->H3. Review its exact IUT rule
+   before the future freeze; no confirmatory training is authorized now.
 3. Until that cutoff, explore CIFAR-10/EuroSAT validation only and log every new
    idea, result and paper-space comparison with B1 in [IDEAS](../IDEAS.md).
    No new mechanism diagnostics unless requested. After cutoff, review secondary
