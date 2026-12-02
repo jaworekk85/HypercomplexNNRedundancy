@@ -13,6 +13,57 @@ secondary structural result. See the [manuscript](paper/draft.pdf) and
 [RESEARCH_STATUS](docs/RESEARCH_STATUS.md) and concern the superseded narrative.
 No new-method or first-in-literature claim is made.
 
+## Novelty check, 2026-12-02
+
+**Assessment:** the defensible candidate contribution is a controlled empirical
+study of compensation and subsequent repair in QNNs. The generic statement
+that better immediate reconstruction need not give better fine-tuning is already
+supported by prior results. This is a bounded primary-source review, not proof
+of priority. No GPU work, new inference or protected-data access was performed.
+Access, versions and BibTeX corrections are recorded in
+[literature.json](paper/literature.json).
+
+### Prior findings and overlap
+
+| Primary source / canonical key | Inspected evidence | Consequence for our claims |
+|---|---|---|
+| [POEM](https://globals.ieice.org/en_transactions/information/10.1587/transinf.2023EDP7165/_f), `KammaWada2025POEM` | Section 4.5: VGG-16 with PRO, REAP goes from 57.19 to 69.09% and NRE from 60.20 to 68.28% before/after fine-tuning. Thus their ordering reverses. Section 4.6 reports a reconstruction-versus-no-reconstruction ablation whose final result favors reconstruction. | A generic ranking reversal is not new. PRO comparisons are not documented here as same-mask controls; they do not establish our particular below-removal result. Output-error reconstruction is also established prior art. |
+| [GRAIL, published PDF](https://raw.githubusercontent.com/mlresearch/v328/main/assets/tang26a/tang26a.pdf), `GRAIL2026` | Page 5 explicitly recomputes Gram matrices using already-pruned prefixes in the transformer/LLM setting. | Sequential compensation is already described in GRAIL. Our non-sequential official vision implementation is one baseline implementation, not a description of every GRAIL setting. |
+| [Cut Less, Fold More](https://proceedings.iclr.cc/paper_files/paper/2026/file/82a227f51354b7ebafea51023d547d29-Paper-Conference.pdf), `Saukh2026CutLessFoldMore` | Published 33-page PDF extracted; relevant passages inspected on pp. 4, 6, 19 and 22. Figure 3 and appendix Figures 10/12 report folding retaining its advantage through 1--5 epochs of fine-tuning. Its projection guarantee concerns parameter approximation, with a rank slack in the theorem. | It already connects immediate preservation and later fine-tuning. Our reversal is a contrasting observation under a different recipe; it does not refute that theorem or show folding generally fails. |
+| [Reconstruction pitfalls](https://aclanthology.org/2024.emnlp-main.68/), `Shin2024ReconstructionPitfalls` | Reconstruction overfitting and generalization pitfalls in LLM pruning. | Do not claim discovery that reducing local reconstruction error can hurt model quality. Their problem is distinct from our fixed-mask, subsequent supervised repair comparison. |
+| [QNN audio compression](https://arxiv.org/html/2510.21388v1), `Singh2026` | Inspected preprint Sections IV-B and IX-B: several norm-based pruning criteria; pruning plus ordinary fine-tuning outperforms pruning plus KD in the reported comparison. | An additional recovery ingredient can already hurt in QNN literature. The inspected study does not supply our direct Hamilton-constrained regression versus same-mask removal-only comparison. Final journal PDF identity remains unverified. |
+| [CORP v3](https://arxiv.org/html/2602.05243v3), `Zhang2026CORP` | November 9 version: affine/logit ridge compensation; separate solves from uncompressed-model calibration, explicitly without sequential recalibration or fine-tuning. | Closed-form compensation and output/logit objectives are established ingredients. This source is not evidence about the outcome of subsequent 30-epoch repair. |
+| [A Free Lunch in LLM Compression v3](https://arxiv.org/html/2510.14444v3), `Wagner2026FreeLunch` | May 20 version compares local reconstruction to full retraining/MaskLoRA and studies granularity, propagation and mask criteria. | Reconstruction versus retraining is an active existing question. This is not the same experiment as applying identical repair to reconstructed and removal-only initializations. Do not cite the anonymous early submission as if it were the latest version. |
+| [Lossless reconstruction](https://www.mdpi.com/1424-8220/23/4/2102), `Lee2023LosslessReconstruction` | Section 4.5.2: accounting for BN affects accuracy when physically reconstructing a fine-tuned, channel-pruned network. | BN interactions are known. Their reconstruction means conversion to the compact network, not our least-squares compensation; it is not evidence for our proposed readout mechanism. |
+
+### What could still earn space in our paper
+
+- **Primary empirical contribution:** same-parent, same-mask, physically compact
+  QNN comparisons showing that the strongest measured zero-epoch compensation
+  can finish below removal-only after the same repair recipe. The matched real
+  control shows that a Hamilton constraint is not necessary for this behavior;
+  it does not establish a shared mechanism or absence of all algebra effects.
+  No inspected source reproduced this exact controlled QNN comparison, but this
+  is not an exhaustive absence or first-in-literature claim.
+- **B1:** a useful matched empirical comparison of fitting within the Hamilton
+  family versus fitting freely and projecting weights afterwards. Constrained
+  least squares already minimizes its calibration objective over the feasible
+  family; weight-Frobenius projection uses a different metric. This is not a new
+  optimization principle and does not guarantee better held-out accuracy. Our
+  negative CIFAR-75% result must remain visible.
+- **A6:** an exploratory ablation about omitting classifier compensation, not a
+  validated new algorithm. Other pruning work also leaves selected layers
+  untouched for different reasons. Its practical recommendation requires the
+  planned replication and H3; the present three-parent means are insufficient.
+
+**Writing consequence:** position the paper as a controlled QNN study of two
+evaluation endpoints, with POEM as explicit prior evidence of ranking reversal.
+Do not present the reversal itself, sequential fitting, ridge regression, or
+the superiority of a constrained training objective as methodological novelty.
+Q-ResNet-20 and the proposed confirmatory study can strengthen robustness and
+scope; they cannot retroactively make an established ingredient novel. The
+manuscript and DRAFT hypotheses were not changed or frozen by this review.
+
 ## Reading map
 
 The [current manuscript](paper/draft.pdf) adds verified official exports
@@ -58,7 +109,7 @@ the scratch baseline are standard; no theorem-priority claim is made.
 - [Structural hypotheses and equations](docs/STRUCTURE_HYPOTHESIS.md), a historical
   mathematical record rather than the active experiment queue.
 
-The active manuscript cites 18 canonical entries; its subset, evidence and PDF
+The active manuscript cites 21 canonical entries; its subset, evidence and PDF
 checks are in [build_report.json](paper/build_report.json) and
 [evidence.json](paper/evidence.json). Superseded paper builds and citation-check
 files were removed from the working tree; their last committed versions are

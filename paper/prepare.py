@@ -108,9 +108,11 @@ def main():
                          ' & '.join(f'{v:.2f}' for v in means) + f' & {delta:+.2f}' + r' \\')
             if f == .5:
                 prefix = 'Cifar' if ds == 'cifar' else 'Euro'
-                for m, tag in [('C_direct', 'Direct'), ('GRAIL+proj', 'Grail')]:
+                for m, tag in [('C_direct', 'Direct'), ('GRAIL+proj', 'Grail'), ('C_none', 'Removal')]:
                     macros[prefix + tag + 'Zero'] = f'{st.mean(zero(ds,f,m)):.2f}'
                     macros[prefix + tag + 'Thirty'] = f'{st.mean(repaired(ds,f,m)):.2f}'
+                for budget, tag in [(0,'Zero'),(30,'Thirty')]:
+                    macros[prefix+'Ablated'+tag]=f'{st.mean(values(a6,dataset=ds,fraction=f,budget=budget,method="direct_sites_0_4_plain_site_5")):.2f}'
                 for m, tag in [('sequential_GRAIL+proj','Seq'), ('output_fit_then_project','OutProj')]:
                     macros[prefix + tag] = f'{st.mean(zero(ds,f,m)):.2f}'
                 macros[prefix + 'Parent'] = f'{st.mean(values(parents,dataset=ds)):.2f}'
@@ -156,7 +158,48 @@ def main():
             if j==0:ax.set_ylabel('Validation accuracy (%)')
             if i==1:ax.set_xlabel('Repair epochs')
             if i==0:ax.legend(fontsize=7,loc='lower right')
-    fig.savefig(HERE/'ranking.pdf',metadata={'Creator':'Audited table postprocessing'});plt.close(fig)
+    fig.savefig(HERE/'ranking.pdf',metadata={'Creator':'Audited table postprocessing','CreationDate':None,'ModDate':None});plt.close(fig)
+
+    # A method is eligible only when BOTH native and repaired records were audited.
+    # B1a has no repaired endpoint; the real control did not include A6.
+    point_records=[]
+    figure_methods=[
+        ('C_none','Removal only','#777777','s'),
+        ('GRAIL+proj','Reconstruction','#2166ac','o'),
+        ('sequential_GRAIL+proj','Sequential reconstruction','#7851a9','^'),
+        ('C_direct','Output fit','#b84032','X'),
+        ('A6','No readout fit (A6)','#19846b','D')]
+    fig,axes=plt.subplots(2,2,figsize=(7.1,3.8),sharex=True,sharey='row',layout='constrained')
+    for i,ds in enumerate(DATASETS):
+        for j,family in enumerate(('QNN','Real CNN')):
+            ax=axes[i,j]
+            for method,label,color,marker in figure_methods:
+                if family=='QNN':
+                    if method=='A6':
+                        pair=[values(a6,dataset=ds,fraction=.5,budget=b,method='direct_sites_0_4_plain_site_5') for b in (0,30)]
+                    elif method=='sequential_GRAIL+proj':
+                        pair=[zero(ds,.5,method),values(b3,dataset=ds,fraction=.5,budget=30,method=method,recipe='normal_BN')]
+                    else:pair=[zero(ds,.5,method),repaired(ds,.5,method)]
+                else:
+                    if method=='A6':continue
+                    name={'C_none':'C_none','GRAIL+proj':'official_GRAIL',
+                        'sequential_GRAIL+proj':'sequential_GRAIL','C_direct':'sequential_dense_direct'}[method]
+                    pair=[values(real,dataset=ds,Q_equivalent_removal=.5,method=name,budget=b,BN_recipe='normal_BN') for b in (0,30)]
+                x,y=map(st.mean,pair);sx,sy=map(st.stdev,pair)
+                ax.errorbar(x,y,xerr=sx,yerr=sy,fmt=marker,color=color,
+                    capsize=3,markersize=5.5,label=label,linewidth=1.1)
+                if method=='C_none':ax.axhline(y,color=color,alpha=.4,linestyle='--',linewidth=.8)
+                point_records.append({'dataset':ds,'family':family,'method':method,
+                    'seeds':list(SEEDS),'accuracy_0_per_seed_pct':pair[0],
+                    'accuracy_30_per_seed_pct':pair[1],'mean_0_pct':x,'mean_30_pct':y,
+                    'sd_0_pp':sx,'sd_30_pp':sy,'actual_real_parameters':19098})
+            ax.set_title(('CIFAR-10' if ds=='cifar' else 'EuroSAT')+' / '+family,fontsize=9)
+            ax.set_xlim(0,100);ax.set_xticks([0,25,50,75,100]);ax.grid(alpha=.18)
+            if j==0:ax.set_ylabel('30-epoch accuracy (%)')
+            if i==1:ax.set_xlabel('0-epoch accuracy (%)')
+    handles,labels=axes[0,0].get_legend_handles_labels()
+    fig.legend(handles,labels,loc='outside lower center',ncols=3,fontsize=7.5)
+    fig.savefig(HERE/'two_endpoints.pdf',metadata={'Creator':'Audited endpoint-table postprocessing','CreationDate':None,'ModDate':None});plt.close(fig)
 
     fig,ax=plt.subplots(figsize=(7.1,1.85));ax.axis('off');ax.set_xlim(0,10);ax.set_ylim(-.6,3)
     def box(x,y,w,text,color):
@@ -170,7 +213,7 @@ def main():
     for x0,y0,x1,y1 in [(1.75,1.46,2.15,2.3),(1.75,1.46,2.15,.51),(4.38,2.3,4.92,2.3),(6.73,2.3,7.44,1.46),(6.73,.51,7.44,1.46)]:
         ax.annotate('',xy=(x1,y1),xytext=(x0,y0),arrowprops={'arrowstyle':'->','color':'#444444','linewidth':1})
     ax.text(5,-.35,'Sequential variants update earlier compressed activations',ha='center',fontsize=7.5)
-    fig.savefig(HERE/'concept.pdf',bbox_inches='tight');plt.close(fig)
+    fig.savefig(HERE/'concept.pdf',bbox_inches='tight',metadata={'CreationDate':None,'ModDate':None});plt.close(fig)
 
     canonical=entries((ROOT/'references.bib').read_text(encoding='utf-8'))
     source=(HERE/'main.tex').read_text(encoding='utf-8')
@@ -181,7 +224,10 @@ def main():
         'new_model_forward_passes':0,'protected_dataset_access':False,'inputs_sha256':INPUTS,
         'citation_keys':sorted(cited),'canonical_bibliography_sha256':sha(ROOT/'references.bib'),
         'macros':macros,'structure_positive_setting_means':wins,
-        'generated_sha256':{name:sha(HERE/name) for name in ['results.tex','numbers.tex','concept.pdf','ranking.pdf','references.bib']},
+        'two_endpoint_points':point_records,
+        'two_endpoint_scope':{'QNN_methods':5,'real_methods':4,'real_A6_available':False,
+            'B1a_repaired_available':False,'error_bars':'sample SD across three paired parent seeds, not confidence intervals'},
+        'generated_sha256':{name:sha(HERE/name) for name in ['results.tex','numbers.tex','concept.pdf','ranking.pdf','two_endpoints.pdf','references.bib']},
         'source_sha256':sha(Path(__file__)),'literature_sha256':sha(HERE/'literature.json')}
     (HERE/'evidence.json').write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8')
     print('Verified audited inputs; generated native table, paired endpoint figure and canonical citations. No inference.')

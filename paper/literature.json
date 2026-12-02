@@ -50,6 +50,48 @@
       "normalization": "canonical key, HTML br tags/entities and line endings; BMVC page separator normalized; editor names separated with and to correct a BibTeX name-parsing error in the official export",
       "checked": "ordered authors, title, venue and year against primary publication page/PDF; content scope recorded in changelog",
       "scope": "primary abstract/method summary; no systematic priority claim"
+    },
+    {
+      "key": "KammaWada2025POEM",
+      "official_export_url": "https://globals.ieice.org/en_transactions/information/10.1587/transinf.2023EDP7165/_f",
+      "retrieved_date": "2026-12-02",
+      "receipt_method": "web reader, publisher inline BibTeX and RIS; local HTTP download returned 405",
+      "official_bibtex_metadata_excerpt": "@ARTICLE{e108-d_7_734,\nauthor={Koji KAMMA, Toshikazu WADA, },\njournal={IEICE TRANSACTIONS on Information},\ntitle={POEM: Pruning with Output Error Minimization for Compressing Deep Neural Networks},\nyear={2025},\nvolume={E108-D},\nnumber={7},\npages={734-743},\ndoi={10.1587/transinf.2023EDP7165},\nISSN={1745-1361},\nmonth={July},}",
+      "omitted_export_fields": [
+        "abstract",
+        "keywords"
+      ],
+      "normalization": "canonical key; malformed author field repaired using separate RIS authors, comma separator changed to and; author casing normalized; journal expanded to Information and Systems; page separator and month normalized; DOI checked",
+      "checked": "ordered authors, title, year, journal, volume, issue, pages, DOI, ISSN against primary publisher HTML/RIS",
+      "scope": "full primary HTML including Sections 4.5 and 4.6; generic reversal exists; same-mask QNN experiment not established"
+    },
+    {
+      "key": "Wagner2026FreeLunch",
+      "official_export_url": "https://arxiv.org/bibtex/2510.14444",
+      "retrieved_date": "2026-12-02",
+      "receipt_method": "web reader; local HTTP client failed certificate verification; TLS verification was not disabled",
+      "official_bibtex": "@misc{wagner2026freelunchllmcompression,\n      title={A Free Lunch in LLM Compression: Revisiting Retraining after Pruning},\n      author={Moritz Wagner and Christophe Roux and Max Zimmer and Sebastian Pokutta},\n      year={2026},\n      eprint={2510.14444},\n      archivePrefix={arXiv},\n      primaryClass={cs.LG},\n      url={https://arxiv.org/abs/2510.14444},\n}",
+      "normalization": "canonical key; LLM capitalization protected; URL pinned to v3; year 2026 follows current official export, first submission 2025",
+      "checked": "ordered authors, title, year, identifier and v3 revision date against primary arXiv abstract and HTML",
+      "scope": "May 20 2026 v3 abstract, Sections 2-3, conclusion, limitations and propagation appendix; no venue acceptance inferred"
+    },
+    {
+      "key": "Zhang2026CORP",
+      "official_export_url": "https://arxiv.org/bibtex/2602.05243",
+      "retrieved_date": "2026-12-02",
+      "export_status": "endpoint inaccessible through web reader",
+      "receipt_method": "manual curation from primary arXiv metadata, not a downloaded BibTeX export",
+      "checked": "ordered authors, current title, identifier and Nov 9 2026 v3 date against primary abstract and HTML; v1 title differs",
+      "scope": "v3 method, positioning table and limitations; no sequential recalibration or subsequent repair; author-reported acceptance not independently established"
+    },
+    {
+      "key": "Lee2023LosslessReconstruction",
+      "official_export_url": null,
+      "retrieved_date": "2026-12-02",
+      "export_status": "official export not obtained; Crossref transform access failed",
+      "receipt_method": "manual curation from downloaded publisher citation meta tags and primary HTML",
+      "checked": "ordered authors, title, journal, volume 23, issue 4, article 2102, DOI, February 13 2023 publication date",
+      "scope": "Section 4.5.2 means physical compact reconstruction after fine-tuning, not our compensation fit"
     }
   ],
   "author_instructions": "https://ijcnn.org/2027/authors/initial-author-instructions",
@@ -57,5 +99,80 @@
   "protected_dataset_access": false,
   "existing_entry_normalization": {
     "Recht2018CIFAR101": "arXiv item represented as misc instead of article without journal; verified primary metadata unchanged."
+  },
+  "novelty_review_20261202": {
+    "status": "bounded primary-source assessment; no priority or new-method claim",
+    "queries": [
+      "quaternion neural network pruning reconstruction compensation least squares",
+      "Hamilton pruning regression neural",
+      "quaternion compression least-squares neural network",
+      "pruning reconstruction fine-tuning ranking",
+      "pruning reconstruction readout fine-tuning",
+      "exact propagation-strategies heading to identify the anonymous LLM submission"
+    ],
+    "search_limits": "web search and backward links from nearest sources, not a systematic or exhaustive review; excluded quaternion rotations in Gaussian splatting as unrelated",
+    "full_text_downloads": [
+      {
+        "file": "poem.html",
+        "url": "https://globals.ieice.org/en_transactions/information/10.1587/transinf.2023EDP7165/_f",
+        "error": "HTTP Error 405: Not Allowed"
+      },
+      {
+        "file": "free_lunch.bib",
+        "url": "https://arxiv.org/bibtex/2510.14444",
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1007)>"
+      },
+      {
+        "file": "grail.pdf",
+        "url": "https://raw.githubusercontent.com/mlresearch/v328/main/assets/tang26a/tang26a.pdf",
+        "resolved_url": "https://raw.githubusercontent.com/mlresearch/v328/main/assets/tang26a/tang26a.pdf",
+        "status": 200,
+        "bytes": 4437244,
+        "sha256": "321709f01d8e14792cf865ddc062e64c399d9c5f6b4e474ba13add11e4fe5267",
+        "pdf_magic": true
+      },
+      {
+        "file": "folding.pdf",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/82a227f51354b7ebafea51023d547d29-Paper-Conference.pdf",
+        "resolved_url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/82a227f51354b7ebafea51023d547d29-Paper-Conference.pdf",
+        "status": 200,
+        "bytes": 11716282,
+        "sha256": "59207d9e9a6c12d06edd24627fd37279b48992503be98c1b75953439cdc390bd",
+        "pdf_magic": true
+      },
+      {
+        "file": "grail.html",
+        "url": "https://proceedings.mlr.press/v328/tang26a.html",
+        "resolved_url": "https://proceedings.mlr.press/v328/tang26a.html",
+        "status": 200,
+        "bytes": 16237,
+        "sha256": "596c51804bb19df301589e7cad0d770f4ad4bc2189af3da46d44c53c396c40a6"
+      },
+      {
+        "file": "free_lunch.html",
+        "url": "https://arxiv.org/html/2510.14444v3",
+        "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1007)>"
+      },
+      {
+        "file": "lossless.html",
+        "url": "https://www.mdpi.com/1424-8220/23/4/2102",
+        "resolved_url": "https://www.mdpi.com/1424-8220/23/4/2102",
+        "status": 200,
+        "bytes": 588583,
+        "sha256": "4d625b5ea28444f03cc4ab126e0a44b1f95593a7c63529e2413e1c2c0598376d"
+      }
+    ],
+    "additional_inspection": {
+      "Singh2026": "arXiv:2510.21388v1 Sections IV-B and IX-B; final journal PDF not obtained",
+      "GRAIL2026": "published PMLR PDF page 5 sequential transformer/LLM compensation; not merely arXiv evidence",
+      "Saukh2026CutLessFoldMore": "published ICLR PDF, main Figure 3 and appendix Figures 10 and 12; 1-5 epoch fine-tuning preserves folding advantage in displayed comparisons",
+      "Shin2024ReconstructionPitfalls": "existing official export retained; reconstruction/generalization is distinct from downstream repair"
+    },
+    "conclusion": "generic ranking reversal is already in POEM; sequential compensation and regression are established; candidate incremental contribution is controlled same-mask QNN comparison including below-removal repaired outcomes and matched B1; A6 remains exploratory",
+    "experiments_started": false,
+    "model_forward_passes": 0,
+    "protected_dataset_access": false,
+    "gpu_pause_preserved": true,
+    "draft_or_protocol_changed": false
   }
 }

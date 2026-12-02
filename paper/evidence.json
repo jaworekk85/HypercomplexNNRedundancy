@@ -23,6 +23,7 @@
     "He2017ChannelPruning",
     "Helber2019EuroSAT",
     "Jordan2023REPAIR",
+    "KammaWada2025POEM",
     "Kim2020",
     "Krizhevsky2009",
     "Li2020FSKD",
@@ -35,14 +36,20 @@
     "Shin2024ReconstructionPitfalls",
     "Singh2026",
     "SrinivasBabu2015DataFree",
-    "Vecchi2020"
+    "Vecchi2020",
+    "Wagner2026FreeLunch",
+    "Zhang2026CORP"
   ],
-  "canonical_bibliography_sha256": "b380e6479fa9a7cd0abdc73bdf888560b6e378de991dce87d9e730029e6f3364",
+  "canonical_bibliography_sha256": "b15f02fb39f065297977e348dab19301d85deab3b35e5d013bf33980409e2797",
   "macros": {
     "CifarDirectZero": "50.90",
     "CifarDirectThirty": "55.80",
     "CifarGrailZero": "13.23",
     "CifarGrailThirty": "61.43",
+    "CifarRemovalZero": "11.17",
+    "CifarRemovalThirty": "61.17",
+    "CifarAblatedZero": "45.63",
+    "CifarAblatedThirty": "60.50",
     "CifarSeq": "39.60",
     "CifarOutProj": "41.37",
     "CifarParent": "77.93",
@@ -52,6 +59,10 @@
     "EuroDirectThirty": "85.50",
     "EuroGrailZero": "18.77",
     "EuroGrailThirty": "90.27",
+    "EuroRemovalZero": "12.20",
+    "EuroRemovalThirty": "89.13",
+    "EuroAblatedZero": "81.20",
+    "EuroAblatedThirty": "89.90",
     "EuroSeq": "78.90",
     "EuroOutProj": "83.03",
     "EuroParent": "96.67",
@@ -72,13 +83,473 @@
     "RealEuroGrailThirty": "87.80"
   },
   "structure_positive_setting_means": 5,
+  "two_endpoint_points": [
+    {
+      "dataset": "cifar",
+      "family": "QNN",
+      "method": "C_none",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        13.100000000000001,
+        10.4,
+        10.0
+      ],
+      "accuracy_30_per_seed_pct": [
+        60.9,
+        61.0,
+        61.6
+      ],
+      "mean_0_pct": 11.166666666666668,
+      "mean_30_pct": 61.166666666666664,
+      "sd_0_pp": 1.686218649325566,
+      "sd_30_pp": 0.37859388972001956,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "cifar",
+      "family": "QNN",
+      "method": "GRAIL+proj",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        15.4,
+        13.900000000000002,
+        10.4
+      ],
+      "accuracy_30_per_seed_pct": [
+        61.3,
+        61.1,
+        61.9
+      ],
+      "mean_0_pct": 13.233333333333334,
+      "mean_30_pct": 61.43333333333333,
+      "sd_0_pp": 2.5658007197234425,
+      "sd_30_pp": 0.41633319989322565,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "cifar",
+      "family": "QNN",
+      "method": "sequential_GRAIL+proj",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        38.1,
+        40.300000000000004,
+        40.400000000000006
+      ],
+      "accuracy_30_per_seed_pct": [
+        43.0,
+        40.8,
+        47.8
+      ],
+      "mean_0_pct": 39.6,
+      "mean_30_pct": 43.86666666666667,
+      "sd_0_pp": 1.300000000000002,
+      "sd_30_pp": 3.5795716689756794,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "cifar",
+      "family": "QNN",
+      "method": "C_direct",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        53.300000000000004,
+        49.4,
+        50.0
+      ],
+      "accuracy_30_per_seed_pct": [
+        55.1,
+        56.3,
+        56.00000000000001
+      ],
+      "mean_0_pct": 50.9,
+      "mean_30_pct": 55.800000000000004,
+      "sd_0_pp": 2.100000000000003,
+      "sd_30_pp": 0.624499799839839,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "cifar",
+      "family": "QNN",
+      "method": "A6",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        49.8,
+        42.6,
+        44.5
+      ],
+      "accuracy_30_per_seed_pct": [
+        60.099999999999994,
+        61.3,
+        60.099999999999994
+      ],
+      "mean_0_pct": 45.63333333333333,
+      "mean_30_pct": 60.49999999999999,
+      "sd_0_pp": 3.7313983080519986,
+      "sd_30_pp": 0.6928203230275526,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "cifar",
+      "family": "Real CNN",
+      "method": "C_none",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        12.2,
+        11.5,
+        10.100000000000001
+      ],
+      "accuracy_30_per_seed_pct": [
+        60.4,
+        59.099999999999994,
+        62.2
+      ],
+      "mean_0_pct": 11.266666666666667,
+      "mean_30_pct": 60.56666666666666,
+      "sd_0_pp": 1.0692676621563617,
+      "sd_30_pp": 1.5567059238447531,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "cifar",
+      "family": "Real CNN",
+      "method": "GRAIL+proj",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        32.1,
+        26.400000000000002,
+        27.6
+      ],
+      "accuracy_30_per_seed_pct": [
+        61.8,
+        60.099999999999994,
+        64.0
+      ],
+      "mean_0_pct": 28.700000000000003,
+      "mean_30_pct": 61.96666666666666,
+      "sd_0_pp": 3.0049958402633434,
+      "sd_30_pp": 1.955334583474998,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "cifar",
+      "family": "Real CNN",
+      "method": "sequential_GRAIL+proj",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        47.0,
+        44.3,
+        45.9
+      ],
+      "accuracy_30_per_seed_pct": [
+        49.9,
+        51.9,
+        52.2
+      ],
+      "mean_0_pct": 45.733333333333334,
+      "mean_30_pct": 51.333333333333336,
+      "sd_0_pp": 1.3576941236277549,
+      "sd_30_pp": 1.2503332889007384,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "cifar",
+      "family": "Real CNN",
+      "method": "C_direct",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        55.7,
+        50.3,
+        54.400000000000006
+      ],
+      "accuracy_30_per_seed_pct": [
+        58.699999999999996,
+        56.2,
+        57.4
+      ],
+      "mean_0_pct": 53.46666666666667,
+      "mean_30_pct": 57.43333333333333,
+      "sd_0_pp": 2.818391976523733,
+      "sd_30_pp": 1.2503332889007333,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "eurosat",
+      "family": "QNN",
+      "method": "C_none",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        12.5,
+        12.3,
+        11.799999999999999
+      ],
+      "accuracy_30_per_seed_pct": [
+        88.6,
+        89.4,
+        89.4
+      ],
+      "mean_0_pct": 12.2,
+      "mean_30_pct": 89.13333333333334,
+      "sd_0_pp": 0.3605551275463996,
+      "sd_30_pp": 0.4618802153517072,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "eurosat",
+      "family": "QNN",
+      "method": "GRAIL+proj",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        24.5,
+        12.2,
+        19.6
+      ],
+      "accuracy_30_per_seed_pct": [
+        91.10000000000001,
+        89.1,
+        90.60000000000001
+      ],
+      "mean_0_pct": 18.766666666666666,
+      "mean_30_pct": 90.26666666666667,
+      "sd_0_pp": 6.192199393861065,
+      "sd_30_pp": 1.0408329997330743,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "eurosat",
+      "family": "QNN",
+      "method": "sequential_GRAIL+proj",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        77.7,
+        81.39999999999999,
+        77.60000000000001
+      ],
+      "accuracy_30_per_seed_pct": [
+        73.8,
+        77.4,
+        73.2
+      ],
+      "mean_0_pct": 78.9,
+      "mean_30_pct": 74.8,
+      "sd_0_pp": 2.165640782770763,
+      "sd_30_pp": 2.2715633383201124,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "eurosat",
+      "family": "QNN",
+      "method": "C_direct",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        87.1,
+        90.3,
+        86.4
+      ],
+      "accuracy_30_per_seed_pct": [
+        86.2,
+        85.5,
+        84.8
+      ],
+      "mean_0_pct": 87.93333333333334,
+      "mean_30_pct": 85.5,
+      "sd_0_pp": 2.079262689833423,
+      "sd_30_pp": 0.7000000000000028,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "eurosat",
+      "family": "QNN",
+      "method": "A6",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        79.80000000000001,
+        82.8,
+        81.0
+      ],
+      "accuracy_30_per_seed_pct": [
+        90.5,
+        89.8,
+        89.4
+      ],
+      "mean_0_pct": 81.2,
+      "mean_30_pct": 89.9,
+      "sd_0_pp": 1.5099668870541432,
+      "sd_30_pp": 0.5567764362829999,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "eurosat",
+      "family": "Real CNN",
+      "method": "C_none",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        20.9,
+        11.1,
+        11.1
+      ],
+      "accuracy_30_per_seed_pct": [
+        87.5,
+        88.6,
+        88.1
+      ],
+      "mean_0_pct": 14.366666666666665,
+      "mean_30_pct": 88.06666666666666,
+      "sd_0_pp": 5.658032638058332,
+      "sd_30_pp": 0.5507570547286073,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "eurosat",
+      "family": "Real CNN",
+      "method": "GRAIL+proj",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        29.7,
+        46.5,
+        51.0
+      ],
+      "accuracy_30_per_seed_pct": [
+        86.5,
+        89.2,
+        87.7
+      ],
+      "mean_0_pct": 42.4,
+      "mean_30_pct": 87.8,
+      "sd_0_pp": 11.226308386998818,
+      "sd_30_pp": 1.3527749258468695,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "eurosat",
+      "family": "Real CNN",
+      "method": "sequential_GRAIL+proj",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        84.1,
+        83.6,
+        83.3
+      ],
+      "accuracy_30_per_seed_pct": [
+        81.10000000000001,
+        83.7,
+        83.8
+      ],
+      "mean_0_pct": 83.66666666666666,
+      "mean_30_pct": 82.86666666666667,
+      "sd_0_pp": 0.4041451884327368,
+      "sd_30_pp": 1.530795000427333,
+      "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "eurosat",
+      "family": "Real CNN",
+      "method": "C_direct",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        86.5,
+        87.8,
+        86.5
+      ],
+      "accuracy_30_per_seed_pct": [
+        79.9,
+        88.4,
+        85.6
+      ],
+      "mean_0_pct": 86.93333333333334,
+      "mean_30_pct": 84.63333333333334,
+      "sd_0_pp": 0.7505553499465119,
+      "sd_30_pp": 4.331666346030511,
+      "actual_real_parameters": 19098
+    }
+  ],
+  "two_endpoint_scope": {
+    "QNN_methods": 5,
+    "real_methods": 4,
+    "real_A6_available": false,
+    "B1a_repaired_available": false,
+    "error_bars": "sample SD across three paired parent seeds, not confidence intervals"
+  },
   "generated_sha256": {
     "results.tex": "35bf0057d991d0995609e3a285a7d31828dd369780875a7dd52ed64873c2fc44",
-    "numbers.tex": "d56102a953e9f8aa0709d8c730a2f4515ac968fb9910a784c66a51ea9b409c83",
-    "concept.pdf": "6113eda0cb5293d63553471f1a4e0e7f4ba367815bf093efaf58217e670184b0",
-    "ranking.pdf": "af1bcac93b17f6cba8f09da037f990a446c11078e3ea85ff2e06f98efe01bfdb",
-    "references.bib": "6e4172e76e286ff90a0353e71cde7ef68a8d8f21dd1fdb4c371131a9a14b3a1f"
+    "numbers.tex": "6c1b314d8028f28086ad348fd95aacc651f4019a3b563316724f60e3d30e71f7",
+    "concept.pdf": "0564c53d4e527c570509c42dfa98992ca1c86f8a52f73f6200650a92c9b679b7",
+    "ranking.pdf": "d1094cb50cf77fe6be88127cdd4d76dcfbc8aaf483e8dc52e5a4fd9c60181c80",
+    "two_endpoints.pdf": "86150145158302cbe3407ba7af875f905ac1bd4bdf5ec1374cbd5835a18ba9da",
+    "references.bib": "81cd6af3eb574bdf6bb306e388b60a27e7ed0cb0585bc1d37db7c06d62ffc7bb"
   },
-  "source_sha256": "b31cdf6d2d49bb8c06d34da5b66a7e4bed9fdf7f5f2919073d5a09bc8d8e7870",
-  "literature_sha256": "46ced51958759382976fc3412cd0f235203e1c24aae81d11358f605b783e9b2e"
+  "source_sha256": "9acc6b840e5bc73df7f6a77e7b38cb48a5fe0fd642021fdc396ffe8fc9b5655c",
+  "literature_sha256": "212ee998111231b2bdcd7551dfc10d80ed0d1b20520f0bbe2c902bba871739cd"
 }

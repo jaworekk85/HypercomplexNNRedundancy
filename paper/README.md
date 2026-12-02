@@ -1,10 +1,15 @@
 # Current IJCNN manuscript
 
 **[Function Recovery and Fine-Tuning in Compressed Quaternion CNNs](draft.pdf)**
-([LaTeX](main.tex)): 5 Letter pages including references, 18 canonical citations,
-two figures and two tables. Anonymous IEEE conference format, with AI-use
+([LaTeX](main.tex)): 5 Letter pages including references, 21 canonical citations,
+three figures and two tables. Anonymous IEEE conference format, with AI-use
 acknowledgment and citations in assisted sections. All current measurements
 are completed audited exploratory validation results. Section VI is marked TBD.
+
+The literature revision credits POEM's existing ranking reversal and GRAIL's
+sequential transformer fitting, adds CORP and the latest LLM recovery study,
+and narrows our contribution to the controlled QNN evidence. The registered
+Q-ResNet/real-A6 extension is pending and contributes no numbers to this PDF.
 
 ## Files
 
@@ -18,9 +23,10 @@ are completed audited exploratory validation results. Section VI is marked TBD.
 | Verified official BibTeX exports | literature.json |
 | Unmodified IEEE class/style and license | vendor/ |
 
-`numbers.tex`, `results.tex`, `references.bib`, `concept.pdf` and `ranking.pdf` are generated
+`numbers.tex`, `results.tex`, `references.bib`, `concept.pdf`, `ranking.pdf` and `two_endpoints.pdf` are generated
 from audited tables and the root canonical `references.bib`. Do not edit numerical
 cells or the citation subset manually. Build intermediates stay in ignored `build/`.
+The endpoint scatter includes A6 for QNNs; the real control has no A6 results.
 The folder contains one active manuscript; old drafts/builders are removed.
 Their last committed files are available in Git at `dc96482`.
 
@@ -42,7 +48,7 @@ remain; overflow and unresolved citations fail verification. This is not PDF
 eXpress validation or independent scientific review.
 
 For Overleaf use `main.tex`, `changelog.tex`, generated tables/macros/bibliography,
-the two figure PDFs and `vendor/`. Keep the same relative paths. Canonical
+the three figure PDFs and `vendor/`. Keep the same relative paths. Canonical
 bibliography: [root references.bib](../references.bib).
 
 [Confirmatory protocol](../docs/CONFIRMATORY_PROTOCOL_PROPOSAL.md):**DRAFT**.
