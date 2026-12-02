@@ -1,14 +1,30 @@
 # Experiment report index
 
-Updated: 2026-11-29. Use [CURRENT.md](CURRENT.md) for current state and
-[PLAN_IJCNN2027.md](PLAN_IJCNN2027.md) for next decisions. This index replaces
-duplicate manuscript evidence/review checklists; detailed reports stay beside results.
+Updated 2026-12-02. [Current state](CURRENT.md) and [plan](PLAN_IJCNN2027.md)
+are the authority for ongoing work. Earlier next-step suggestions below and in
+closed reports are historical; they do not authorize another run.
 
-The [contribution matrix](PAPER_CONTRIBUTION_2026-11-28.md) records manuscript
-claims. The later [critical review](PAPER_CRITICAL_REVIEW_2026-11-28.md) recommends
-continued research before final test. A completed checklist is not a strong
-scientific contribution by itself. Historical report claims retain their own
-scope, seeds, data access, failed checks and limitations.
+## Current analysis-paper evidence
+
+| Study | Question / finding | Read |
+|---|---|---|
+| E0-E3: compensation pilot | Stronger zero-shot direct fit loses its advantage after repair; selection and LR controls did not restore it. | [Report](../results/go_no_go/REPORT_go_no_go.md) |
+| D1-D4: compensation diagnostics | Projection, conditioning, stability and ridge trade-offs; no lambda selected. | [Report](../results/compensation_diagnostics/REPORT.md) |
+| A1-A6: attribution | Objective, structure and sequential fitting; readout ablation helps repair while lowering native accuracy. | [Report](../results/attribution_ablation/REPORT.md) |
+| B1-B3: structure and repair | Matched structure comparisons and frozen BN; no universal recipe wins. | [Inline tables](../results/structure_repair_diagnostics/REPORT.md) |
+| Real-valued control | Exact compact-parameter matching; 0/30-epoch ranking reversals, normal/frozen BN. Running; final only after both audits pass. | [Live report](../results/real_valued_control/REPORT.md) |
+
+Protocols, tables, failed checks and completion audits stay with each study.
+For completed studies, use INTERPRETATION when listed, then REPORT/CSV for detail.
+Raw run trees are for targeted reproduction, not the normal reading path.
+
+## Historical grouping manuscript
+
+The [contribution matrix](PAPER_CONTRIBUTION_2026-11-28.md) and
+[critical review](PAPER_CRITICAL_REVIEW_2026-11-28.md) concern the older grouping
+checkpoint. They retain the rationale for changing direction; they do not assess
+the later analysis-paper evidence. Historical reports preserve their original
+seeds, split access and limitations.
 
 ## Cross-line portfolio review: 2026-11-29
 
@@ -166,7 +182,7 @@ validation. Their acceptance percentages were subjective and are not adopted.
 | Study | Documents |
 |---|---|
 | eurosat_grouping_fp32_replication (completed; corrected precision) | [Interpretation](../results/eurosat_grouping_fp32_replication/INTERPRETATION.md), [REPORT](../results/eurosat_grouping_fp32_replication/REPORT.md), [cross-dataset results](../results/eurosat_grouping_fp32_replication/CROSS_DATASET.md), [audit](../results/eurosat_grouping_fp32_replication/completion_audit.json) |
-| eurosat_grouping_replication (failed before repair; precision mismatch) | [Failure/development](../results/eurosat_grouping_replication/DEVELOPMENT.md), [protocol](../results/eurosat_grouping_replication/protocol.json), [diagnostic](../results/eurosat_grouping_replication/precision_diagnostic.json) |
+| eurosat_grouping_replication (failed before repair; precision mismatch) | [Failed report](../results/eurosat_grouping_replication/REPORT.md), [protocol](../results/eurosat_grouping_replication/protocol.json), [diagnostic](../results/eurosat_grouping_replication/precision_diagnostic.json) |
 | grouping_exchange_pilot (completed; practical screen failed) | [Interpretation](../results/grouping_exchange_pilot/INTERPRETATION.md), [REPORT](../results/grouping_exchange_pilot/REPORT.md), [protocol](../results/grouping_exchange_pilot/protocol.json), [audit](../results/grouping_exchange_pilot/completion_audit.json) |
 | grouping_bn_accuracy_control (completed) | [Interpretation](../results/grouping_bn_accuracy_control/INTERPRETATION.md), [REPORT](../results/grouping_bn_accuracy_control/REPORT.md), [protocol](../results/grouping_bn_accuracy_control/protocol.json), [audit](../results/grouping_bn_accuracy_control/completion_audit.json) |
 | grouping_statistics_control (completed) | [Interpretation](../results/grouping_statistics_control/INTERPRETATION.md), [REPORT](../results/grouping_statistics_control/REPORT.md), [protocol](../results/grouping_statistics_control/protocol.json), [audit](../results/grouping_statistics_control/descriptive_summary.json) |
@@ -238,3 +254,12 @@ validation. Their acceptance percentages were subjective and are not adopted.
 The frozen historical summarizer can regenerate an older narrative at this
 path; it is not a live-state monitor. Previous narrative versions are in Git
 history. Do not use their old queue/launcher descriptions as current instructions.
+
+## Documentation cleanup
+
+Nine completed-study DEVELOPMENT.md notes were removed on December 2 after
+retaining essential failures/provenance in the study reports. Machine-readable
+checks, readiness, protocols, numerical sources and results are unchanged.
+The dated portfolio inventory above describes its original snapshot, including
+those prose files. Their exact original bytes are available in Git at commit
+`8b8541b`; historical inventory hashes can be reproduced from that revision.

@@ -1,5 +1,12 @@
 # Q ResNet component-reassembly pilot
 
+Pre-registration provenance: the first CPU run had two failures because a
+replacement BatchNorm remained in training mode inside an evaluated block.
+Calling eval after replacement fixed both before scientific fitting; the next
+preparation passed all 16 tests. The discarded CUDA preflight retained one AMP
+overflow skip (two successful updates out of three). Records:
+[development checks](development_checks.json), [readiness](readiness.json).
+
 Status: completed.
 
 ## Hypothesis

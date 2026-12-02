@@ -87,12 +87,9 @@ historical point. Compare1/3/10/30within this new trajectory for budget dynamics
 keep old results separately labelled. No test-set inference or new compression
 gain, learned-semantics or method-novelty claim follows from this study.
 
-## Next required question
+## Follow-up
 
-The user's required next study remains component-level selection plus regrouping
-versus whole-unit pruning, at matched actual compact architecture/real parameter
-budget and matched repair, across at least three independent source parents,
-with the old selector's candidate/completion bias removed and intact answers
-allowed. This completed fixed-retained-set study does not answer that practical
-selection question. See[the research plan](../../docs/PLAN_IJCNN2027.md#required-next-component-selection-versus-whole-unit-pruning).
-The manuscript has not yet been rewritten to include these30epoch results.
+The requested changing-set component-selection comparison is now
+[complete](../component_selection_study/INTERPRETATION.md). Keep it distinct from
+this fixed-retained-set study. Current decisions are in the
+[research plan](../../docs/PLAN_IJCNN2027.md).

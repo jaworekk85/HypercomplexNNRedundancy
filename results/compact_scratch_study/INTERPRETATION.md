@@ -98,12 +98,14 @@ which competing explanation our controls distinguish beyond prior literature.
 All outcomes are from previously explored validation/CHECK; no significance,
 equivalence, universal algebraic advantage or publication probability is claimed.
 
-## Next action
+## Technical provenance
 
-Steps1,2,3of the user's request are complete. Integrate mathematics, full repair
-curves, changing-set selection and scratch results into the conference evidence
-map and draft. Decide the narrow explanatory claims and any specifically needed
-robustness extension before freezing final evaluation/reporting and auditing
-prior split access for test. No further training or test evaluation is queued
-automatically. Preserve the current six-page PDF until deliberately rebuilding
-the updated manuscript; it does not yet contain these new results.
+Pre-registration checks had no failures; exact architecture/logit replay and
+discarded-copy gradient/update checks are retained in [readiness](readiness.json)
+and [supplementary replays](supplementary_replays.json). This is source-recipe
+anchoring rather than exact trainer replay: the old EuroSAT trainer audited its
+first batch in FP32, whereas scratch training used AMP throughout after auditing
+a discarded copy.
+
+This study is complete. Current manuscript and evaluation decisions are in the
+[research plan](../../docs/PLAN_IJCNN2027.md); no rerun is authorized here.

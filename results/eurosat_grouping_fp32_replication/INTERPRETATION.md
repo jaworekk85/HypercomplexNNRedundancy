@@ -70,8 +70,9 @@ diagnostic reproduced that batch only with cuDNN TF32 enabled; baseline/repair
 disable TF32. No tolerance or frozen source changed. This separate version
 regenerated all FIT/CHECK native features/targets, common ridge scales and18
 exact-feature fits in deterministic FP32, with assignments unchanged. Old TF32
-errors were not used as new references. See DEVELOPMENT.md and the preserved
-../eurosat_grouping_replication failure.
+errors were not used as new references. See the preserved
+[precision diagnostic](../eurosat_grouping_replication/precision_diagnostic.json)
+and [development checks](development_checks.json).
 
 Eight CPU tests, synthetic six-pair/three-model full repair/replay/resume, and
 discarded compact CUDA tracking/four-component gradient/update checks passed

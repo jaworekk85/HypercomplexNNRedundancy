@@ -2,6 +2,16 @@
 
 Status: failed
 
+The frozen scientific run stopped after three early-site fits and before repair:
+late archived activations failed bitwise replay. The
+[precision diagnostic](precision_diagnostic.json) identified cuDNN TF32 on the
+tested batch. No tolerance or frozen source was changed; the separately
+registered [FP32 replication](../eurosat_grouping_fp32_replication/INTERPRETATION.md)
+recomputed the references. Before registration, preparation also failed on a
+missing `checkpoint_sha256` metrics field; validation was corrected to use the
+already registered parent checksum. That failure remains in
+[development_checks.json](development_checks.json).
+
 ## Hypothesis
 
 Original quaternion grouping may retain better whole-network quality than predetermined role-preserving/free fully mixed assignments after matched physical compression and three-epoch repair on EuroSAT CNN6.

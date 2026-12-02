@@ -58,10 +58,13 @@ proposals; this is not exhaustive optimization. Validation was already explored,
 three source parents are limited, and no significance/novelty claim follows.
 Do not pool these changing-set results with fixed-set repair as one intervention.
 
-## Next action
+## Technical provenance
 
-Integrate both completed studies into the manuscript and settle the empirical
-claims. Check any mathematical statements, freeze final methods/reporting and
-audit prior split access before a final test evaluation. No additional training,
-new algebra, seed/compression grid or test-driven tuning is authorized by this
-interpretation. Human scientific review remains necessary before submission.
+Pre-registration provenance: the first manual smoke test failed because the new
+wrapper nested an existing checksum dictionary under another `sha256` key.
+The wrapper was corrected before registration or scientific selection; the next
+six-test run passed. Formal checks remain in
+[development_checks.json](development_checks.json) and [readiness](readiness.json).
+
+This study is complete. Current manuscript and evaluation decisions are in the
+[research plan](../../docs/PLAN_IJCNN2027.md); no rerun is authorized here.

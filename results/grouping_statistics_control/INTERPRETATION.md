@@ -86,7 +86,7 @@ Completion audit passed. Postprocessing verified all 676 registered source/input
 hashes, 72 coefficient-bank hashes, and 12 recalibrated-model hashes. Trainable
 parameters, including BN affine parameters, remained bitwise unchanged in every
 BN audit. Pre-registration development checks and the corrected smoke-resume
-failure are preserved in DEVELOPMENT.md/development_checks.json.
+failure are preserved in [development_checks.json](development_checks.json).
 
 The descriptive figure shows three source seeds separately and reports no
 confidence intervals or significance. Reproduce it with

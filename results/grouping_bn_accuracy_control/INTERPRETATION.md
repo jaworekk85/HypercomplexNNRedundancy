@@ -81,8 +81,8 @@ All 72 saved artifact hashes and 565 registered source/input hashes passed the
 completion audit. Calibrated checkpoint/logit replay and native predecessor
 replay passed for every compact model. The pre-registration incorrect-helper
 signature failure, corrected ten-test run, synthetic two-model run/resume and
-discarded-copy compact GPU gradient/update audit are retained in DEVELOPMENT.md
-and development_checks.json.
+discarded-copy compact GPU gradient/update audit are retained in
+[development_checks.json](development_checks.json).
 
 This bounded control is complete and no further computation is queued. The
 BN-only recovery explanation has failed under the registered recipe. Any later
