@@ -22,8 +22,9 @@ in 2/3 parents (one +0.30pp exception) and below GRAIL in all three. Compact
 all-convolution topology. Real CNN6 A6 ends -0.73pp relative to removal on CIFAR
 and +0.30pp on EuroSAT; improves over full direct but is not uniformly superior.
 All results remain exploratory validation from three parents per setting.
-Propose a Q-ResNet confirmatory arm for user review; exact recipe, H2 coverage
-and conjunction scope must be decided before adding/freezing it. DRAFT unchanged.
+December 3 feedback limits any ResNet confirmatory extension to H3 ONLY, never
+H1 or H2. DRAFT v4 proposes ten new CIFAR ResNet parents and two additional
+CIFAR-10.1 H3 bounds, pending approval. No new experiments or data access.
 
 CPU-only literature review on December 2 found prior before/after fine-tuning
 ranking reversal in POEM and sequential compensation in published GRAIL. The
@@ -53,14 +54,19 @@ source widths/training differ. Zero-epoch BN aliases are not new replications.
 The [confirmatory protocol](CONFIRMATORY_PROTOCOL_PROPOSAL.md) is **DRAFT**:
 no freeze/run or CIFAR-10.1/SVHN download/loading before approval of a frozen
 version after the10January2027idea cutoff. H1 uses the approved four-condition
-IUT at+1pp with one-sided95%paired bootstrap bounds; H2 is the zero-epoch B1
-pair, tested only after H1. The SVHN arm requires8/10parents at>=90%validation
+IUT at+1pp with one-sided95%paired bootstrap bounds, CNN6 only. Formal sequence
+is H1 -> H3 -> H2 per December 3 feedback. H3 is tested after H1; the zero-epoch
+B1 contrast H2 only after both pass. The SVHN arm requires8/10parents at>=90%validation
 accuracy; all parents are retained and failure narrows inference to CIFAR-10.1.
 H3 is a proposed extension pending review: A6-minus-removal has a one-sided95%
 lower bound >0pp at0epochs and >-1pp at30epochs on every valid arm, formally
-only after H1 and H2 pass. It adds40repair trajectories to the future plan;
+after H1 passes, independently of H2. Base H3 adds40repair trajectories;
+the optional H3-only ResNet arm would add20more, subject to approval.
 no confirmatory experiment has started. The manuscript now leads with the below-removal
-result and includes a two-endpoint plot; A6 is available only in the QNN panels.
+result and includes A6 for QNNs and real CNNs. Its practical contribution is
+exploratory: all five half-removal mean differences exceed -1pp, not a formal
+non-inferiority result. Stronger compression has an exception. The CNN6 reversal
+is larger than the ResNet effect (1.20pp versus paired parent SD1.32pp).
 Until cutoff, exploration is CIFAR-10/EuroSAT validation only; log every new idea
 in [IDEAS](../IDEAS.md). No new mechanism diagnostics unless explicitly requested.
 

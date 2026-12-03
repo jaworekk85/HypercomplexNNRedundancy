@@ -17,20 +17,21 @@ Real CNNs are a generality control; QNNs remain the main object of the paper.
 all 18 native/18 repaired conditions with both audits. The mean reversal extends
 to Q-ResNet but direct beats removal in one parent. A6 mitigates the deficit
 without uniformly beating removal. Results are included in the draft and IDEAS.
-Next proposal: add Q-ResNet as a confirmatory architecture arm, subject to user
-approval of exact new-parent recipe, data, selection rule and IUT scope. The four
-exploratory methods omit B1a, so current H2 is not covered by this grid. Do not
-silently add an arm or run more experiments. January 10 cutoff remains unchanged.
+December 3 proposal: Q-ResNet may enter ONLY H3, never the H1 conjunction or H2.
+DRAFT v4 specifies ten new CIFAR parents, final200 selection and CIFAR-10.1 H3
+endpoints only, adding two H3 bounds if approved. No ResNet B1a/H2 or SVHN arm.
+Do not silently activate it or run more experiments. January 10 cutoff unchanged.
 
 1. **Complete:** [real-valued control](../results/real_valued_control/REPORT.md),
    including all endpoints and both audits. Medium/strong compression reverses
    the primary ranking in both BN recipes; mild/frozen BN is an exception.
 2. **DRAFT:** [confirmatory protocol](CONFIRMATORY_PROTOCOL_PROPOSAL.md), with
-   approved H1IUT, fixed H1->H2sequence, SVHN recipe/arm-quality gate and
+   approved H1IUT, revised H1->H3->H2sequence, SVHN recipe/arm-quality gate and
    CIFAR-10.1v6as replication under mild shift. No freeze or protected-data
    download/loading before approval of the frozen version after10January2027.
    Proposed H3 adds A6/removal-only superiority at0epochs and non-inferiority
-   after30epochs (1ppmargin), gated by H1->H2->H3. Review its exact IUT rule
+   after30epochs (1ppmargin), tested after H1 and before H2. The optional
+   ResNet extension is H3-only; the base H1/H2 scope stays CNN6. Review its IUT rule
    before the future freeze; no confirmatory training is authorized now.
 3. Until that cutoff, explore CIFAR-10/EuroSAT validation only and log every new
    idea, result and paper-space comparison with B1 in [IDEAS](../IDEAS.md).

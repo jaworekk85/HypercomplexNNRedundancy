@@ -11,6 +11,10 @@ sequential transformer fitting, adds CORP and the latest LLM recovery study,
 and narrows our contribution to the controlled QNN evidence. The completed,
 audited Q-ResNet extension adds an architecture table and its parent-level
 exception. Real A6 now fills both real-valued panels of the endpoint figure.
+December 3 feedback makes A6 the fourth, exploratory contribution at half
+removal, distinguishes the larger CNN6 reversal from the smaller ResNet effect,
+and changes formal gatekeeping to H1 -> H3 -> H2. ResNet is proposed only for
+H3; no confirmatory architecture is added to H1/H2 or activated by this edit.
 
 ## Files
 

@@ -123,6 +123,7 @@ def main():
                 macros[prefix + 'Parent'] = f'{st.mean(values(parents,dataset=ds)):.2f}'
                 macros[prefix + 'ZeroGain'] = f'{means[-1]-means[1]:.2f}'
                 macros[prefix + 'LateLoss'] = f'{st.mean(repaired(ds,f,"GRAIL+proj"))-st.mean(repaired(ds,f,"C_direct")):.2f}'
+                macros[prefix+'RemovalDeficit']=f'{st.mean(repaired(ds,f,"C_none"))-st.mean(repaired(ds,f,"C_direct")):.2f}'
     lines += [r'\bottomrule',r'\end{tabular}',r'\end{table*}','']
     (HERE/'results.tex').write_text('\n'.join(lines),encoding='utf-8')
     macros['StructureWins'] = str(wins)
@@ -155,10 +156,28 @@ def main():
     direct_final=values(extension,family='QResNet20',dataset='cifar',method='C_direct',budget=30)
     removal_final=values(extension,family='QResNet20',dataset='cifar',method='C_none',budget=30)
     macros['ResnetBelowRemovalSeeds']=str(sum(d<n for d,n in zip(direct_final,removal_final)))
+    macros['ResnetRemovalDeficit']=f'{st.mean(n-d for d,n in zip(direct_final,removal_final)):.2f}'
+    macros['ResnetPairedGapSD']=f'{st.stdev(n-d for d,n in zip(direct_final,removal_final)):.2f}'
+    macros['AblatedStrongCifarDeficit']=f'{st.mean(repaired("cifar",.75,"C_none"))-st.mean(values(a6,dataset="cifar",fraction=.75,budget=30,method="direct_sites_0_4_plain_site_5")):.2f}'
     for ds in DATASETS:
         for budget,tag in [(0,'Zero'),(30,'Thirty')]:
             series=values(extension,family='real_CNN6',dataset=ds,method='A6',budget=budget)
             macros[('RealCifar' if ds=='cifar' else 'RealEuro')+'Ablated'+tag]=f'{st.mean(series):.2f}'
+    a6_screen=[]
+    for ds in DATASETS:
+        for family in ('QNN','real_CNN6'):
+            if family=='QNN':
+                pair=[values(a6,dataset=ds,fraction=.5,budget=b,method='direct_sites_0_4_plain_site_5') for b in (0,30)]
+                baseline=[zero(ds,.5,'C_none'),repaired(ds,.5,'C_none')]
+            else:
+                pair=[values(extension,family=family,dataset=ds,method='A6',budget=b) for b in (0,30)]
+                baseline=[values(extension,family=family,dataset=ds,method='C_none',budget=b) for b in (0,30)]
+            a6_screen.append({'family':family,'dataset':ds,'difference_0_pp':st.mean(pair[0])-st.mean(baseline[0]),
+                'difference_30_pp':st.mean(pair[1])-st.mean(baseline[1])})
+    a6_screen.append({'family':'QResNet20','dataset':'cifar',
+        'difference_0_pp':st.mean(values(extension,family='QResNet20',dataset='cifar',method='A6',budget=0))-st.mean(values(extension,family='QResNet20',dataset='cifar',method='C_none',budget=0)),
+        'difference_30_pp':st.mean(values(extension,family='QResNet20',dataset='cifar',method='A6',budget=30))-st.mean(removal_final)})
+    assert len(a6_screen)==5 and all(r['difference_0_pp']>0 and r['difference_30_pp']>-1 for r in a6_screen)
     (HERE/'numbers.tex').write_text('\n'.join('\\newcommand{\\'+k+'}{'+v+'}' for k,v in macros.items())+'\n',encoding='utf-8')
 
     os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'.cache/matplotlib'))
@@ -254,6 +273,7 @@ def main():
         'macros':macros,'structure_positive_setting_means':wins,
         'two_endpoint_points':point_records,
         'resnet_replication':resnet_evidence,
+        'A6_half_removal_descriptive_screen':a6_screen,
         'two_endpoint_scope':{'QNN_methods':5,'real_methods':5,'real_A6_available':True,
             'B1a_repaired_available':False,'error_bars':'sample SD across three paired parent seeds, not confidence intervals'},
         'generated_sha256':{name:sha(HERE/name) for name in ['results.tex','numbers.tex','concept.pdf','ranking.pdf','two_endpoints.pdf','references.bib']},
