@@ -57,12 +57,13 @@ def main():
         assert e['new_model_forward_passes']==0 and not e['protected_dataset_access']
         assert len(re.findall(r'\\includegraphics',source))==3
         points=e['two_endpoint_points']
-        assert len(points)==18 and sum(p['method']=='A6' for p in points)==2
-        assert all(p['family']=='QNN' for p in points if p['method']=='A6')
-        assert not e['two_endpoint_scope']['real_A6_available']
+        assert len(points)==20 and sum(p['method']=='A6' for p in points)==4
+        assert e['two_endpoint_scope']['real_A6_available']
+        assert len(e['resnet_replication'])==8
+        assert all(len(r['accuracy_per_seed_pct'])==3 for r in e['resnet_replication'])
         report.update(status='passed',Letter=True,anonymous=True,embedded_fonts=True,
             canonical_citations=len(cited),new_model_forward_passes=0,protected_dataset_access=False,
-            figures=3,two_endpoint_methods_per_domain={'QNN':5,'real':4},
+            figures=3,tables=3,two_endpoint_methods_per_domain={'QNN':5,'real':5},
             template_files_verified=len(template['files_sha256']),
             pdf_sha256=sha(HERE/'draft.pdf'),changelog_sha256=sha(HERE/'changelog.pdf'),
             main_source_sha256=sha(HERE/'main.tex'),preparation_source_sha256=sha(HERE/'prepare.py'),

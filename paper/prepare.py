@@ -51,7 +51,7 @@ def audited(folder, filename):
     audit = read(folder + '/completion_audit.json')
     assert audit['status'] == 'passed'
     data = rows(folder + '/' + filename)
-    expected = audit.get('table_hashes', audit.get('tables', {}))[filename]
+    expected = audit.get('table_hashes', audit.get('tables_sha256', audit.get('tables', {})))[filename]
     assert INPUTS[folder + '/' + filename] == expected, filename
     return data
 
@@ -71,6 +71,11 @@ def main():
     a6 = audited('results/attribution_ablation', 'A6_readout_ablation.csv')
     parents = audited('results/attribution_ablation', 'A4_parents.csv')
     real = audited('results/real_valued_control', 'endpoints.csv')
+    extension = audited('results/repair_replication', 'endpoints.csv')
+    extension_report = read('results/repair_replication/reporting_audit.json')
+    assert extension_report['status'] == 'passed'
+    assert extension_report['table_hashes']['endpoints.csv'] == INPUTS['results/repair_replication/endpoints.csv']
+    assert extension_report['completion_audit_sha256'] == INPUTS['results/repair_replication/completion_audit.json']
     e2 = rows('results/go_no_go/E2_COMPLETED.csv')
     archive = ROOT / 'results/go_no_go/E2_records.zip'
     with zipfile.ZipFile(archive) as z:
@@ -133,6 +138,27 @@ def main():
         for budget,tag in [(0,'Zero'),(30,'Thirty')]:
             for m,name in [('sequential_dense_direct','Direct'),('official_GRAIL','Grail')]:
                 macros[('RealCifar' if ds=='cifar' else 'RealEuro')+name+tag]=f'{st.mean(values(real,dataset=ds,Q_equivalent_removal=.5,method=m,budget=budget,BN_recipe="normal_BN")):.2f}'
+    resnet_evidence=[]
+    for method,tag in [('C_none','Removal'),('GRAIL+proj','Grail'),('C_direct','Direct'),('A6','Ablated')]:
+        for budget,endpoint in [(0,'Zero'),(30,'Thirty')]:
+            series=values(extension,family='QResNet20',dataset='cifar',method=method,budget=budget)
+            macros['Resnet'+tag+endpoint]=f'{st.mean(series):.2f}'
+            macros['Resnet'+tag+endpoint+'SD']=f'{st.stdev(series):.2f}'
+            resnet_evidence.append({'method':method,'budget':budget,'accuracy_per_seed_pct':series,
+                'mean_pct':st.mean(series),'sd_pp':st.stdev(series)})
+    native=[r for r in extension if r['family']=='QResNet20' and r['budget']=='0']
+    assert len(native)==12 and {int(r['real_parameters']) for r in native}=={137290}
+    assert {int(r['parent_parameters']) for r in native}=={271594}
+    macros['ResnetParentParams']=f'{int(native[0]["parent_parameters"]):,}'
+    macros['ResnetCompactParams']=f'{int(native[0]["real_parameters"]):,}'
+    macros['ResnetSaving']=f'{100*(1-int(native[0]["real_parameters"])/int(native[0]["parent_parameters"])):.2f}'
+    direct_final=values(extension,family='QResNet20',dataset='cifar',method='C_direct',budget=30)
+    removal_final=values(extension,family='QResNet20',dataset='cifar',method='C_none',budget=30)
+    macros['ResnetBelowRemovalSeeds']=str(sum(d<n for d,n in zip(direct_final,removal_final)))
+    for ds in DATASETS:
+        for budget,tag in [(0,'Zero'),(30,'Thirty')]:
+            series=values(extension,family='real_CNN6',dataset=ds,method='A6',budget=budget)
+            macros[('RealCifar' if ds=='cifar' else 'RealEuro')+'Ablated'+tag]=f'{st.mean(series):.2f}'
     (HERE/'numbers.tex').write_text('\n'.join('\\newcommand{\\'+k+'}{'+v+'}' for k,v in macros.items())+'\n',encoding='utf-8')
 
     os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'.cache/matplotlib'))
@@ -161,7 +187,7 @@ def main():
     fig.savefig(HERE/'ranking.pdf',metadata={'Creator':'Audited table postprocessing','CreationDate':None,'ModDate':None});plt.close(fig)
 
     # A method is eligible only when BOTH native and repaired records were audited.
-    # B1a has no repaired endpoint; the real control did not include A6.
+    # B1a has no repaired endpoint; real A6 comes from the audited extension.
     point_records=[]
     figure_methods=[
         ('C_none','Removal only','#777777','s'),
@@ -181,10 +207,12 @@ def main():
                         pair=[zero(ds,.5,method),values(b3,dataset=ds,fraction=.5,budget=30,method=method,recipe='normal_BN')]
                     else:pair=[zero(ds,.5,method),repaired(ds,.5,method)]
                 else:
-                    if method=='A6':continue
-                    name={'C_none':'C_none','GRAIL+proj':'official_GRAIL',
-                        'sequential_GRAIL+proj':'sequential_GRAIL','C_direct':'sequential_dense_direct'}[method]
-                    pair=[values(real,dataset=ds,Q_equivalent_removal=.5,method=name,budget=b,BN_recipe='normal_BN') for b in (0,30)]
+                    if method=='A6':
+                        pair=[values(extension,family='real_CNN6',dataset=ds,method='A6',budget=b) for b in (0,30)]
+                    else:
+                        name={'C_none':'C_none','GRAIL+proj':'official_GRAIL',
+                            'sequential_GRAIL+proj':'sequential_GRAIL','C_direct':'sequential_dense_direct'}[method]
+                        pair=[values(real,dataset=ds,Q_equivalent_removal=.5,method=name,budget=b,BN_recipe='normal_BN') for b in (0,30)]
                 x,y=map(st.mean,pair);sx,sy=map(st.stdev,pair)
                 ax.errorbar(x,y,xerr=sx,yerr=sy,fmt=marker,color=color,
                     capsize=3,markersize=5.5,label=label,linewidth=1.1)
@@ -225,7 +253,8 @@ def main():
         'citation_keys':sorted(cited),'canonical_bibliography_sha256':sha(ROOT/'references.bib'),
         'macros':macros,'structure_positive_setting_means':wins,
         'two_endpoint_points':point_records,
-        'two_endpoint_scope':{'QNN_methods':5,'real_methods':4,'real_A6_available':False,
+        'resnet_replication':resnet_evidence,
+        'two_endpoint_scope':{'QNN_methods':5,'real_methods':5,'real_A6_available':True,
             'B1a_repaired_available':False,'error_bars':'sample SD across three paired parent seeds, not confidence intervals'},
         'generated_sha256':{name:sha(HERE/name) for name in ['results.tex','numbers.tex','concept.pdf','ranking.pdf','two_endpoints.pdf','references.bib']},
         'source_sha256':sha(Path(__file__)),'literature_sha256':sha(HERE/'literature.json')}

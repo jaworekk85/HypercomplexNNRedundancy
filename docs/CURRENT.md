@@ -1,19 +1,29 @@
 # Current research state
 
-Updated 2026-12-02. [Summary](../README.md), [plan](PLAN_IJCNN2027.md),
+Updated 2026-12-03. [Summary](../README.md), [plan](PLAN_IJCNN2027.md),
 [study index](RESEARCH_STATUS.md).
 
-## GPU extension resumed by user
+## Architecture/A6 extension complete; no worker queued
 
-December 2: user explicitly released the GPU and authorized the previously
-requested Q-ResNet-20 and real-CNN6 A6 extensions. One sequential worker uses
-[this exploratory protocol](../results/repair_replication/PROTOCOL.md), separate
-from the DRAFT confirmatory design. Check results/repair_replication/state.json
-and .cache/repair_replication_launch.json for current stage and actual process.
-STOP in that result folder requests a safe pause; never restart completed grids.
-Q-ResNet uses existing CIFAR parents and internal-block removal; the optional
-real A6 points reuse completed CIFAR/EuroSAT control baselines. Live run trees
-are ignored; consolidated tables/report are tracked.
+Completed December 3 at 00:40 Europe/Warsaw: all 18 native and 18 repaired new
+conditions. Numerical audit passed; independent reporting checked 1,108 frozen
+sources/inputs, recomputed accuracy/CE for 84 saved-logit endpoints (36 new,
+48 reused), and verified 39 archived metadata records. No model inference was
+needed for that reporting audit. [Final report](../results/repair_replication/REPORT.md),
+[audit](../results/repair_replication/reporting_audit.json),
+[registered protocol](../results/repair_replication/PROTOCOL.md).
+Worker exited; do not restart the completed grid or launch new experiments.
+Live run trees remain local; consolidated outputs and one metadata ZIP are tracked.
+
+Q-ResNet-20 CIFAR means: direct 72.17 -> 85.10%, removal 12.40 -> 86.30%,
+GRAIL+proj 23.30 -> 86.83%, A6 69.87 -> 86.97%. Direct finishes below removal
+in 2/3 parents (one +0.30pp exception) and below GRAIL in all three. Compact
+137,290 / parent 271,594 real trainables: half internal-unit removal, not CNN6's
+all-convolution topology. Real CNN6 A6 ends -0.73pp relative to removal on CIFAR
+and +0.30pp on EuroSAT; improves over full direct but is not uniformly superior.
+All results remain exploratory validation from three parents per setting.
+Propose a Q-ResNet confirmatory arm for user review; exact recipe, H2 coverage
+and conjunction scope must be decided before adding/freezing it. DRAFT unchanged.
 
 CPU-only literature review on December 2 found prior before/after fine-tuning
 ranking reversal in POEM and sequential compensation in published GRAIL. The
@@ -54,8 +64,8 @@ result and includes a two-endpoint plot; A6 is available only in the QNN panels.
 Until cutoff, exploration is CIFAR-10/EuroSAT validation only; log every new idea
 in [IDEAS](../IDEAS.md). No new mechanism diagnostics unless explicitly requested.
 
-The [current analysis manuscript](../paper/draft.pdf) has 5 pages including
-references, 21 canonical citations, 3 figures/2 tables, anonymous IEEE formatting and
+The [current analysis manuscript](../paper/draft.pdf) has 6 pages including
+references, 22 canonical citations, 3 figures/3 tables, anonymous IEEE formatting and
 AI-use disclosure. [One-page changelog](../paper/changelog.pdf).
 Build/check: paper/build.ps1; table/figure preparation performs no model
 inference or protected dataset access. Confirmatory Section VI is marked TBD.

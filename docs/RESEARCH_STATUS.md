@@ -1,6 +1,6 @@
 # Experiment report index
 
-Updated 2026-12-02. [Current state](CURRENT.md) and [plan](PLAN_IJCNN2027.md)
+Updated 2026-12-03. [Current state](CURRENT.md) and [plan](PLAN_IJCNN2027.md)
 are the authority for ongoing work. Earlier next-step suggestions below and in
 closed reports are historical; they do not authorize another run.
 
@@ -13,6 +13,7 @@ closed reports are historical; they do not authorize another run.
 | A1-A6: attribution | Objective, structure and sequential fitting; readout ablation helps repair while lowering native accuracy. | [Report](../results/attribution_ablation/REPORT.md) |
 | B1-B3: structure and repair | Matched structure comparisons and frozen BN; no universal recipe wins. | [Inline tables](../results/structure_repair_diagnostics/REPORT.md) |
 | Real-valued control | Exact compact-parameter matching; 0/30-epoch ranking reversals, normal/frozen BN. Complete December2; both audits passed. | [Final report](../results/real_valued_control/REPORT.md) |
+| Q-ResNet / real A6 extension | Residual mean reversal, with a 1/3-parent below-removal exception; A6 improves over full direct but not uniformly over removal. Complete December3; numerical and saved-logit reporting audits passed. | [Final report](../results/repair_replication/REPORT.md) |
 
 Protocols, tables, failed checks and completion audits stay with each study.
 For completed studies, use INTERPRETATION when listed, then REPORT/CSV for detail.

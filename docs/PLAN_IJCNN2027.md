@@ -1,6 +1,6 @@
 # Plan toward IJCNN 2027
 
-Updated 2026-12-02. [Summary](../README.md), [live state](CURRENT.md),
+Updated 2026-12-03. [Summary](../README.md), [live state](CURRENT.md),
 [completed evidence](RESEARCH_STATUS.md).
 
 ## Current question
@@ -13,14 +13,14 @@ Real CNNs are a generality control; QNNs remain the main object of the paper.
 
 ## Next steps, in order
 
-Priority extension authorized December 2 (GPU resumed):
-[Q-ResNet-20 and real A6 protocol](../results/repair_replication/PROTOCOL.md).
-Three existing CIFAR Q-ResNet parents, half internal-unit removal, removal-only /
-GRAIL+proj / direct / A6, budgets 0 and 30, normal-BN FT-low. Then six real-CNN6
-A6 trajectories at the existing 19,098-parameter budget, CIFAR and EuroSAT.
-Target January 8, 2027; idea cutoff January 10. Only propose a confirmatory
-architecture extension if the exploratory evidence warrants it; never freeze
-or open protected data automatically. Log all outcomes in IDEAS.md.
+**Completed December 3:** [Q-ResNet-20 and real A6 extension](../results/repair_replication/REPORT.md),
+all 18 native/18 repaired conditions with both audits. The mean reversal extends
+to Q-ResNet but direct beats removal in one parent. A6 mitigates the deficit
+without uniformly beating removal. Results are included in the draft and IDEAS.
+Next proposal: add Q-ResNet as a confirmatory architecture arm, subject to user
+approval of exact new-parent recipe, data, selection rule and IUT scope. The four
+exploratory methods omit B1a, so current H2 is not covered by this grid. Do not
+silently add an arm or run more experiments. January 10 cutoff remains unchanged.
 
 1. **Complete:** [real-valued control](../results/real_valued_control/REPORT.md),
    including all endpoints and both audits. Medium/strong compression reverses
@@ -37,7 +37,7 @@ or open protected data automatically. Log all outcomes in IDEAS.md.
    No new mechanism diagnostics unless requested. After cutoff, review secondary
    hypotheses, approve/freeze the complete protocol and run it once, reporting
    any outcome including invalid SVHN and negative hypotheses.
-4. **Current draft built:** [five-page draft](../paper/draft.pdf), with QNN evidence
+4. **Current draft built:** [six-page draft](../paper/draft.pdf), with QNN evidence
    primary and the real control defining scope. Include B1, negative results,
    costs, limitations and accurate AI disclosure. Check canonical citations,
    mathematics and the built PDF, then obtain human scientific review.

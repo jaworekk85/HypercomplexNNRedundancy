@@ -12,7 +12,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-In post-training compression of quaternion CNNs, compensation that best preserves function without fine-tuning can finish below plain removal after repair. We observe this dissociation in an exploratory validation study on CIFAR-10 and four-band EuroSAT. Directly fitting the compact consumer inside the Hamilton family gives the strongest zero-shot recovery in the principal comparison. After matched fine-tuning at half-width removal, however, its accuracy is \CifarDirectThirty\% versus \CifarRemovalThirty\% for removal only on CIFAR-10, and \EuroDirectThirty\% versus \EuroRemovalThirty\% on EuroSAT. Reconstruction followed by projection also surpasses direct fitting after repair. A control with real-valued CNNs at exactly matched compact parameter counts exhibits the same dissociation, showing that the Hamilton constraint is not necessary for it. A matched structural comparison finds that fitting consumer outputs inside the Hamilton family outperforms fitting freely and projecting afterwards in \StructureWins{} of six dataset--compression means. Omitting readout compensation improves repaired accuracy while lowering initial accuracy. Together, these observations distinguish preservation of inherited function from recovery under a fixed training budget and motivate evaluating both endpoints against plain removal. \textit{Drafting assistance:}~\cite{OpenAI2026Codex}.
+In post-training compression of quaternion CNNs, compensation that best preserves function without fine-tuning can finish below plain removal after repair. We observe this dissociation in an exploratory validation study on CIFAR-10 and four-band EuroSAT. Directly fitting the compact consumer inside the Hamilton family gives the strongest zero-shot recovery in the principal comparison. After matched fine-tuning at half-width removal, however, its accuracy is \CifarDirectThirty\% versus \CifarRemovalThirty\% for removal only on CIFAR-10, and \EuroDirectThirty\% versus \EuroRemovalThirty\% on EuroSAT. Reconstruction followed by projection also surpasses direct fitting after repair. A residual quaternion architecture reproduces the mean reversal on CIFAR-10. Parameter-matched real CNNs exhibit the same dissociation, so Hamilton constraints are not necessary for it. A matched structural comparison finds that fitting consumer outputs inside the Hamilton family outperforms fitting freely and projecting afterwards in \StructureWins{} of six dataset--compression means. Omitting readout compensation improves repaired accuracy while lowering initial accuracy. These observations motivate evaluating both inherited function and fixed-budget recovery against plain removal. \textit{Drafting assistance:}~\cite{OpenAI2026Codex}.
 \end{abstract}
 
 \section{Introduction}
@@ -23,11 +23,11 @@ Existing quaternion compression studies emphasize targeted regularization, filte
 
 We study this question using the same parent, removal mask, compact architecture and paired training streams for each comparison. The best zero-shot compensation in the principal comparison finishes below plain removal. At half-width removal, direct fitting reaches \CifarDirectThirty\% versus \CifarRemovalThirty\% after repair on CIFAR-10, and \EuroDirectThirty\% versus \EuroRemovalThirty\% on EuroSAT. Retaining more inherited function can therefore be worse than applying no compensation under this recipe. We use \emph{repairability} operationally for accuracy after this fixed training budget. Reconstruction followed by projection also finishes above direct fitting.
 
-The same reversal appears in parameter-matched compact real CNNs. Hamilton structure therefore is not necessary for the dissociation. Its role is separately visible in a matched fit-in-family versus fit-then-project comparison. These findings connect a general compression issue to Hamilton-constrained deployment.
+The mean reversal also appears in a residual quaternion architecture on CIFAR-10 and in parameter-matched compact real CNNs. Hamilton structure is therefore not necessary for the dissociation. Its role is separately visible in a matched fit-in-family versus fit-then-project comparison.
 
 Our contributions are:
 \begin{itemize}
-\item an exploratory same-mask study of compact quaternion CNNs in which the strongest measured zero-shot compensation finishes below removal only after equal-budget repair;
+\item an exploratory same-mask study of CNN6 and residual quaternion networks in which the strongest measured zero-shot compensation finishes below removal only after equal-budget repair;
 \item a real-valued control with exactly matched compact parameter counts that shows the broader scope of the ranking reversal;
 \item a matched structural comparison showing when fitting inside the Hamilton family improves zero-shot accuracy over projection after an unrestricted fit.
 \end{itemize}
@@ -55,6 +55,8 @@ The parents are six-convolution CNNs with three pooling/dropout blocks, componen
 Removal fractions $25/50/75\%$ yield $42{,}034/19{,}098/5{,}090$ compact real trainables from $73{,}898$ in each quaternion parent. These are unit-removal fractions, not parameter-saving percentages. Real controls use independently chosen scalar widths giving exactly the same three compact counts. Their parent widths and training trajectories differ from those of the quaternion models.
 
 All current results are \textbf{exploratory validation results}. The calibration set contains $500$ images; another $500$ form a held-out calibration set for reconstruction measurement. Validation contains $1{,}000$ images per dataset. Parent mean validation accuracies are \CifarParent\% on CIFAR-10 and \EuroParent\% on EuroSAT. Compensation uses no calibration labels. Fine-tuning uses the original labeled training split. No new test inference was performed for the comparisons reported here.
+
+A residual replication uses three existing, historically validation-selected quaternion ResNet-20 parents on CIFAR-10~\cite{He2016ResNet}. We halve the internal quaternion width in each residual block using the same BN-magnitude rule, leaving residual outputs, shortcuts and classifier width unchanged. This gives \ResnetCompactParams{} real trainables from \ResnetParentParams{} (\ResnetSaving\% savings), a different removal topology from CNN6. Direct fitting also compensates the unchanged-width classifier for propagated feature changes; A6 restores its inherited weights. All surviving parameters remain trainable during repair.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.95\textwidth]{concept.pdf}
@@ -122,7 +124,7 @@ At half-width removal, quaternion direct output fitting finishes at \CifarDirect
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{two_endpoints.pdf}
-\caption{Two-endpoint view of exploratory validation accuracy at half-width quaternion removal (19,098 real parameters), using normal BN and parameter-matched real controls. Each point is one method's three-parent mean; horizontal and vertical bars are sample SD at zero and $30$ epochs, respectively. Dashed horizontal lines mark the removal-only repaired mean. Only methods with both audited endpoints are plotted: A6 is available for QNNs; real panels show the four completed controls.}
+\caption{Two-endpoint view of exploratory validation accuracy in CNN6 at half-width quaternion removal (19,098 real parameters), using normal BN and parameter-matched real controls. Each point is one method's three-parent mean; horizontal and vertical bars are sample SD at zero and $30$ epochs, respectively. Dashed lines mark the removal-only repaired mean. A6 is included for both quaternion and real CNNs; all plotted endpoints are audited.}
 \label{fig:two-endpoints}
 \end{figure*}
 
@@ -130,7 +132,26 @@ At half-width removal, quaternion direct output fitting finishes at \CifarDirect
 At the same compact count, sequential dense output fitting on real CIFAR-10 CNNs starts at \RealCifarDirectZero\%, above official GRAIL at \RealCifarGrailZero\%, and finishes at \RealCifarDirectThirty\%, below GRAIL at \RealCifarGrailThirty\%. EuroSAT changes from \RealEuroDirectZero\% versus \RealEuroGrailZero\% to \RealEuroDirectThirty\% versus \RealEuroGrailThirty\%. At medium and strong compression this direction occurs in every tested parent for both BN recipes. Mild compression with frozen BN retains a positive mean direct-fit advantage on both datasets. Hamilton constraints therefore are not necessary for the reversal observed in Fig.~\ref{fig:repair}.
 
 \textbf{Readout and normalization interventions.}
-Omitting direct compensation of the real readout (A6) improves its repaired quaternion accuracy by \HeadMin{}--\HeadMax{} points across the medium/strong dataset means, while lowering their initial mean accuracies. At half-width removal, A6 finishes at \CifarAblatedThirty\% on CIFAR-10 and \EuroAblatedThirty\% on EuroSAT. Figure~\ref{fig:two-endpoints} displays these paired endpoints alongside the other completed methods. Freezing BN improves full direct fitting by \BNMin{}--\BNMax{} points but does not close its deficit against reconstruction--projection. These partial effects motivate the separate prospective A6 comparison against plain removal. Full paired tables and negative outcomes remain in the repository.
+Omitting direct compensation of the real readout (A6) improves repaired quaternion CNN6 accuracy by \HeadMin{}--\HeadMax{} points across the medium/strong dataset means, while lowering their initial mean accuracies. At half-width removal, A6 finishes at \CifarAblatedThirty\% on CIFAR-10 and \EuroAblatedThirty\% on EuroSAT. In real CNN6, it finishes at \RealCifarAblatedThirty\% and \RealEuroAblatedThirty\%, respectively: closer to removal only than full direct fitting, without a uniform advantage over removal. Figure~\ref{fig:two-endpoints} includes these endpoints. Freezing BN improves full direct fitting by \BNMin{}--\BNMax{} points but does not close its deficit against reconstruction--projection. These partial effects motivate the prospective A6 comparison; full paired tables remain in the repository.
+
+\textbf{Residual-architecture replication.}
+Table~\ref{tab:resnet} extends the same-mask comparison to quaternion ResNet-20. Direct fitting has the strongest initial mean but finishes below removal in \ResnetBelowRemovalSeeds{} of three parents and below reconstruction--projection in all three. A6 improves the repaired mean while sacrificing some initial recovery. Thus the mean reversal extends beyond CNN6, while the parent-level exception rules out a universal ordering.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Exploratory CIFAR-10 validation on quaternion ResNet-20: three-parent means $\pm$ sample SD (\%), 50\% internal-unit removal, \ResnetCompactParams{} compact real trainables, normal BN.}
+\label{tab:resnet}
+\begin{tabular}{lcc}
+\toprule
+Condition & 0 epochs & 30 epochs \\
+\midrule
+Removal only & $\ResnetRemovalZero\pm\ResnetRemovalZeroSD$ & $\ResnetRemovalThirty\pm\ResnetRemovalThirtySD$ \\
+Recon.--proj. & $\ResnetGrailZero\pm\ResnetGrailZeroSD$ & $\ResnetGrailThirty\pm\ResnetGrailThirtySD$ \\
+In-family fit & $\ResnetDirectZero\pm\ResnetDirectZeroSD$ & $\ResnetDirectThirty\pm\ResnetDirectThirtySD$ \\
+No readout fit & $\ResnetAblatedZero\pm\ResnetAblatedZeroSD$ & $\ResnetAblatedThirty\pm\ResnetAblatedThirtySD$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Confirmatory Replication: TBD}
 \aidraft
@@ -138,7 +159,7 @@ Omitting direct compensation of the real readout (A6) improves its repaired quat
 
 \section{Discussion and Limitations}
 \aidraft
-Both inherited function and fixed-budget recovery should be evaluated against plain removal, with structure handling measured separately. One mechanism hypothesis is that a large, ill-conditioned readout fit amplifies sensitivity to batch-statistic BN; the interventions do not establish it. Measurements are exploratory validation from three parents per dataset and small CNNs; earlier studies used official tests and replication has not run. Real controls match compact counts but differ in parent widths, masks and trajectories, excluding an algebra-only causal interpretation. Norm-based unit selection, calibration size and finite-budget training limit scope; isolated loss effects and ultimate optimization limits remain open. SD bars are descriptive, not confirmatory intervals.
+Both inherited function and fixed-budget recovery should be evaluated against plain removal, with structure handling measured separately. One mechanism hypothesis is that a large, ill-conditioned readout fit amplifies sensitivity to batch-statistic BN; the interventions do not establish it. Measurements are exploratory validation from three parents per dataset/architecture; ResNet parents were historically validation-selected. Earlier studies used official tests and confirmatory replication has not run. Real controls match compact counts but differ in parent widths, masks and trajectories, excluding an algebra-only causal interpretation. Unit selection, calibration size and finite-budget training limit scope; isolated loss effects and ultimate optimization limits remain open. SD bars are descriptive, not confirmatory intervals.
 
 \section*{Acknowledgment}
 OpenAI Codex~\cite{OpenAI2026Codex} assisted with the abstract, Sections I--VII, LaTeX, and table/figure preparation and checking code. Citations in the affected sections identify this assistance. Human authors retain responsibility for source verification, scientific interpretation and the final submission.

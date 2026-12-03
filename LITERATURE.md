@@ -109,7 +109,7 @@ the scratch baseline are standard; no theorem-priority claim is made.
 - [Structural hypotheses and equations](docs/STRUCTURE_HYPOTHESIS.md), a historical
   mathematical record rather than the active experiment queue.
 
-The active manuscript cites 21 canonical entries; its subset, evidence and PDF
+The active manuscript cites 22 canonical entries; its subset, evidence and PDF
 checks are in [build_report.json](paper/build_report.json) and
 [evidence.json](paper/evidence.json). Superseded paper builds and citation-check
 files were removed from the working tree; their last committed versions are

@@ -14,12 +14,16 @@
     "results/attribution_ablation/A4_parents.csv": "e643ae522e5736c66084ce651670cf5dee0fb7b04075cafd4674d05f3e421584",
     "results/real_valued_control/completion_audit.json": "85f0833d68efba80c51033a90059b608f06a654c188784df4abc63f9e3fc56ff",
     "results/real_valued_control/endpoints.csv": "ba92c60da6b1734371fb38ba74fab521f1b50ca2aaf28926e2567f57782527be",
+    "results/repair_replication/completion_audit.json": "baf66f6d5c8cb6552218606e68535b0f3bdcf4a74e62c08d24ef33249023ac65",
+    "results/repair_replication/endpoints.csv": "313f87b65811419aae674034be76785d2ed67ea84c7164d41ed3f20f4fa3df80",
+    "results/repair_replication/reporting_audit.json": "bebf9fdccadfad372ff6fa480629f9fbf470349fbed7b75d16fdefa68e056acc",
     "results/go_no_go/E2_COMPLETED.csv": "b824580cb7bb9415c82d1a2084281620146939113a770a31ef4490d46c8bdd9b",
     "results/go_no_go/E2_records.zip": "3bce2bdbf78d74bb931c9283ff10db3afbf938750958613f7a1c3ffec955576f"
   },
   "citation_keys": [
     "GRAIL2026",
     "GaudetMaida2018DeepQuaternion",
+    "He2016ResNet",
     "He2017ChannelPruning",
     "Helber2019EuroSAT",
     "Jordan2023REPAIR",
@@ -80,7 +84,31 @@
     "RealEuroDirectZero": "86.93",
     "RealEuroGrailZero": "42.40",
     "RealEuroDirectThirty": "84.63",
-    "RealEuroGrailThirty": "87.80"
+    "RealEuroGrailThirty": "87.80",
+    "ResnetRemovalZero": "12.40",
+    "ResnetRemovalZeroSD": "2.33",
+    "ResnetRemovalThirty": "86.30",
+    "ResnetRemovalThirtySD": "0.44",
+    "ResnetGrailZero": "23.30",
+    "ResnetGrailZeroSD": "8.75",
+    "ResnetGrailThirty": "86.83",
+    "ResnetGrailThirtySD": "0.81",
+    "ResnetDirectZero": "72.17",
+    "ResnetDirectZeroSD": "2.04",
+    "ResnetDirectThirty": "85.10",
+    "ResnetDirectThirtySD": "1.20",
+    "ResnetAblatedZero": "69.87",
+    "ResnetAblatedZeroSD": "3.25",
+    "ResnetAblatedThirty": "86.97",
+    "ResnetAblatedThirtySD": "1.29",
+    "ResnetParentParams": "271,594",
+    "ResnetCompactParams": "137,290",
+    "ResnetSaving": "49.45",
+    "ResnetBelowRemovalSeeds": "2",
+    "RealCifarAblatedZero": "48.47",
+    "RealCifarAblatedThirty": "59.83",
+    "RealEuroAblatedZero": "80.40",
+    "RealEuroAblatedThirty": "88.37"
   },
   "structure_positive_setting_means": 5,
   "two_endpoint_points": [
@@ -310,6 +338,31 @@
       "actual_real_parameters": 19098
     },
     {
+      "dataset": "cifar",
+      "family": "Real CNN",
+      "method": "A6",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        50.0,
+        45.2,
+        50.2
+      ],
+      "accuracy_30_per_seed_pct": [
+        58.599999999999994,
+        59.4,
+        61.5
+      ],
+      "mean_0_pct": 48.46666666666667,
+      "mean_30_pct": 59.83333333333333,
+      "sd_0_pp": 2.830783166074952,
+      "sd_30_pp": 1.4977761292440674,
+      "actual_real_parameters": 19098
+    },
+    {
       "dataset": "eurosat",
       "family": "QNN",
       "method": "C_none",
@@ -533,23 +586,138 @@
       "sd_0_pp": 0.7505553499465119,
       "sd_30_pp": 4.331666346030511,
       "actual_real_parameters": 19098
+    },
+    {
+      "dataset": "eurosat",
+      "family": "Real CNN",
+      "method": "A6",
+      "seeds": [
+        "2026",
+        "2027",
+        "2028"
+      ],
+      "accuracy_0_per_seed_pct": [
+        72.3,
+        84.3,
+        84.6
+      ],
+      "accuracy_30_per_seed_pct": [
+        87.4,
+        89.7,
+        88.0
+      ],
+      "mean_0_pct": 80.39999999999999,
+      "mean_30_pct": 88.36666666666667,
+      "sd_0_pp": 7.016409338115899,
+      "sd_30_pp": 1.1930353445448847,
+      "actual_real_parameters": 19098
+    }
+  ],
+  "resnet_replication": [
+    {
+      "method": "C_none",
+      "budget": 0,
+      "accuracy_per_seed_pct": [
+        10.299999999999999,
+        12.0,
+        14.899999999999999
+      ],
+      "mean_pct": 12.399999999999999,
+      "sd_pp": 2.325940669922601
+    },
+    {
+      "method": "C_none",
+      "budget": 30,
+      "accuracy_per_seed_pct": [
+        86.8,
+        86.0,
+        86.1
+      ],
+      "mean_pct": 86.3,
+      "sd_pp": 0.43588989435406705
+    },
+    {
+      "method": "GRAIL+proj",
+      "budget": 0,
+      "accuracy_per_seed_pct": [
+        16.6,
+        33.2,
+        20.1
+      ],
+      "mean_pct": 23.3,
+      "sd_pp": 8.750428560933459
+    },
+    {
+      "method": "GRAIL+proj",
+      "budget": 30,
+      "accuracy_per_seed_pct": [
+        87.7,
+        86.7,
+        86.1
+      ],
+      "mean_pct": 86.83333333333333,
+      "sd_pp": 0.8082903768654799
+    },
+    {
+      "method": "C_direct",
+      "budget": 0,
+      "accuracy_per_seed_pct": [
+        70.39999999999999,
+        74.4,
+        71.7
+      ],
+      "mean_pct": 72.16666666666667,
+      "sd_pp": 2.040424792373725
+    },
+    {
+      "method": "C_direct",
+      "budget": 30,
+      "accuracy_per_seed_pct": [
+        85.1,
+        86.3,
+        83.89999999999999
+      ],
+      "mean_pct": 85.1,
+      "sd_pp": 1.2000000000000028
+    },
+    {
+      "method": "A6",
+      "budget": 0,
+      "accuracy_per_seed_pct": [
+        68.30000000000001,
+        73.6,
+        67.7
+      ],
+      "mean_pct": 69.86666666666667,
+      "sd_pp": 3.2470499431535216
+    },
+    {
+      "method": "A6",
+      "budget": 30,
+      "accuracy_per_seed_pct": [
+        88.4,
+        86.6,
+        85.9
+      ],
+      "mean_pct": 86.96666666666667,
+      "sd_pp": 1.2897028081435418
     }
   ],
   "two_endpoint_scope": {
     "QNN_methods": 5,
-    "real_methods": 4,
-    "real_A6_available": false,
+    "real_methods": 5,
+    "real_A6_available": true,
     "B1a_repaired_available": false,
     "error_bars": "sample SD across three paired parent seeds, not confidence intervals"
   },
   "generated_sha256": {
     "results.tex": "35bf0057d991d0995609e3a285a7d31828dd369780875a7dd52ed64873c2fc44",
-    "numbers.tex": "6c1b314d8028f28086ad348fd95aacc651f4019a3b563316724f60e3d30e71f7",
+    "numbers.tex": "22257b81b198be9e67338c1ec9be80e98d577d7eb745c3b5297fc3bcf344515b",
     "concept.pdf": "0564c53d4e527c570509c42dfa98992ca1c86f8a52f73f6200650a92c9b679b7",
     "ranking.pdf": "d1094cb50cf77fe6be88127cdd4d76dcfbc8aaf483e8dc52e5a4fd9c60181c80",
-    "two_endpoints.pdf": "86150145158302cbe3407ba7af875f905ac1bd4bdf5ec1374cbd5835a18ba9da",
-    "references.bib": "81cd6af3eb574bdf6bb306e388b60a27e7ed0cb0585bc1d37db7c06d62ffc7bb"
+    "two_endpoints.pdf": "fa1fd0382bfeca7af922de8277b2eb0b69e507f81e365ad69c8fc2747ad8590a",
+    "references.bib": "a5abc92858b03a6aed52970e68524537abc94b98f7364a41c0b4734004758868"
   },
-  "source_sha256": "9acc6b840e5bc73df7f6a77e7b38cb48a5fe0fd642021fdc396ffe8fc9b5655c",
+  "source_sha256": "1fe236b0196d834844e1d49d8d5d1e95881b5227432382ea5ed8f2f82f23cff9",
   "literature_sha256": "212ee998111231b2bdcd7551dfc10d80ed0d1b20520f0bbe2c902bba871739cd"
 }
