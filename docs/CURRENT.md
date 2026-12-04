@@ -1,6 +1,6 @@
 # Current research state
 
-Updated 2026-12-03. [Summary](../README.md), [plan](PLAN_IJCNN2027.md),
+Updated 2026-12-04. [Summary](../README.md), [plan](PLAN_IJCNN2027.md),
 [study index](RESEARCH_STATUS.md).
 
 ## Architecture/A6 extension complete; no worker queued
@@ -73,6 +73,9 @@ in [IDEAS](../IDEAS.md). No new mechanism diagnostics unless explicitly requeste
 The [current analysis manuscript](../paper/draft.pdf) has 6 pages including
 references, 22 canonical citations, 3 figures/3 tables, anonymous IEEE formatting and
 AI-use disclosure. [One-page changelog](../paper/changelog.pdf).
+December 4 editorial rewrite explains architecture/method names and replaces
+lab jargon in prose, captions and plot labels. All input hashes, numerical
+macros and plotted values match the previous version; no scientific rerun.
 Build/check: paper/build.ps1; table/figure preparation performs no model
 inference or protected dataset access. Confirmatory Section VI is marked TBD.
 

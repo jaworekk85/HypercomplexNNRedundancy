@@ -99,9 +99,9 @@ def main():
     macros = {}
     methods = ('C_none', 'GRAIL+proj', 'sequential_GRAIL+proj', 'output_fit_then_project', 'C_direct')
     lines = [r'\begin{table*}[t]', r'\centering\footnotesize',
-        r'\caption{Exploratory validation accuracy (\%), means of three parent seeds. Removal is the fraction of quaternion units removed per convolution; $P$ counts actual compact real trainables. Labels correspond to Table~\ref{tab:methods}. $\Delta$ is in-family output fitting minus output fitting followed by projection, in percentage points.}',
+        r'\caption{Accuracy before fine-tuning in quaternion CNN6 (\%): means across three independently trained starting networks. Removal is the fraction of quaternion units removed from each convolution; parameters count stored trainable real coefficients. Methods are defined in Table~\ref{tab:methods}. $\Delta$ is direct structured fit minus fit then project, in percentage points. All results use validation images.}',
         r'\label{tab:zero}', r'\begin{tabular}{llrrrrrrr}', r'\toprule',
-        r'Dataset & Removal & $P$ & Removal only & Recon.--proj. & Seq. recon.--proj. & Output--proj. & In-family & $\Delta$ \\', r'\midrule']
+        r'Dataset & \shortstack{Units\\removed} & Parameters & \shortstack{Removal\\only} & \shortstack{Reconstruct\\then project} & \shortstack{Sequential\\reconstruction} & \shortstack{Fit then\\project} & \shortstack{Direct\\structured fit} & $\Delta$ \\', r'\midrule']
     wins = 0
     for ds in DATASETS:
         for f, count in zip(FRACTIONS, (42034, 19098, 5090)):
@@ -191,17 +191,17 @@ def main():
     for i,ds in enumerate(DATASETS):
         for j,family in enumerate(('QNN','Real CNN')):
             ax=axes[i,j]
-            for key,method,label in [('direct','C_direct','Output fit'),('grail','GRAIL+proj','Reconstruct + project' if family=='QNN' else 'Official GRAIL'),('none','C_none','Removal only')]:
+            for key,method,label in [('direct','C_direct','Direct fit'),('grail','GRAIL+proj','Reconstruct then project' if family=='QNN' else 'Reconstruction (GRAIL)'),('none','C_none','Removal only')]:
                 if family=='QNN': series=[zero(ds,.5,method),repaired(ds,.5,method)]
                 else:
                     m={'C_direct':'sequential_dense_direct','GRAIL+proj':'official_GRAIL','C_none':'C_none'}[method]
                     series=[values(real,dataset=ds,Q_equivalent_removal=.5,method=m,budget=b,BN_recipe='normal_BN') for b in (0,30)]
                 ax.errorbar([0,30],[st.mean(s) for s in series],yerr=[st.stdev(s) for s in series],
                     color=colors[key],marker='o',capsize=3,linewidth=1.5,label=label)
-            ax.set_title(('CIFAR-10' if ds=='cifar' else 'EuroSAT')+' / '+family,fontsize=9)
+            ax.set_title(('CIFAR-10' if ds=='cifar' else 'EuroSAT')+' / '+('Quaternion CNN6' if family=='QNN' else 'Real CNN6'),fontsize=9)
             ax.set_xticks([0,30],['0','30']);ax.set_xlim(-2,32);ax.grid(alpha=.2)
             if j==0:ax.set_ylabel('Validation accuracy (%)')
-            if i==1:ax.set_xlabel('Repair epochs')
+            if i==1:ax.set_xlabel('Fine-tuning epochs')
             if i==0:ax.legend(fontsize=7,loc='lower right')
     fig.savefig(HERE/'ranking.pdf',metadata={'Creator':'Audited table postprocessing','CreationDate':None,'ModDate':None});plt.close(fig)
 
@@ -212,8 +212,8 @@ def main():
         ('C_none','Removal only','#777777','s'),
         ('GRAIL+proj','Reconstruction','#2166ac','o'),
         ('sequential_GRAIL+proj','Sequential reconstruction','#7851a9','^'),
-        ('C_direct','Output fit','#b84032','X'),
-        ('A6','No readout fit (A6)','#19846b','D')]
+        ('C_direct','Direct fit','#b84032','X'),
+        ('A6','Keep classifier (A6)','#19846b','D')]
     fig,axes=plt.subplots(2,2,figsize=(7.1,3.8),sharex=True,sharey='row',layout='constrained')
     for i,ds in enumerate(DATASETS):
         for j,family in enumerate(('QNN','Real CNN')):
@@ -240,10 +240,10 @@ def main():
                     'seeds':list(SEEDS),'accuracy_0_per_seed_pct':pair[0],
                     'accuracy_30_per_seed_pct':pair[1],'mean_0_pct':x,'mean_30_pct':y,
                     'sd_0_pp':sx,'sd_30_pp':sy,'actual_real_parameters':19098})
-            ax.set_title(('CIFAR-10' if ds=='cifar' else 'EuroSAT')+' / '+family,fontsize=9)
+            ax.set_title(('CIFAR-10' if ds=='cifar' else 'EuroSAT')+' / '+('Quaternion CNN6' if family=='QNN' else 'Real CNN6'),fontsize=9)
             ax.set_xlim(0,100);ax.set_xticks([0,25,50,75,100]);ax.grid(alpha=.18)
-            if j==0:ax.set_ylabel('30-epoch accuracy (%)')
-            if i==1:ax.set_xlabel('0-epoch accuracy (%)')
+            if j==0:ax.set_ylabel('After 30 epochs\naccuracy (%)')
+            if i==1:ax.set_xlabel('Accuracy before fine-tuning (%)')
     handles,labels=axes[0,0].get_legend_handles_labels()
     fig.legend(handles,labels,loc='outside lower center',ncols=3,fontsize=7.5)
     fig.savefig(HERE/'two_endpoints.pdf',metadata={'Creator':'Audited endpoint-table postprocessing','CreationDate':None,'ModDate':None});plt.close(fig)
@@ -252,14 +252,14 @@ def main():
     def box(x,y,w,text,color):
         ax.add_patch(FancyBboxPatch((x,y),w,.72,boxstyle='round,pad=0.07',facecolor=color,edgecolor='#555555',linewidth=.8))
         ax.text(x+w/2,y+.36,text,ha='center',va='center',fontsize=8)
-    box(.08,1.1,1.6,'Retained whole\nquaternion units','#eeeeee')
-    box(2.2,1.95,2.1,'Reconstruct features\nthen fold consumer','#e7eff8')
-    box(5.0,1.95,1.85,'Project weights\ninto Hamilton family','#e7eff8')
-    box(2.2,.15,4.45,'Fit consumer outputs directly\ninside the Hamilton family','#f8e6e2')
-    box(7.5,1.1,2.2,'Same compact model\n0 vs. 30 repair epochs','#eeeeee')
+    box(.08,1.1,1.6,'Retained groups\nof four channels','#eeeeee')
+    box(2.2,1.95,2.1,'Reconstruct features\nupdate next layer','#e7eff8')
+    box(5.0,1.95,1.85,'Enforce quaternion\nweight pattern','#e7eff8')
+    box(2.2,.15,4.45,'Fit outputs of next layer\nwith quaternion constraints','#f8e6e2')
+    box(7.5,1.1,2.2,'Same smaller network\nbefore / after tuning','#eeeeee')
     for x0,y0,x1,y1 in [(1.75,1.46,2.15,2.3),(1.75,1.46,2.15,.51),(4.38,2.3,4.92,2.3),(6.73,2.3,7.44,1.46),(6.73,.51,7.44,1.46)]:
         ax.annotate('',xy=(x1,y1),xytext=(x0,y0),arrowprops={'arrowstyle':'->','color':'#444444','linewidth':1})
-    ax.text(5,-.35,'Sequential variants update earlier compressed activations',ha='center',fontsize=7.5)
+    ax.text(5,-.35,'Sequential fitting uses features from already compressed layers',ha='center',fontsize=7.5)
     fig.savefig(HERE/'concept.pdf',bbox_inches='tight',metadata={'CreationDate':None,'ModDate':None});plt.close(fig)
 
     canonical=entries((ROOT/'references.bib').read_text(encoding='utf-8'))

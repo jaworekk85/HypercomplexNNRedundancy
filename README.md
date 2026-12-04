@@ -1,22 +1,27 @@
 # HypercomplexNNRedundancy
 
-Research toward IJCNN 2027 on compression and adaptation of quaternion neural networks.
-Updated 2026-12-02.
+Research toward the International Joint Conference on Neural Networks (IJCNN) 2027
+on compression and adaptation of quaternion networks. Updated 2026-12-04.
 
 ## Where we stand
 
 We are developing an analysis paper: does good accuracy immediately after
-compression predict good accuracy after repair? Existing QNN results show ranking
-reversals. Fitting inside the Hamilton family versus projecting afterwards is a
-secondary result. These are exploratory findings, not a new-method claim.
+compression predict good accuracy after additional training? Existing quaternion
+network results show that the ordering of methods can reverse. A second comparison
+studies fitting weights under quaternion constraints versus enforcing them after
+fitting. These are exploratory findings, not a new-method claim.
 
-The final exploratory study, the real-valued CNN6 control, is **complete**;
-[results and audits](results/real_valued_control/REPORT.md). At medium/strong
-compression the ranking reverses in real CNNs too; mild compression with frozen
-BN is an exception. This broadens the phenomenon beyond Hamilton layers.
+The ordinary real-valued network comparison is **complete**;
+[results and audits](results/real_valued_control/REPORT.md). The ranking also
+reverses at medium/strong compression, with exceptions at mild compression.
+The [residual-network and classifier comparison](results/repair_replication/REPORT.md)
+is complete too. It tests a deeper architecture and the A6 variant, which keeps
+the inherited final classifier during compensation and trains it afterwards.
 
-The [current article](paper/draft.pdf) is built: **5 pages including
-references**, anonymous IEEE format. [One-page changelog](paper/changelog.pdf).
+The [current article](paper/draft.pdf) is built: **6 pages including
+references**, anonymous conference format. The December 4 rewrite explains names
+and notation for readers with basic machine-learning knowledge.
+[One-page changelog](paper/changelog.pdf).
 The [confirmatory protocol](docs/CONFIRMATORY_PROTOCOL_PROPOSAL.md) remains
 **DRAFT**. Idea cutoff:10January2027; [IDEAS](IDEAS.md) tracks validation-only
 exploration. No freeze/run or CIFAR-10.1/SVHN download/loading before approval

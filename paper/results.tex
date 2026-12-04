@@ -1,10 +1,10 @@
 \begin{table*}[t]
 \centering\footnotesize
-\caption{Exploratory validation accuracy (\%), means of three parent seeds. Removal is the fraction of quaternion units removed per convolution; $P$ counts actual compact real trainables. Labels correspond to Table~\ref{tab:methods}. $\Delta$ is in-family output fitting minus output fitting followed by projection, in percentage points.}
+\caption{Accuracy before fine-tuning in quaternion CNN6 (\%): means across three independently trained starting networks. Removal is the fraction of quaternion units removed from each convolution; parameters count stored trainable real coefficients. Methods are defined in Table~\ref{tab:methods}. $\Delta$ is direct structured fit minus fit then project, in percentage points. All results use validation images.}
 \label{tab:zero}
 \begin{tabular}{llrrrrrrr}
 \toprule
-Dataset & Removal & $P$ & Removal only & Recon.--proj. & Seq. recon.--proj. & Output--proj. & In-family & $\Delta$ \\
+Dataset & \shortstack{Units\\removed} & Parameters & \shortstack{Removal\\only} & \shortstack{Reconstruct\\then project} & \shortstack{Sequential\\reconstruction} & \shortstack{Fit then\\project} & \shortstack{Direct\\structured fit} & $\Delta$ \\
 \midrule
 CIFAR-10 & 25\% & 42,034 & 30.07 & 42.07 & 61.50 & 61.73 & 68.10 & +6.37 \\
 CIFAR-10 & 50\% & 19,098 & 11.17 & 13.23 & 39.60 & 41.37 & 50.90 & +9.53 \\

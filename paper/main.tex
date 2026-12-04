@@ -3,167 +3,177 @@
 \documentclass[conference,letterpaper,10pt]{IEEEtran}
 \usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
 \usepackage[hidelinks]{hyperref}
-\newcommand{\HH}{\mathbb{H}}
-\newcommand{\RR}{\mathbb{R}}
 \newcommand{\aidraft}{\par\noindent{\footnotesize\textit{Drafting assistance:}~\cite{OpenAI2026Codex}.}\par}
 \input{numbers}
-\title{Function Recovery and Fine-Tuning\\in Compressed Quaternion CNNs}
+\title{Function Recovery and Fine-Tuning\\in Compressed Quaternion Convolutional Networks}
 \author{\IEEEauthorblockN{Anonymous Authors}}
 \begin{document}
 \maketitle
 \begin{abstract}
-In post-training compression of quaternion CNNs, compensation that best preserves function without fine-tuning can finish below plain removal after repair. We observe this dissociation in an exploratory validation study on CIFAR-10 and four-band EuroSAT. At half-width removal, direct Hamilton-constrained output fitting gives the strongest initial recovery but finishes at \CifarDirectThirty\% versus \CifarRemovalThirty\% for removal only on CIFAR-10, and \EuroDirectThirty\% versus \EuroRemovalThirty\% on EuroSAT. The post-repair reversal is large in CNN6 and small relative to parent variability in quaternion ResNet-20. Parameter-matched real CNNs show the same dissociation, so Hamilton constraints are not necessary for it. In-family fitting outperforms fitting freely and projecting afterwards in \StructureWins{} of six dataset--compression means. A practical variant, A6, omits readout compensation. Across the five half-removal settings with normal BN in quaternion CNN6, real CNN6 and quaternion ResNet-20, it combines strong initial recovery with repaired means no more than one point below removal. This is exploratory evidence pending confirmatory non-inferiority testing. Our controlled comparisons distinguish same-mask removal-only recovery, Hamilton structure handling and the A6 strategy. \textit{Drafting assistance:}~\cite{OpenAI2026Codex}.
+When a trained neural network is made smaller by removing features, adjusting the remaining weights can recover much of its accuracy without further training. Does the best such adjustment also provide the best starting point for fine-tuning, meaning additional supervised training of the smaller network? We study quaternion convolutional neural networks, whose weights share coefficients across groups of four feature channels. On CIFAR-10 color images and EuroSAT satellite images, the adjustment giving the highest immediate accuracy finishes below removal without adjustment after equal fine-tuning. In our network with six convolutional layers, final accuracies are \CifarDirectThirty\% versus \CifarRemovalThirty\% on CIFAR-10 and \EuroDirectThirty\% versus \EuroRemovalThirty\% on EuroSAT. The difference is smaller in a deeper residual network and comparable to variation across training runs. Ordinary real-valued networks with the same compressed parameter counts also show this reversal. Fitting weights under quaternion constraints gives higher immediate accuracy than fitting freely and then enforcing those constraints in \StructureWins{} of six dataset--compression comparisons. A variant called A6 adjusts convolutional weights but keeps the inherited final classifier. At the half-removal settings, its final mean accuracies are no more than one percentage point below removal while retaining large immediate gains. This practical result remains exploratory pending a planned confirmatory study. \textit{Drafting assistance:}~\cite{OpenAI2026Codex}.
 \end{abstract}
 
 \section{Introduction}
 \aidraft
-Quaternion CNNs couple four real components through Hamilton multiplication, sharing coefficients across a structured real kernel~\cite{GaudetMaida2018DeepQuaternion}. This coupling offers an economical representation, but it also constrains how a compressed network can compensate for deleted features. Removing an entire quaternion unit retains the algebraic organization while reducing the physical architecture. The next consumer must then operate on fewer inputs using the same structured kernel family.
+Convolutional neural networks (CNNs) learn feature maps, also called channels, that help classify images. \emph{Channel pruning} makes a trained network smaller by removing selected channels and their associated weights. Removing features changes the inputs received by later layers, so accuracy can fall sharply. Two common responses are to adjust the surviving weights to reproduce the original network's behavior, or to continue training the smaller network. We call the first step \emph{compensation} and the second \emph{fine-tuning}.
 
-Existing quaternion compression studies emphasize targeted regularization, filter removal, fine-tuning and knowledge distillation~\cite{Vecchi2020,Singh2026}. A complementary line reconstructs removed contributions and folds the correction into surviving weights~\cite{Kim2020,GRAIL2026,Saukh2026CutLessFoldMore}. Immediate recovery and subsequent fine-tuning can rank methods differently, as already illustrated by POEM's real-valued comparisons~\cite{KammaWada2025POEM}. The question here is whether compensation helps a physically compact quaternion network relative to plain removal under an identical repair budget.
+Quaternion networks process groups of four real feature channels using Hamilton multiplication, a fixed rule that ties together the weights acting on those components~\cite{GaudetMaida2018DeepQuaternion}. Keeping this rule during compression restricts the available weight adjustments. Existing quaternion compression work studies regularization, channel removal, fine-tuning and knowledge distillation---training a smaller network to mimic a larger network's predictions~\cite{Vecchi2020,Singh2026}. For ordinary real-valued networks, compensation methods reconstruct removed contributions and incorporate the correction into the remaining weights~\cite{Kim2020,GRAIL2026,Saukh2026CutLessFoldMore}.
 
-We study this question using the same parent, removal mask, compact architecture and paired training streams for each comparison. The best zero-shot compensation in the principal comparison finishes below plain removal. At half-width removal, direct fitting reaches \CifarDirectThirty\% versus \CifarRemovalThirty\% after repair on CIFAR-10, and \EuroDirectThirty\% versus \EuroRemovalThirty\% on EuroSAT. Retaining more inherited function can therefore be worse than applying no compensation under this recipe. We use \emph{repairability} operationally for accuracy after this fixed training budget. Reconstruction followed by projection also finishes above direct fitting.
+Good accuracy immediately after compensation does not guarantee the best result after fine-tuning. \emph{Pruning with Output Error Minimization} (POEM) selects channels and adjusts surviving weights using layer-output error. It already reports a reversal between methods before and after fine-tuning~\cite{KammaWada2025POEM}. Our question is more specific: does compensation help relative to \emph{removing the same channels without compensation}, when both smaller networks receive the same additional training?
 
-The mean reversal also appears in parameter-matched real CNNs and, at a much smaller scale within parent variability, in quaternion ResNet-20. Hamilton structure is not necessary for it. Our distinguishing evidence comprises the same-mask removal-only control, a matched Hamilton structure comparison and A6: compensating convolutional consumers while leaving the readout inherited. POEM's earlier generic ranking reversal remains explicit prior art~\cite{KammaWada2025POEM}.
+We compare variants derived from each of three independently trained starting networks per dataset. They remove identical channels and use the same image order and random image transformations during fine-tuning. In our architecture with \emph{six convolutional layers}, called CNN6, the strongest immediate compensation finishes below removal alone: \CifarDirectThirty\% versus \CifarRemovalThirty\% on CIFAR-10 and \EuroDirectThirty\% versus \EuroRemovalThirty\% on EuroSAT. A deeper quaternion network shows a smaller difference, within variation across training runs. Real-valued networks also show the reversal, so it does not require quaternion weight constraints.
 
 Our contributions are:
 \begin{itemize}
-\item an exploratory same-mask study of CNN6 and residual quaternion networks in which the strongest measured zero-shot compensation finishes below removal only after equal-budget repair;
-\item a real-valued control with exactly matched compact parameter counts that shows the broader scope of the ranking reversal;
-\item a matched structural comparison showing when fitting inside the Hamilton family improves zero-shot accuracy over projection after an unrestricted fit.
-\item an exploratory practical strategy, A6, combining strong zero-shot recovery with repaired means no more than one point below removal across the tested normal-BN half-removal CNN6-QNN, real CNN6 and quaternion ResNet-20 settings; QNN confirmation awaits H3.
+\item a controlled comparison showing that immediate accuracy and accuracy after equal fine-tuning can favor different ways of compressing quaternion networks;
+\item real-valued comparison networks with the same compressed parameter counts, showing that the reversal extends beyond quaternion layers;
+\item a comparison of fitting weights under quaternion constraints with fitting freely and then enforcing those constraints;
+\item an exploratory practical variant, A6, that keeps strong immediate recovery while its final means remain within one point below removal at the tested half-removal settings. Formal confirmation of this quaternion-network claim is planned.
 \end{itemize}
 
 \section{Related Work}
 \aidraft
-\textbf{Quaternion networks and compression.}
-Quaternion layers impose a specific coefficient-sharing pattern rather than independent real kernels~\cite{GaudetMaida2018DeepQuaternion}. Targeted regularization compresses deep-quaternion networks~\cite{Vecchi2020}, while quaternion filter-pruning work combines removal with fine-tuning and output distillation~\cite{Singh2026}. The latter also reports ordinary fine-tuning outperforming pruning with distillation in its inspected preprint. We examine label-free linear compensation followed by matched supervised repair under Hamilton-constrained deployment.
+\textbf{Quaternion network compression.}
+Quaternion layers reuse coefficients according to a fixed algebraic pattern~\cite{GaudetMaida2018DeepQuaternion}. Vecchi et al. compress these networks using regularization~\cite{Vecchi2020}. Singh et al. compare quaternion channel pruning, fine-tuning and knowledge distillation~\cite{Singh2026}; their inspected preprint also finds cases where ordinary fine-tuning outperforms fine-tuning with distillation. We study weight compensation followed by the same supervised fine-tuning for every comparison variant.
 
-\textbf{Compensation and recovery.}
-Response reconstruction is established in channel pruning~\cite{He2017ChannelPruning}. Data-free pruning exploits neuron redundancy~\cite{SrinivasBabu2015DataFree}; neuron merging transfers removed contributions to surviving connections~\cite{Kim2020}. GRAIL folds calibration-based feature reconstruction into consumers and describes sequential recalibration for transformers~\cite{GRAIL2026}. Our nonsequential baseline follows its official vision implementation; sequential fitting is a generic ingredient. CORP also derives closed-form affine/logit compensation, using independent fits from parent activations~\cite{Zhang2026CORP}. \emph{Cut Less, Fold More} analyzes projection geometry and reports folding retaining its accuracy advantage through short fine-tuning~\cite{Saukh2026CutLessFoldMore}.
+\textbf{Recovering accuracy after removal.}
+Reconstructing layer responses is established in channel pruning~\cite{He2017ChannelPruning}. Data-free pruning uses redundancy in network weights~\cite{SrinivasBabu2015DataFree}, while neuron merging transfers removed contributions to surviving connections~\cite{Kim2020}. GRAIL is a published method that fits a linear map from retained features to original features and incorporates it into the next layer's weights~\cite{GRAIL2026}. It also describes fitting layers in sequence, using the already compressed earlier layers; our comparison includes this established ingredient. CORP, \emph{Closed-Form One-shot Representation-Preserving Structured Pruning}, similarly derives linear corrections from a small unlabeled sample~\cite{Zhang2026CORP}. \emph{Cut Less, Fold More} studies how merging features changes approximation error and reports accuracy advantages that survive short fine-tuning~\cite{Saukh2026CutLessFoldMore}.
 
-Few-sample methods include mergeable linear alignment in FSKD~\cite{Li2020FSKD} and limited-data distillation with label refinement in CURL~\cite{Luo2020CURL}.
+Other methods use a small sample to align layer outputs~\cite{Li2020FSKD} or combine pruning with limited-data distillation~\cite{Luo2020CURL}. Repeating training from a fresh initialization can also change the interpretation of pruning results~\cite{Liu2019RethinkingPruning}. In large language models, reducing reconstruction error can overfit calibration data~\cite{Shin2024ReconstructionPitfalls}, while local reconstruction can compete with additional training~\cite{Wagner2026FreeLunch}. These studies and POEM motivate our two evaluations: immediately after compression and after equal fine-tuning. Our distinguishing evidence is the same-channel removal-only control, the quaternion constraint comparison and A6. Work on repairing permuted networks also shows that normalization statistics matter~\cite{Jordan2023REPAIR}; we examine one fixed intervention that holds these statistics constant.
 
-\textbf{Reconstruction versus later performance.}
-POEM already contains a before/after fine-tuning reversal between reconstruction methods~\cite{KammaWada2025POEM}; its compression-allocation comparison differs from our fixed-mask removal-only control. Liu et al. establish the importance of architecture and fresh-training baselines~\cite{Liu2019RethinkingPruning}. In LLM pruning, reconstruction can overfit calibration data~\cite{Shin2024ReconstructionPitfalls}, while local reconstruction can compete with end-to-end retraining~\cite{Wagner2026FreeLunch}. These findings motivate our controlled two-endpoint study in QNNs. Normalization also affects inherited behavior~\cite{Jordan2023REPAIR}; we use one fixed frozen-BN intervention.
-
-\section{Setup and Compensation}
+\section{Networks and Compression Methods}
 \aidraft
-\subsection{Quaternion layers and physical removal}
-A quaternion coefficient $q=a+bi+cj+dk$ induces a signed real block with four independent coefficients. Across input--output unit pairs and spatial offsets these blocks form a linear kernel family $\mathcal H$. A free real block has sixteen independent entries. We count the actual learned real coefficients, including BN affine parameters and the real-valued classifier; expanded Hamilton kernels are derived tensors.
+\subsection{Quaternion weights and smaller architectures}
+A quaternion has four real components, $q=a+bi+cj+dk$. In our convolution, these coefficients determine the real block
+\begin{equation}
+\begin{pmatrix}
+a&-b&-c&-d\\ b&a&d&-c\\ c&-d&a&b\\ d&c&-b&a
+\end{pmatrix}.
+\end{equation}
+Thus a block connecting four input components to four output components learns four coefficients, compared with sixteen independent coefficients in an ordinary real layer. We write $\mathcal H$ for the set of kernels following this Hamilton pattern. A \emph{quaternion unit} is a group of four feature channels; we remove entire units. Layers are rebuilt with smaller dimensions, reducing the actual number of stored trainable coefficients.
 
-The parents are six-convolution CNNs with three pooling/dropout blocks, component-wise BN/ReLU and a real classifier. CIFAR-10~\cite{Krizhevsky2009} uses RGB embedded as $(0,R,G,B)$; EuroSAT~\cite{Helber2019EuroSAT} uses four spectral bands. We physically remove whole quaternion units from every convolution using the sum of absolute BN scales across their four components. Both compensation pipelines share masks, compact architecture, parent seed and training streams. Three parent seeds are used per dataset.
+CNN6 contains three blocks, each with two convolutions, followed by spatial pooling and dropout. Pooling reduces spatial resolution; dropout randomly disables features during training. Each convolution uses batch normalization, which rescales features using estimated means and variances, and the rectified linear unit (ReLU), which sets negative values to zero. A final real-valued classifier maps the averaged features to class scores. The number 6 counts convolutional layers only, excluding this classifier.
 
-Removal fractions $25/50/75\%$ yield $42{,}034/19{,}098/5{,}090$ compact real trainables from $73{,}898$ in each quaternion parent. These are unit-removal fractions, not parameter-saving percentages. Real controls use independently chosen scalar widths giving exactly the same three compact counts. Their parent widths and training trajectories differ from those of the quaternion models.
+CIFAR-10 contains color images from ten classes~\cite{Krizhevsky2009}. Its red, green and blue (RGB) values enter quaternion networks as $(0,R,G,B)$. EuroSAT contains satellite images for land-cover classification~\cite{Helber2019EuroSAT}; we use near-infrared, red, green and blue bands as the four components. Ordinary real-valued comparison networks receive the same image information.
 
-All current results are \textbf{exploratory validation results}. The calibration set contains $500$ images; another $500$ form a held-out calibration set for reconstruction measurement. Validation contains $1{,}000$ images per dataset. Parent mean validation accuracies are \CifarParent\% on CIFAR-10 and \EuroParent\% on EuroSAT. Compensation uses no calibration labels. Fine-tuning uses the original labeled training split. No new test inference was performed for the comparisons reported here.
+For each convolution, we rank quaternion units by the sum of absolute batch-normalization scale coefficients across their four components. All methods retain the same units for a given starting network. Removing $25/50/75\%$ of units gives $42{,}034/19{,}098/5{,}090$ trainable real coefficients from $73{,}898$ in the full quaternion CNN6. Unit-removal percentages therefore differ from parameter savings. Real-valued comparison networks have exactly the same compressed parameter counts, with their own channel widths and training runs.
 
-A residual replication uses three existing, historically validation-selected quaternion ResNet-20 parents on CIFAR-10~\cite{He2016ResNet}. We halve the internal quaternion width in each residual block using the same BN-magnitude rule, leaving residual outputs, shortcuts and classifier width unchanged. This gives \ResnetCompactParams{} real trainables from \ResnetParentParams{} (\ResnetSaving\% savings), a different removal topology from CNN6. Direct fitting also compensates the unchanged-width classifier for propagated feature changes; A6 restores its inherited weights. All surviving parameters remain trainable during repair.
+We also use quaternion ResNet-20, a residual network with nineteen convolutions and a final classifier~\cite{He2016ResNet}. Residual connections add earlier features to later outputs. We halve only the internal width of each residual block, leaving these connections and block outputs unchanged. The resulting models have \ResnetCompactParams{} trainable coefficients versus \ResnetParentParams{} before compression, a \ResnetSaving\% saving. These three existing starting networks were previously selected by validation loss. Their removal pattern differs from compressing all six CNN6 convolutions.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.95\textwidth]{concept.pdf}
-\caption{Two routes to the same physically compact quaternion architecture. Reconstruction followed by folding and projection preserves the deployed family after an unrestricted intermediate fit. Direct output fitting imposes that family during optimization. Sequential variants update the compressed prefix before fitting the next consumer. Both zero-shot and repaired endpoints are evaluated.}
-\label{fig:concept}
-\end{figure*}
+\subsection{Data and comparisons}
+All current results are \textbf{exploratory validation results}, based on three independently trained starting networks per dataset and architecture. We report means and sample standard deviations across these runs. Each dataset provides $500$ calibration images for fitting compensation, $500$ separate images for checking reconstruction error, and $1{,}000$ validation images for accuracy. Compensation uses no image labels; fine-tuning uses the original labeled training split. Full quaternion CNN6 mean accuracies are \CifarParent\% on CIFAR-10 and \EuroParent\% on EuroSAT. These comparisons perform no new test-set evaluation.
 
-\subsection{Feature reconstruction and output fitting}
-Write parent inputs as $X$, retained inputs as $Z$, and parent consumer outputs as $Y=XW^\top$. Feature reconstruction solves
+\subsection{Reconstructing features or fitting layer outputs}
+We describe the fully connected case first. Let $X$ contain original input features, $Z$ the retained features, and $W$ the original next-layer weights, so its outputs are $Y=XW^\top$. Each row corresponds to one observation. Linear reconstruction finds a map $A$:
 \begin{equation}
 A^*=\arg\min_A\|ZA-X\|_F^2+\lambda\|A\|_F^2.
 \label{eq:reconstruct}
 \end{equation}
-Folding gives $WA^{*\top}$; the deployed quaternion consumer is its Frobenius projection $\Pi_{\mathcal H}(WA^{*\top})$. The sequential version replaces the retained parent inputs with activations of the already compressed prefix, fitting consumers in network order.
+Here $\|\cdot\|_F^2$ is the sum of squared matrix entries and $\lambda>0$ penalizes large coefficients. Replacing the next layer's weights by $WA^{*\top}$ incorporates the reconstruction without adding a separate layer. We then project these weights onto $\mathcal H$: choose the valid Hamilton kernel closest in squared weight distance. This is the \emph{reconstruct then project} method, adapted from GRAIL. Convolutions use a shared channel reconstruction at each spatial offset.
 
-Direct output fitting instead solves
+\emph{Direct structured fitting} instead adjusts the next layer to reproduce its original outputs:
 \begin{equation}
 V^*=\arg\min_{V\in\mathcal H}\|\widetilde ZV^\top-Y\|_F^2
 +\lambda\|V-V_0\|_F^2,
 \label{eq:direct}
 \end{equation}
-where $\widetilde Z$ comes from the current compact prefix and $V_0$ is the reconstruction-based initialization. The convolutional equations use unfolded patches. The real classifier remains unconstrained. Ridge scaling is fixed to $10^{-3}$ times the mean Gram diagonal using the registered coordinate convention. Reconstruction and output fitting regularize different variables; their comparison concerns the complete specified procedures.
+The inputs $\widetilde Z$ come from the already compressed earlier layers; $V_0$ is the reconstruct-then-project initialization. Layers are fitted in order from input to output. This \emph{sequential fitting} accounts for changes caused by earlier compression. Convolutional output fitting uses local image patches and targets outputs before batch normalization. The final classifier has ordinary real weights, without Hamilton constraints. Its bias remains inherited during fitting.
+
+The penalty coefficient $\lambda$ is fixed at $10^{-3}$ times the average diagonal entry of the matrix in the linear system being solved. The two procedures penalize different quantities: reconstruction coefficients in Eq.~\eqref{eq:reconstruct}, and weight changes in Eq.~\eqref{eq:direct}. Their overall comparison therefore includes both the fitting objective and its penalty.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.95\textwidth]{concept.pdf}
+\caption{Two ways to initialize the same smaller quaternion network. The upper route reconstructs missing features, incorporates that map into the next layer, then enforces the quaternion weight pattern. The lower route fits the next layer's outputs directly while preserving that pattern. Both are evaluated before fine-tuning and after the same additional training.}
+\label{fig:concept}
+\end{figure*}
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Compensation conditions. All deployed conditions share the same compact quaternion parameter count.}
+\caption{Compared methods. Each row produces the same smaller architecture for a given selection of removed channels. All surviving weights, including the classifier, can subsequently be fine-tuned.}
 \label{tab:methods}
-\begin{tabular}{p{.29\columnwidth}p{.60\columnwidth}}
+\begin{tabular}{p{.34\columnwidth}p{.55\columnwidth}}
 \toprule
-Condition & Consumer construction \\
+Method & Initial weight adjustment \\
 \midrule
-\raggedright Removal only ($C_{\rm none}$) & Delete units; no compensation. \\
-\raggedright Recon.--proj. (GRAIL+proj) & Parent-input reconstruction, fold, Hamilton projection. \\
-\raggedright Seq. recon.--proj. & Reconstruction using the compressed prefix, then projection. \\
-\raggedright Output--proj. (B1a) & Sequential dense output fit, then immediate projection. \\
-\raggedright In-family ($C_{\rm direct}$) & Sequential output fit directly in $\mathcal H$. \\
-\raggedright No readout fit (A6) & Direct fit for convolutional consumers; removal-only real readout. \\
+\raggedright Removal only & Retain surviving weights without compensation. \\
+\raggedright Reconstruct then project & Reconstruct original features, incorporate the correction, enforce quaternion constraints. \\
+\raggedright Sequential reconstruction & Use changed earlier layers when fitting each reconstruction. \\
+\raggedright Fit then project & Fit original layer outputs freely, then enforce quaternion constraints. \\
+\raggedright Direct structured fit & Fit layer outputs under quaternion constraints throughout. \\
+\raggedright Keep classifier (A6) & Use direct fitting for convolutions and inherited classifier weights. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The structural pair compares Eq.~\eqref{eq:direct} with the same sequential output objective fitted freely and projected immediately before proceeding to the next consumer. The pair shares the ridge center and expanded-weight penalty. This isolates the structure-handling step. The output--projection condition is evaluated at zero epochs. Dense unconstrained deployment references are kept in the repository because their larger parameter counts answer a different comparison.
+To isolate the role of constraints, we compare direct structured fitting with \emph{fit then project}. This pair uses the same target outputs, fitting order, initial weights and penalty; only enforcement of the Hamilton pattern differs. Both operate at the same compressed size. The latter is evaluated before fine-tuning only.
 
-\section{Zero-Shot Functional Recovery}
+The experimental label \emph{A6} denotes a variant of direct fitting that restores the complete classifier weights and bias from removal only. Every other weight and normalization value stays identical to direct fitting. The classifier is still trained during later fine-tuning. For ResNet-20 its width is unchanged, so this comparison tests whether adjusting it for changed features from earlier layers helps.
+
+\section{Accuracy Immediately After Compression}
 \aidraft
 \input{results}
-Table~\ref{tab:zero} shows substantial recovery from compensating for removal. At half-width removal, in-family output fitting attains \CifarDirectZero\% on CIFAR-10 and \EuroDirectZero\% on EuroSAT, compared with \CifarGrailZero\% and \EuroGrailZero\% for reconstruction followed by projection. These are gains of \CifarZeroGain{} and \EuroZeroGain{} percentage points at identical deployed sizes.
+Table~\ref{tab:zero} compares accuracy before any additional training. This setting is also called \emph{zero-shot compensation}; it refers to the absence of fine-tuning, not to recognizing new classes. At half removal, direct structured fitting reaches \CifarDirectZero\% on CIFAR-10 and \EuroDirectZero\% on EuroSAT, versus \CifarGrailZero\% and \EuroGrailZero\% for reconstruct then project. The improvements are \CifarZeroGain{} and \EuroZeroGain{} percentage points, meaning absolute differences between accuracies expressed as percentages.
 
-Updating the prefix accounts for a large portion of this gap. Sequential reconstruction raises the corresponding accuracies to \CifarSeq\% and \EuroSeq\%. Fitting outputs freely and projecting reaches \CifarOutProj\% and \EuroOutProj\%. The remaining matched comparison, imposing Hamilton structure during the output fit, reaches \CifarDirectZero\% and \EuroDirectZero\%. Thus sequential fitting, the reconstruction procedure and structure handling make separable contributions to the observed pipeline differences; the final pair specifically matches objective and regularization.
+Sequential reconstruction raises the corresponding accuracies to \CifarSeq\% and \EuroSeq\%. Fit then project reaches \CifarOutProj\% and \EuroOutProj\%; direct structured fitting reaches \CifarDirectZero\% and \EuroDirectZero\%. These comparisons show how the complete procedures differ. Only the final pair holds objective and regularization fixed while changing how quaternion constraints are enforced.
 
-In-family output fitting beats output fitting followed by projection in \StructureWins{} of six dataset--compression means. The exception is the most compressed CIFAR-10 model, where Table~\ref{tab:zero} favors projection after the dense fit. Constrained least squares optimizes its calibration objective over the feasible family; this standard property is not a new optimization principle. Frobenius projection uses weight-space distance instead. Their held-out classification rankings must be measured, making this a structural empirical comparison.
+Direct structured fitting wins that pair in \StructureWins{} of six dataset--removal combinations. The exception is the most compressed CIFAR-10 model. Projection finds nearby weights; direct fitting minimizes output error on calibration images. These are different objectives, and neither guarantees the better classification accuracy on other images. The comparison is empirical rather than a new least-squares principle.
 
-\section{Fine-Tuning Reverses the Ranking}
+\section{Accuracy After Equal Fine-Tuning}
 \aidraft
-All compact weights are repaired with the same low-rate AdamW recipe: initial learning rate $10^{-4}$, cosine decay to $10^{-6}$ over $30$ epochs, batch size $128$ and weight decay $10^{-4}$. The primary endpoint is the fixed final epoch. Data order and augmentation streams are paired within each parent. Normal BN updates running statistics; frozen-BN results use one additional prespecified recipe with running buffers fixed and affine parameters trainable.
+An \emph{epoch} is one pass through the training images. Fine-tuning uses $30$ epochs with the AdamW optimizer, an adaptive gradient method, using learning rate $10^{-4}$ decreasing smoothly by a cosine schedule to $10^{-6}$ and batches of $128$ images. Weight decay, which shrinks weights during training, has coefficient $10^{-4}$. Results use the final epoch. Variants from the same starting network share image order and random image transformations. The main setting updates batch-normalization means and variances during training. A separate fixed comparison holds those statistics constant while still training the normalization scale and offset.
 
-\textbf{Below plain removal.}
-At half-width removal, quaternion direct output fitting finishes at \CifarDirectThirty\% on CIFAR-10, below removal only at \CifarRemovalThirty\%. EuroSAT gives the same ordering: \EuroDirectThirty\% for direct fitting versus \EuroRemovalThirty\% for removal only. The initially strongest compensation therefore is a worse starting point than deletion without compensation under this fixed training budget. Reconstruction--projection reaches \CifarGrailThirty\% and \EuroGrailThirty\%, respectively; its repaired mean exceeds direct fitting at every tested quaternion removal level on both datasets.
+\textbf{Compensation can finish below removal alone.}
+For quaternion CNN6 at half removal, direct fitting finishes at \CifarDirectThirty\% on CIFAR-10 versus \CifarRemovalThirty\% for removal only. EuroSAT gives \EuroDirectThirty\% versus \EuroRemovalThirty\%. Reconstruct then project reaches \CifarGrailThirty\% and \EuroGrailThirty\%, respectively, and exceeds direct fitting at every tested removal level on both datasets. Thus the strongest immediate recovery can be a worse starting point for the specified additional training.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{ranking.pdf}
-\caption{Exploratory validation ranking reversal at the $19{,}098$-parameter compact budget: quaternion CNNs (left) and exactly parameter-matched real CNNs (right). Points show three-parent means with sample SD; normal BN and fixed final $30$-epoch repair. Lines connect endpoints, not observed within-run trajectories. The real-valued reconstruction condition is official nonsequential GRAIL without Hamilton projection.}
+\caption{Accuracy before and after fine-tuning for quaternion and real-valued CNN6 networks with the same compressed count of $19{,}098$ real parameters. Points show means across three starting networks; bars show sample standard deviations. Lines connect the two measured evaluations, not intermediate training results. Batch-normalization statistics update during fine-tuning. The real-valued reconstruction method is the official GRAIL implementation.}
 \label{fig:repair}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\textwidth]{two_endpoints.pdf}
-\caption{Two-endpoint view of exploratory validation accuracy in CNN6 at half-width quaternion removal (19,098 real parameters), using normal BN and parameter-matched real controls. Each point is one method's three-parent mean; horizontal and vertical bars are sample SD at zero and $30$ epochs, respectively. Dashed lines mark the removal-only repaired mean. A6 is included for both quaternion and real CNNs; all plotted endpoints are audited.}
+\caption{Each point compares one method's accuracy before fine-tuning (horizontal axis) with its accuracy after $30$ epochs (vertical axis). Results use the same CNN6 settings as Fig.~\ref{fig:repair}. Bars show sample standard deviations across three starting networks. Dashed lines mark removal-only final accuracy. A6 keeps the inherited classifier during compensation; all its weights are subsequently fine-tuned.}
 \label{fig:two-endpoints}
 \end{figure*}
 
-\textbf{Real-valued control.}
-At the same compact count, sequential dense output fitting on real CIFAR-10 CNNs starts at \RealCifarDirectZero\%, above official GRAIL at \RealCifarGrailZero\%, and finishes at \RealCifarDirectThirty\%, below GRAIL at \RealCifarGrailThirty\%. EuroSAT changes from \RealEuroDirectZero\% versus \RealEuroGrailZero\% to \RealEuroDirectThirty\% versus \RealEuroGrailThirty\%. At medium and strong compression this direction occurs in every tested parent for both BN recipes. Mild compression with frozen BN retains a positive mean direct-fit advantage on both datasets. Hamilton constraints therefore are not necessary for the reversal observed in Fig.~\ref{fig:repair}.
+\textbf{Ordinary real-valued networks show the same reversal.}
+For real CNN6 on CIFAR-10, direct output fitting starts at \RealCifarDirectZero\%, above GRAIL at \RealCifarGrailZero\%, but finishes at \RealCifarDirectThirty\%, below GRAIL at \RealCifarGrailThirty\%. EuroSAT changes from \RealEuroDirectZero\% versus \RealEuroGrailZero\% to \RealEuroDirectThirty\% versus \RealEuroGrailThirty\%. At medium and strong compression this direction occurs in every starting network under both normalization settings. At mild compression with fixed normalization statistics, the mean direct-fit advantage remains positive. Quaternion constraints are therefore not required for the reversal.
 
-\textbf{Readout and normalization interventions.}
-Omitting direct compensation of the real readout (A6) improves repaired quaternion CNN6 accuracy by \HeadMin{}--\HeadMax{} points across the medium/strong dataset means, while lowering their initial mean accuracies. At half-width removal, A6 finishes at \CifarAblatedThirty\% on CIFAR-10 and \EuroAblatedThirty\% on EuroSAT. Real CNN6 gives \RealCifarAblatedThirty\% and \RealEuroAblatedThirty\%, respectively. Together with ResNet-20, all five half-removal settings with normal BN combine substantial zero-shot gains over removal with repaired means above removal minus one point. This descriptive pattern motivates A6 as the practical candidate for H3. Figure~\ref{fig:two-endpoints} shows the CNN6 endpoints. Freezing BN improves full direct fitting by \BNMin{}--\BNMax{} points but leaves a deficit against reconstruction--projection.
+\textbf{Keeping the inherited classifier helps.}
+A6 improves final quaternion CNN6 accuracy over full direct fitting by \HeadMin{}--\HeadMax{} points across the medium/strong dataset means, while lowering immediate accuracy. At half removal it finishes at \CifarAblatedThirty\% and \EuroAblatedThirty\% on CIFAR-10 and EuroSAT; real CNN6 gives \RealCifarAblatedThirty\% and \RealEuroAblatedThirty\%. Including ResNet-20, all five half-removal settings have large immediate gains over removal and final means above removal minus one point. This observation motivates A6 as a practical candidate. Holding normalization statistics fixed improves full direct fitting by \BNMin{}--\BNMax{} points but leaves it below reconstruct then project.
 
-\textbf{Residual-architecture replication.}
-Table~\ref{tab:resnet} extends the same-mask comparison to quaternion ResNet-20. Its post-repair reversal is small: direct fitting's mean deficit against removal is \ResnetRemovalDeficit{} points, within the paired between-parent SD of \ResnetPairedGapSD{} points. Quaternion CNN6 deficits are larger, \CifarRemovalDeficit{} and \EuroRemovalDeficit{} points on CIFAR-10 and EuroSAT. ResNet direct fitting finishes below removal in \ResnetBelowRemovalSeeds{} of three parents and below reconstruction--projection in all three. A6 retains strong initial recovery and finishes near removal. The architectural extension thus supports a weaker, more variable reversal than CNN6.
+\textbf{The residual network has a smaller difference.}
+In quaternion ResNet-20 (Table~\ref{tab:resnet}), the mean direct-fit deficit against removal is \ResnetRemovalDeficit{} points. The standard deviation of this paired difference across starting networks is \ResnetPairedGapSD{} points: the effect is small relative to run-to-run variation. Quaternion CNN6 deficits are larger, \CifarRemovalDeficit{} and \EuroRemovalDeficit{} points. ResNet direct fitting finishes below removal in \ResnetBelowRemovalSeeds{} of three runs and below reconstruct then project in all three. A6 retains strong immediate recovery and finishes near removal.
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Exploratory CIFAR-10 validation on quaternion ResNet-20: three-parent means $\pm$ sample SD (\%), 50\% internal-unit removal, \ResnetCompactParams{} compact real trainables, normal BN.}
+\caption{Quaternion ResNet-20 on CIFAR-10 after removing half the internal units: \ResnetCompactParams{} trainable real parameters. Accuracy (\%) is mean $\pm$ sample standard deviation across three starting networks, with normalization statistics updated during fine-tuning.}
 \label{tab:resnet}
 \begin{tabular}{lcc}
 \toprule
-Condition & 0 epochs & 30 epochs \\
+Method & Before tuning & After 30 epochs \\
 \midrule
 Removal only & $\ResnetRemovalZero\pm\ResnetRemovalZeroSD$ & $\ResnetRemovalThirty\pm\ResnetRemovalThirtySD$ \\
-Recon.--proj. & $\ResnetGrailZero\pm\ResnetGrailZeroSD$ & $\ResnetGrailThirty\pm\ResnetGrailThirtySD$ \\
-In-family fit & $\ResnetDirectZero\pm\ResnetDirectZeroSD$ & $\ResnetDirectThirty\pm\ResnetDirectThirtySD$ \\
-No readout fit & $\ResnetAblatedZero\pm\ResnetAblatedZeroSD$ & $\ResnetAblatedThirty\pm\ResnetAblatedThirtySD$ \\
+Reconstruct then project & $\ResnetGrailZero\pm\ResnetGrailZeroSD$ & $\ResnetGrailThirty\pm\ResnetGrailThirtySD$ \\
+Direct structured fit & $\ResnetDirectZero\pm\ResnetDirectZeroSD$ & $\ResnetDirectThirty\pm\ResnetDirectThirtySD$ \\
+Keep classifier (A6) & $\ResnetAblatedZero\pm\ResnetAblatedZeroSD$ & $\ResnetAblatedThirty\pm\ResnetAblatedThirtySD$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Confirmatory Replication: TBD}
+\section{Planned Confirmatory Study}
 \aidraft
-\textbf{Planned, not run.} The DRAFT specifies ten new quaternion CNN6 parents per domain, half-width removal, CIFAR-10.1 v6 replication under mild shift~\cite{Recht2018CIFAR101} and a separate SVHN task~\cite{Netzer2011SVHN}. Formal testing follows H1~$\to$~H3~$\to$~H2. CNN6-only H1 requires opposite direct-fit versus reconstruction--projection advantages above one point before/after repair, with all four domain--endpoint lower bounds passing an intersection--union rule. If H1 passes, H3 tests A6 superiority to removal initially and non-inferiority after repair with a one-point margin. Only if both pass is H2's zero-epoch structural contrast tested; blocked tests remain descriptive. ResNet-20 is proposed only as an additional CIFAR-10.1 H3 arm, never part of H1 or H2, subject to approval before freeze. A prespecified SVHN quality gate permits its invalidation without retuning. Freeze requires approval after January 10, 2027.
+\textbf{Results to be determined (TBD); not run.} The draft protocol specifies ten new independently trained quaternion CNN6 networks per task. CIFAR-10.1 v6 provides separately collected images similar to CIFAR-10~\cite{Recht2018CIFAR101}. Street View House Numbers (SVHN) is a separate digit-recognition task~\cite{Netzer2011SVHN}. The tests are evaluated in the order H1~$\to$~H3~$\to$~H2; a later test is formal only if every preceding test passes.
+
+H1 compares direct structured fitting with reconstruct then project: the former must lead by more than one point before fine-tuning and the latter after it, on both datasets. H3 asks whether A6 beats removal initially and is \emph{non-inferior} afterwards: no more than one point worse. Each comparison's one-sided $95\%$ lower confidence bound must exceed its required margin. Bounds are obtained by resampling starting networks and images together across methods. H2 then tests whether direct structured fitting beats fit then project before tuning. ResNet-20 is proposed only for H3 on CIFAR-10.1, not H1 or H2. A prespecified validation-quality rule can invalidate the whole SVHN task; tests then concern CIFAR-10.1 only, without retuning. Approval and fixing the final protocol are planned after January 10, 2027.
 
 \section{Discussion and Limitations}
 \aidraft
-Both inherited function and fixed-budget recovery should be evaluated against plain removal, with structure handling measured separately. One mechanism hypothesis is that a large, ill-conditioned readout fit amplifies sensitivity to batch-statistic BN; the interventions do not establish it. Measurements are exploratory validation from three parents per setting; ResNet parents were historically validation-selected. A6's one-point descriptive pattern concerns half removal: at stronger CIFAR-10 compression its deficit reaches \AblatedStrongCifarDeficit{} points. Point means and SD do not establish non-inferiority; H3 is pending. Earlier studies used official tests and confirmatory replication has not run. Real controls differ in parent widths, masks and trajectories despite matching compact counts. Selection, calibration size and finite-budget training limit scope; isolated loss effects, ultimate optimization and an algebra-only causal interpretation remain open.
+Compensation should be evaluated both immediately and after equal fine-tuning, against removal of the same channels without adjustment. We suspect that fitting the final classifier can produce large weights that amplify changes in feature statistics during training; the current interventions do not establish this mechanism. All measurements are exploratory validation results from three starting networks per setting; the residual networks were previously selected using validation loss. A6's one-point pattern concerns half removal: at stronger CIFAR-10 compression its deficit reaches \AblatedStrongCifarDeficit{} points. Mean differences and standard deviations do not establish non-inferiority; the planned H3 test is pending. Earlier studies used official test sets. The real-valued comparisons match compressed parameter counts but differ in starting widths, removed channels and training runs. They do not isolate the effect of quaternion algebra. Channel selection and calibration size limit the conclusions, and longer training may change the rankings.
 
 \section*{Acknowledgment}
-OpenAI Codex~\cite{OpenAI2026Codex} assisted with the abstract, Sections I--VII, LaTeX, and table/figure preparation and checking code. Citations in the affected sections identify this assistance. Human authors retain responsibility for source verification, scientific interpretation and the final submission.
+OpenAI Codex~\cite{OpenAI2026Codex}, an artificial-intelligence coding and writing assistant, helped with the abstract, Sections I--VII, LaTeX, and table/figure preparation and checking code. Citations in these sections identify this assistance. Human authors retain responsibility for source verification, scientific interpretation and the final submission.
 \bibliographystyle{vendor/IEEEtran}
 \bibliography{references}
 \end{document}

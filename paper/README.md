@@ -1,6 +1,6 @@
 # Current IJCNN manuscript
 
-**[Function Recovery and Fine-Tuning in Compressed Quaternion CNNs](draft.pdf)**
+**[Function Recovery and Fine-Tuning in Compressed Quaternion Convolutional Networks](draft.pdf)**
 ([LaTeX](main.tex)): 6 Letter pages including references, 22 canonical citations,
 three figures and three tables. Anonymous IEEE conference format, with AI-use
 acknowledgment and citations in assisted sections. All current measurements
@@ -15,6 +15,16 @@ December 3 feedback makes A6 the fourth, exploratory contribution at half
 removal, distinguishes the larger CNN6 reversal from the smaller ResNet effect,
 and changes formal gatekeeping to H1 -> H3 -> H2. ResNet is proposed only for
 H3; no confirmatory architecture is added to H1/H2 or activated by this edit.
+
+December 4 readability revision: write for a computer scientist with basic
+machine-learning knowledge. Explain each necessary acronym, architecture,
+dataset and method when first used; make the abstract understandable on its
+own. CNN6 means six convolutional layers; A6 is an experiment label, not a
+new algebra. Use "starting network", "next layer", "final classifier" and
+"fine-tuning" instead of unexplained lab terms. Apply the same standard to
+captions, table headers and plot legends. Bibliographic titles retain their
+published wording. Numerical results, comparisons and protocol decisions are
+unchanged by this editorial revision.
 
 ## Files
 
